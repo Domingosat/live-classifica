@@ -1,0 +1,88 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Stella Maris – Gestione</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d4a63">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stella Maris"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--deep:#0d4a63;--sea:#1b8fb5;--sand:#faf5ea;--line:#e2d6bb}*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--sand);color:#12303d;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--deep);color:#fff;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;display:flex;justify-content:space-between;align-items:center}header b{font-family:Georgia,serif;font-size:1.15rem}
+main{max-width:720px;margin:auto;padding:1rem}.sum{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem}.sum small{display:block;color:#5d7882}.sum b{font-size:1.25rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem}.tabs button{flex:1;padding:.7rem .2rem;border:1px solid var(--deep);background:#fff;color:var(--deep);border-radius:10px;font:inherit;font-weight:600}.tabs .on{background:var(--deep);color:#fff}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem}.c.y{background:#fff6c9;border-color:#e5c93b}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem}.b{border:0;border-radius:12px;padding:.95rem .3rem;font:inherit;font-weight:700;color:#fff;cursor:pointer;text-align:center;text-decoration:none;font-size:1rem}
+.g{background:#1f9d55}.r{background:#d64545}.bl{background:#2b6fd6}.gr{background:#25d366}.dk{background:var(--deep)}.sm{padding:.55rem .9rem;font-size:.9rem}
+input,select,textarea{font:inherit;width:100%;padding:.65rem;border:1px solid #bcd0d8;border-radius:10px;margin:.15rem 0 .5rem;background:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}small.m{color:#5d7882}h3{font-family:Georgia,serif;margin:.2rem 0 .6rem}
+.menu{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}.menu select{margin:0;font-weight:700;color:var(--deep);border-color:var(--deep)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.three small{font-size:.75rem}
+.cn{display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem}.cn select{margin:0}.cn .b{padding:.55rem .9rem}
+.wd,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.wd{text-align:center;font-size:.75rem;color:#5d7882;margin-bottom:3px}
+.day{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:54px;padding:2px 3px;font-size:.75rem}.day.e{background:transparent;border:0}.day.t{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}.chips i{font-style:normal;color:#fff;font-weight:700;font-size:.7rem;border-radius:4px;padding:0 5px;line-height:1.35}.chips i.att{opacity:.55;outline:1px dashed #12303d}
+.lg{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8rem;margin:.6rem 0}.lg i{font-style:normal;color:#fff;font-weight:700;border-radius:4px;padding:0 6px;margin-right:.25rem}
+.lgo{display:block;height:38px;width:auto;background:#fcfbf7;border-radius:10px;padding:0}.lgo.big{height:150px;border-radius:18px;margin:0 auto 1rem}.lgo[hidden]{display:none}</style></head><body>
+<header><span style="display:flex;align-items:center;gap:.6rem"><img class="lgo" alt="Logo" hidden><b>Stella Maris · Gestione</b></span><button class="b dk sm" id="lo" hidden>Esci</button></header><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+const U='https://qqklguehadybuypsgowd.supabase.co',K='sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2',WA='393283012517',ROOMS=['APPARTAMENTO A','APPARTAMENTO B','APPARTAMENTO C','APPARTAMENTO D'];
+const LOGO='logo.jpeg';/* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
+async function getLogo(){if(LOGO)return LOGO;const IM=/\.(png|jpe?g|webp|svg|gif|avif)$/i;
+try{const h=location.hostname;let r='';if(h.endsWith('.github.io')){const u=h.split('.')[0],p=location.pathname.split('/')[1];r=u+'/'+(p&&!p.includes('.')?p:h)}
+if(r){const x=await fetch('https://api.github.com/repos/'+r+'/contents/');if(x.ok){const f=(await x.json()).map(a=>a.name).find(n=>IM.test(n)&&/logo/i.test(n));if(f)return f}}}catch(e){}
+const ex=['png','svg','jpg','jpeg','webp','PNG','SVG','JPG','JPEG','WEBP'],bs=['logo','Logo','LOGO','logo-stella-maris','logo-stellamaris','stella-maris-logo','stellamaris','stella-maris'],L=bs.flatMap(b=>ex.map(e=>b+'.'+e));
+const ok=await Promise.all(L.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u})));return ok.find(Boolean)||null}
+let LG=null;const setLogo=()=>{if(LG)document.querySelectorAll('.lgo').forEach(e=>{e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(LG)}};e.src=encodeURI(LG)})};
+const sb=supabase.createClient(U,K),$=i=>document.getElementById(i),A=$('app');let D=[],tab='in_attesa';
+const it=s=>s.split('-').reverse().join('/'),eur=n=>(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'}),nn=r=>(new Date(r.check_out)-new Date(r.check_in))/864e5,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wa(t){t=String(t||'').replace(/[^\d]/g,'').replace(/^00/,'');if(t.length==10&&t[0]=='3')t='39'+t;return t}
+function login(msg=''){$('lo').hidden=true;A.innerHTML=`<div class="c"><img class="lgo big" alt="Logo Stella Maris" hidden><h3>Accedi</h3><input id="e" type="email" placeholder="Email" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="b dk" style="width:100%" id="lg">Entra</button><p>${msg}</p></div>`;
+setLogo();$('lg').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('e').value,password:$('p').value});error?login('Email o password errate'):load()}}
+$('lo').onclick=async()=>{await sb.auth.signOut();login()};
+async function load(){$('lo').hidden=false;const{data,error}=await sb.from('prenotazioni').select('*').order('check_in');if(error)return login('Sessione scaduta, rientra.');D=data;draw()}
+const MN=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],COL={A:'#1b8fb5',B:'#e08a1e',C:'#7b4fc4',D:'#2e9e5b'};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),col=r=>COL[String(r.camera).slice(-1)]||'#666';
+let sec='pren',cm=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+const per=r=>`${r.camera} dal ${it(r.check_in)} al ${it(r.check_out)} (${r.ospiti} ospiti)`,waUrl=(r,t)=>`https://wa.me/${wa(r.telefono)}?text=${encodeURIComponent(t)}`;
+const confTxt=r=>`Gentile ${r.nome_cliente},\n\nsiamo lieti di confermare la sua prenotazione: ${per(r)}.\n\nLa contatteremo per i dettagli su caparra e arrivo.\n\nA presto a Marina di Camerota!\nStella Maris Appartamenti`;
+async function dbw(fn,pl){let x=await fn(pl);if(x.error&&/tassa_soggiorno/.test(x.error.message||'')){const{tassa_soggiorno,...p}=pl;x=await fn(p);if(!x.error)alert("Prenotazione salvata, ma la tassa di soggiorno NON è stata salvata: manca la colonna nel database.\nEsegui in Supabase (SQL Editor):\n\nalter table prenotazioni add column tassa_soggiorno numeric default 0;")}return x}
+function menu(){return `<div class="menu"><select id="sec"><option value="pren"${sec=='pren'?' selected':''}>📋 Prenotazioni</option><option value="cal"${sec=='cal'?' selected':''}>📅 Calendario</option></select></div>`}
+function draw(){let h=menu();if(sec=='cal'){A.innerHTML=h+'<div id="v"></div>';return cal($('v'))}
+const cf=D.filter(r=>r.stato=='confermata'),tot=cf.reduce((s,r)=>s+(+r.prezzo_totale||0),0),cap=cf.reduce((s,r)=>s+(+r.caparra||0),0),tax=cf.reduce((s,r)=>s+(+r.tassa_soggiorno||0),0),att=D.filter(r=>r.stato=='in_attesa').length;
+A.innerHTML=h+`<div class="sum"><div><small>Incassi totali confermati</small><b>${eur(tot)}</b></div><div><small>Caparre incassate</small><b>${eur(cap)}</b></div><div><small>Saldo da ricevere</small><b>${eur(tot-cap)}</b></div><div><small>Tassa di soggiorno (importi inseriti)</small><b>${eur(tax)}</b></div></div>
+<div class="tabs">${[['in_attesa',`In attesa (${att})`],['confermata','Confermate'],['rifiutata','Rifiutate'],['nuova','+ Nuova']].map(([k,l])=>`<button data-t="${k}" class="${tab==k?'on':''}">${l}</button>`).join('')}</div><div id="v"></div>`;
+const v=$('v');if(tab=='nuova')return form(v);const L=D.filter(r=>r.stato==tab);if(tab=='in_attesa')L.sort((a,b)=>a.created_at<b.created_at?1:-1);
+v.innerHTML=L.map(r=>`<div class="c ${r.stato=='in_attesa'?'y':''}"><b>${esc(r.nome_cliente)}</b> · ${esc(r.camera)}<br>${it(r.check_in)} → ${it(r.check_out)} · ${nn(r)} notti · ${r.ospiti} ospiti<br><small class="m">${esc(r.email_cliente||'senza email')} · ${esc(r.telefono||'')}</small>${r.note?`<br><i>${esc(r.note)}</i>`:''}
+${r.stato=='in_attesa'?`<div class="btns"><button class="b g" data-a="ok" data-i="${r.id}">Accetta</button><button class="b r" data-a="no" data-i="${r.id}">Declina</button><button class="b bl" data-a="re" data-i="${r.id}">Rispondi</button></div><div class="row"><a class="b gr sm" target="_blank" href="https://wa.me/${wa(r.telefono)}">WhatsApp cliente</a></div>`:
+`<div class="three" style="margin-top:.6rem"><label><small>Prezzo totale €</small><input type="number" step="0.01" id="p${r.id}" value="${r.prezzo_totale??''}"></label><label><small>Caparra €</small><input type="number" step="0.01" id="c${r.id}" value="${r.caparra??0}"></label><label><small>Tassa soggiorno €</small><input type="number" step="0.01" id="t${r.id}" value="${r.tassa_soggiorno??''}" placeholder="0"></label></div>
+<div class="row"><button class="b dk sm" data-a="sv" data-i="${r.id}">Salva importi</button>${r.stato=='confermata'?`<button class="b gr sm" data-a="wc" data-i="${r.id}">Conferma su WhatsApp</button>`:`<a class="b gr sm" target="_blank" href="https://wa.me/${wa(r.telefono)}">WhatsApp</a>`}<button class="b r sm" data-a="del" data-i="${r.id}">Elimina</button></div>`}</div>`).join('')||'<p>Nessuna prenotazione in questa lista.</p>'}
+function cal(v){const y=cm.getFullYear(),m=cm.getMonth(),nd=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,f=ymd(new Date(y,m,1)),nx=ymd(new Date(y,m+1,1)),today=ymd(new Date());
+const B=D.filter(r=>r.stato!='rifiutata'&&r.check_in<nx&&r.check_out>f).sort((a,b)=>a.check_in<b.check_in?-1:1);
+let opts='';const y0=new Date().getFullYear()-1;for(let i=0;i<48;i++){const d=new Date(y0,i,1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');opts+=`<option value="${k}"${d.getTime()==cm.getTime()?' selected':''}>${MN[d.getMonth()]} ${d.getFullYear()}</option>`}
+let g='';for(let i=0;i<off;i++)g+='<div class="day e"></div>';
+for(let d=1;d<=nd;d++){const s=ymd(new Date(y,m,d)),oc=B.filter(r=>r.check_in<=s&&r.check_out>s);g+=`<div class="day ${s==today?'t':''}"><b>${d}</b><div class="chips">${oc.map(r=>`<i class="${r.stato=='in_attesa'?'att':''}" style="background:${col(r)}">${String(r.camera).slice(-1)}</i>`).join('')}</div></div>`}
+v.innerHTML=`<div class="cn"><button class="b dk" data-m="-1">‹</button><select id="cms">${opts}</select><button class="b dk" data-m="1">›</button></div>
+<div class="wd">${['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="cg">${g}</div>
+<div class="lg">${['A','B','C','D'].map(k=>`<span><i style="background:${COL[k]}">${k}</i>Appartamento ${k}</span>`).join('')}<span><i class="chips att" style="background:#888;opacity:.6;outline:1px dashed #12303d">…</i>in attesa</span></div>
+<h3>${MN[m]} ${y}</h3>`+(B.map(r=>`<div class="c ${r.stato=='in_attesa'?'y':''}" style="border-left:6px solid ${col(r)}"><b>${esc(r.nome_cliente)}</b> · ${esc(r.camera)} <small class="m">(${r.stato=='in_attesa'?'in attesa':'confermata'})</small><br>${it(r.check_in)} → ${it(r.check_out)} · ${nn(r)} notti · ${r.ospiti} ospiti<br><small class="m">${esc(r.telefono||'')}</small></div>`).join('')||'<p>Nessuna prenotazione in questo mese.</p>')}
+function form(v){v.innerHTML=`<div class="c"><h3>Prenotazione ricevuta al telefono</h3><select id="nr">${ROOMS.map(r=>`<option>${r}</option>`).join('')}</select><div class="two"><input type="date" id="ni"><input type="date" id="no"></div><input id="nn" placeholder="Nome cliente"><div class="two"><input id="np" placeholder="Telefono" type="tel"><input id="ng" type="number" min="1" value="2" placeholder="Ospiti"></div><input id="ne" type="email" placeholder="Email (facoltativa)"><div class="three"><input id="nz" type="number" step="0.01" placeholder="Prezzo €"><input id="nc" type="number" step="0.01" placeholder="Caparra €"><input id="nx" type="number" step="0.01" placeholder="Tassa sogg. €"></div><textarea id="nt" placeholder="Note"></textarea><button class="b g" style="width:100%" id="sa" data-a="add">Salva come confermata</button></div>`}
+A.addEventListener('change',e=>{if(e.target.id=='sec'){sec=e.target.value;draw()}else if(e.target.id=='cms'){const[y,m]=e.target.value.split('-');cm=new Date(+y,m-1,1);draw()}});
+A.addEventListener('click',async e=>{const el=e.target.closest('[data-t],[data-a],[data-m]');if(!el)return;const d=el.dataset;if(d.m){cm=new Date(cm.getFullYear(),cm.getMonth()+(+d.m),1);return draw()}if(d.t){tab=d.t;return draw()}
+const r=D.find(x=>x.id==d.i),q=encodeURIComponent;const mail=(s,t)=>{location.href=`mailto:${r.email_cliente}?subject=${q(s)}&body=${q(t)}`};
+if(d.a=='ok'){const ov=D.find(x=>x.id!=r.id&&x.stato=='confermata'&&x.camera==r.camera&&r.check_in<x.check_out&&r.check_out>x.check_in);if(ov&&!confirm(`Attenzione: ${r.camera} è già confermato dal ${it(ov.check_in)} al ${it(ov.check_out)}. Accettare comunque?`))return;
+const{error}=await sb.from('prenotazioni').update({stato:'confermata'}).eq('id',r.id);if(error)return alert('Errore: '+error.message);await load();
+if(wa(r.telefono).length>=10)location.href=waUrl(r,confTxt(r));else if(r.email_cliente)mail('Conferma prenotazione – Stella Maris Appartamenti',confTxt(r));else alert('Prenotazione confermata, ma manca il numero di telefono per inviare il messaggio.')}
+else if(d.a=='wc'){if(wa(r.telefono).length>=10)location.href=waUrl(r,confTxt(r));else alert('Manca il numero di telefono.')}
+else if(d.a=='no'){const{error}=await sb.from('prenotazioni').update({stato:'rifiutata'}).eq('id',r.id);if(error)return alert('Errore: '+error.message);await load();if(r.email_cliente)mail('Richiesta di prenotazione – Stella Maris Appartamenti',`Gentile ${r.nome_cliente},\n\nla ringraziamo per averci scelto. Purtroppo per le date richieste (${per(r)}) non abbiamo disponibilità.\n\nSe desidera, possiamo proporle date alternative: ci scriva anche su WhatsApp al +${WA}.\n\nUn cordiale saluto,\nStella Maris Appartamenti`)}
+else if(d.a=='re'){if(r.email_cliente)mail('Re: la sua richiesta – Stella Maris Appartamenti',`Gentile ${r.nome_cliente},\n\nin merito alla sua richiesta (${per(r)}):\n\n`);else alert('Nessuna email: usa WhatsApp.')}
+else if(d.a=='sv'){const p=$('p'+r.id).value,c=$('c'+r.id).value,t=$('t'+r.id).value;const{error}=await dbw(x=>sb.from('prenotazioni').update(x).eq('id',r.id),{prezzo_totale:p===''?null:+p,caparra:c===''?0:+c,tassa_soggiorno:t===''?0:+t});error?alert('Errore: '+error.message):load()}
+else if(d.a=='del'){if(confirm('Eliminare definitivamente questa prenotazione e i dati del cliente?')){const{error}=await sb.from('prenotazioni').delete().eq('id',r.id);error?alert('Errore: '+error.message):load()}}
+else if(d.a=='add'){if(!$('ni').value||$('no').value<=$('ni').value||!$('nn').value.trim())return alert('Compila nome e date valide (check-out dopo check-in)');
+const cam=$('nr').value,ci=$('ni').value,co=$('no').value,ov=D.find(x=>x.stato=='confermata'&&x.camera==cam&&ci<x.check_out&&co>x.check_in);if(ov&&!confirm(`Attenzione: ${cam} è già confermato dal ${it(ov.check_in)} al ${it(ov.check_out)}. Salvare comunque?`))return;
+const btn=$('sa');btn.disabled=true;btn.textContent='Salvataggio...';
+const pl={camera:cam,nome_cliente:$('nn').value.trim(),telefono:$('np').value||null,email_cliente:$('ne').value||null,ospiti:+$('ng').value||1,check_in:ci,check_out:co,prezzo_totale:$('nz').value?+$('nz').value:null,caparra:+$('nc').value||0,tassa_soggiorno:+$('nx').value||0,note:$('nt').value||null,stato:'confermata',consenso_privacy:true};
+const{error}=await dbw(x=>sb.from('prenotazioni').insert(x),pl);
+if(error){btn.disabled=false;btn.textContent='Salva come confermata';return alert('Non salvata: '+error.message)}
+tab='confermata';cm=new Date(+ci.slice(0,4),+ci.slice(5,7)-1,1);await load();alert('Prenotazione salvata ✓')}});
+getLogo().then(f=>{LG=f;setLogo();});
+sb.auth.getSession().then(({data})=>data.session?load():login());
+</script></body></html>
