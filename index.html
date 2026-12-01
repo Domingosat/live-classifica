@@ -31,7 +31,12 @@ section{max-width:1180px;margin:auto;padding:clamp(4.5rem,9vw,8.5rem) clamp(1.2r
 .btn:hover{background:#8f3c28;transform:translateY(-2px)}.btn.w{background:#1f8f4e}
 .lnk{color:#fff;font-weight:500;text-decoration:none;padding:.7rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--ease)}.lnk:hover{background-size:0 1px}
 /* offriamo */
-.two-col{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,7vw,7rem);align-items:start}
+.two-col{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,5.5rem);align-items:stretch}
+.posto-card{position:relative;overflow:hidden;border-radius:16px;min-height:420px;padding:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--mare)}
+.posto-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.posto-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,43,.2) 0%,rgba(8,30,43,.78) 100%);z-index:1;pointer-events:none}
+.posto-card>*:not(.posto-bg){position:relative;z-index:2}
+.posto-card .eyebrow{color:#f0dba8}.posto-card h2{color:#fff;margin-bottom:.8rem}.posto-card .cin{color:#e6edf0;margin-top:.4rem;margin-bottom:0}
 .lead{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.45;color:var(--mare)}
 .cin{font-size:.85rem;letter-spacing:.14em;color:var(--muted);margin-top:1.5rem}
 .facts{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;border-top:1px solid var(--line)}
@@ -48,9 +53,9 @@ section{max-width:1180px;margin:auto;padding:clamp(4.5rem,9vw,8.5rem) clamp(1.2r
 .cb h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}.pl{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:.8rem 0 1.2rem}
 .ft{list-style:none;padding:0;margin:0 0 1.8rem;display:grid;gap:.35rem}.ft li{position:relative;padding-left:1.5rem}.ft li::before{content:"";position:absolute;left:0;top:.85em;width:.9rem;height:1px;background:var(--oro)}
 /* video */
-.vids{display:flex;justify-content:center;align-items:flex-start;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem}
-.vid{flex:var(--ar,1.78) 1 0%;min-width:0;max-width:calc(78svh*var(--ar,1.78))}
-.vid video{width:100%;display:block;height:auto;aspect-ratio:var(--ar,16/9);object-fit:contain;background:var(--mare);border-radius:16px}.vid div{padding:1.1rem 0 0}.vid h3{margin-bottom:.3rem}.vid p{color:var(--muted);font-size:.95rem}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start;justify-items:center}
+.vid{width:100%;max-width:calc(74svh * var(--ar,0.5625));min-width:0}
+.vid video{width:100%;display:block;height:auto;aspect-ratio:var(--ar,9/16);object-fit:cover;object-position:center;background:var(--mare);border-radius:16px}.vid div{padding:1.1rem 0 0}.vid h3{margin-bottom:.3rem}.vid p{color:var(--muted);font-size:.95rem}
 /* foto a schermo intero */
 #lb{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:rgba(8,26,37,.96);color:#fff;overflow:hidden}
 #lb[open]{display:grid;place-items:center}#lb::backdrop{background:transparent}
@@ -83,19 +88,19 @@ footer{background:var(--mare);color:#d9e4e8;padding:4rem clamp(1.2rem,5vw,3rem) 
 .wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:20;transition:transform .3s var(--ease)}.wa:hover{transform:scale(1.08)}
 dialog{max-width:640px;border:0;border-radius:14px;padding:2rem;color:var(--ink);background:var(--calce)}dialog::backdrop{background:rgba(14,58,82,.55)}dialog h2{font-size:1.8rem}dialog p{font-size:.95rem}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.two-col,.wrap{grid-template-columns:1fr}.vids{flex-direction:column;align-items:center}.vid{flex:none;width:100%}.cal{position:static}.card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .strip{order:0}.links{display:none}.facts{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:860px){.two-col,.wrap{grid-template-columns:1fr}.posto-card{min-height:320px}.vids{grid-template-columns:1fr}.cal{position:static}.card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .strip{order:0}.links{display:none}.facts{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="hero"><nav class="top" aria-label="Principale"><img id="logo" alt="Logo Stella Maris Appartamenti" hidden><div class="links"><a href="#camere">Appartamenti</a><a href="#video">Video</a><a href="#richiesta">Disponibilità</a><a href="#mappa">Dove siamo</a></div></nav>
 <div class="hc"><p class="eyebrow">Marina di Camerota · Cilento</p><h1>Stella Maris <span>Appartamenti</span></h1><p class="sub">A Marina di Camerota, nel Cilento: tre appartamenti con vista mare, spazio esterno privato e parcheggio.</p><div class="acts"><a class="btn" href="#richiesta">Richiedi disponibilità</a><a class="lnk" href="#camere">Scopri gli appartamenti</a></div></div></header>
-<section id="offriamo"><div class="two-col"><div><p class="eyebrow">Il posto</p><h2>Il tuo posto a Marina di Camerota</h2><p class="cin">CIN: IT065021C2MOCDGFGN</p></div>
+<section id="offriamo"><div class="two-col"><div class="posto-card" id="postoCard"><img class="posto-bg" id="postoImg" alt="Stella Maris Appartamenti a Marina di Camerota" hidden><p class="eyebrow">Il posto</p><h2>Il tuo posto a Marina di Camerota</h2><p class="cin">CIN: IT065021C2MOCDGFGN</p></div>
 <div><p class="lead">Svegliarsi con il mare davanti, prendere un caffè nel proprio spazio esterno privato, tornare la sera in un appartamento fresco grazie all'aria condizionata: a Stella Maris trovi tutto per sentirti a casa. Hai a disposizione il parcheggio privato, il Wi-Fi gratuito e un benvenuto caloroso anche per il tuo animale. Gli appartamenti ospitano da 2 a 4 persone.</p>
 <p>Il mare è a circa 300 metri, ma la strada per raggiungerlo è in salita ripida: ti consigliamo di venire in auto, così puoi contare sul parcheggio privato dall'arrivo alla partenza. Il soggiorno minimo è di 4 notti, il tempo giusto per rallentare e goderti il Cilento.</p>
 <ul class="facts"><li><b>300 m</b>dal mare, con una salita ripida</li><li><b>2–4</b>persone negli appartamenti</li><li><b>4 notti</b>di soggiorno minimo</li></ul></div></div></section>
 
 <div class="sand"><section id="camere"><p class="eyebrow">Gli alloggi</p><h2>I nostri appartamenti</h2><div class="cards" id="cards"></div></section></div>
-<section id="video"><p class="eyebrow">In movimento</p><h2>Scopri la struttura in video</h2><p>Guarda il panorama che ti aspetta e quanto è vicina la spiaggia.</p><div class="vids"><article class="vid"><video controls playsinline preload="metadata"><source src="panorama.mp4" type="video/mp4"><source src="img/panorama.mp4" type="video/mp4"><source src="video/panorama.mp4" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Il panorama</h3><p>La vista che ti accoglie quando arrivi.</p></div></article><article class="vid"><video controls playsinline preload="metadata"><source src="distanza%20spiaggia.mp4" type="video/mp4"><source src="img/distanza%20spiaggia.mp4" type="video/mp4"><source src="video/distanza%20spiaggia.mp4" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Quanto dista la spiaggia</h3><p>Circa 300 metri dagli appartamenti, con una salita ripida da mettere in conto.</p></div></article></div></section>
+<section id="video"><p class="eyebrow">In movimento</p><h2>Scopri la struttura in video</h2><p>Guarda il panorama che ti aspetta e quanto è vicina la spiaggia.</p><div class="vids"><article class="vid"><video controls playsinline preload="metadata" data-vbase="panorama"><source src="panorama.mp4#t=0.1" type="video/mp4"><source src="img/panorama.mp4#t=0.1" type="video/mp4"><source src="video/panorama.mp4#t=0.1" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Il panorama</h3><p>La vista che ti accoglie quando arrivi.</p></div></article><article class="vid"><video controls playsinline preload="metadata" data-vbase="distanza spiaggia"><source src="distanza%20spiaggia.mp4#t=0.1" type="video/mp4"><source src="img/distanza%20spiaggia.mp4#t=0.1" type="video/mp4"><source src="video/distanza%20spiaggia.mp4#t=0.1" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Quanto dista la spiaggia</h3><p>Circa 300 metri dagli appartamenti, con una salita ripida da mettere in conto.</p></div></article></div></section>
 <section id="richiesta"><p class="eyebrow">Prenota senza impegno</p><h2>Disponibilità e richiesta</h2><p>Scegli l'appartamento e tocca arrivo e partenza. Soggiorno minimo 4 notti. Le date barrate sono già occupate.</p>
 <div class="tabs" id="tabs"></div>
 <div class="wrap"><div class="cal"><div class="ch"><button id="pv" aria-label="Mese precedente">‹</button><span id="mt"></span><button id="nx" aria-label="Mese successivo">›</button></div><div class="g" id="g"></div><p id="hint" style="font-size:.9rem;margin:.7rem 0 0"></p></div>
@@ -124,18 +129,17 @@ const nice=r=>r;
 const INFO={'APPARTAMENTO A':{min:3,max:5,f:['Aria condizionata','Posto auto doppio','Spazio esterno']},'APPARTAMENTO B':{min:2,max:4,f:['Finemente ristrutturato','Aria condizionata','Posto auto','Spazio esterno coperto']},'APPARTAMENTO C':{min:2,max:4,f:['Finemente ristrutturato','Aria condizionata','Posto auto','Spazio esterno coperto']}};
 $('cards').innerHTML=ROOMS.map((r,i)=>`<article class="card"><div class="strip" data-n="${i+1}"></div><div class="cb"><h3>${nice(r)}</h3><p class="pl">Da ${INFO[r].min} a ${INFO[r].max} posti letto</p><ul class="ft">${INFO[r].f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-r="${r}">Vedi date libere</button></div></article>`).join('');
 $('tabs').innerHTML=ROOMS.map(r=>`<button data-r="${r}">${nice(r)}</button>`).join('');$('rs').innerHTML=ROOMS.map(r=>`<option value="${r}">${nice(r)}</option>`).join('');
-const EX=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
-const cand=b=>[b,b[0].toUpperCase()+b.slice(1),b.toUpperCase()].flatMap(x=>EX.map(e=>x+'.'+e));
-const find=bases=>new Promise(res=>{const L=bases.flatMap(cand);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
-/* ELENCO FOTO: nomi esatti dei file nel repository, già assegnati ad appartamento e ordinati dall'esterno al bagno */
+/* ELENCO FOTO: senza anteprima nei caroselli */
 const FOTO={
-1:[['Anteprima','anteprima'],['Vista dalla terrazza','1a'],['Soggiorno e cucina','2a'],['Camera matrimoniale','3a'],['Camera con letti singoli','4a'],['Spazio esterno','5a']],
-2:[['Anteprima','anteprima'],['Spazio esterno','1b'],['Cucina','2b'],['Interno','3b'],['Camera','4b'],['Bagno','5b']],
-3:[['Anteprima','anteprima'],['Spazio esterno','1c'],['Zona pranzo','2c'],['Camera','3c'],['Camera con letto a castello','4c'],['Bagno','5c']]};
-/* ogni foto si cerca per nome base, con qualsiasi estensione (jpg, jpeg, png, webp, anche maiuscole), in img/ e nella cartella principale */
-const EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
-const fcand=b=>[...new Set([b,b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])].flatMap(x=>EXT.flatMap(e=>['img/','' ].map(d=>d+encodeURI(x)+'.'+e)));
+1:[['Vista dalla terrazza','1a'],['Soggiorno e cucina','2a'],['Camera matrimoniale','3a'],['Camera con letti singoli','4a'],['Spazio esterno','5a']],
+2:[['Spazio esterno','1b'],['Cucina','2b'],['Interno','3b'],['Camera','4b'],['Bagno','5b']],
+3:[['Spazio esterno','1c'],['Zona pranzo','2c'],['Camera','3c'],['Camera con letto a castello','4c'],['Bagno','5c']]};
+/* ogni foto si cerca per nome base, con qualsiasi estensione (jpeg, jpg, png, webp, anche maiuscole), nella cartella principale e in img/ */
+const EXT=['jpeg','jpg','png','webp','JPEG','JPG','PNG','WEBP'];
+const fcand=b=>[...new Set([b,b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])].flatMap(x=>EXT.flatMap(e=>['','img/'].map(d=>d+encodeURI(x)+'.'+e)));
 const probe=b=>new Promise(res=>{const L=fcand(b);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
+/* anteprima.jpeg dietro "Il tuo posto a Marina di Camerota" */
+probe('anteprima').then(u=>{if(!u)return;const im=$('postoImg');im.onload=()=>{im.hidden=false};im.src=u});
 /* lightbox: si apre al click sulla foto, con frecce, tastiera e swipe */
 const LB=$('lb'),LI=LB.querySelector('img'),LC=LB.querySelector('.cap');let LS=null,LX=0;
 const lbShow=d=>{const f=[...LS.querySelectorAll('figure img')];if(!f.length)return;LX=((LX+d)%f.length+f.length)%f.length;LI.src=f[LX].currentSrc||f[LX].src;LI.alt=f[LX].alt;LC.textContent=f[LX].alt+'  ·  '+(LX+1)+' / '+f.length};
@@ -158,10 +162,23 @@ const ok=L.map(([l,b],k)=>{if(r[k])return[l,r[k]];MISS.push(b+' ('+ROOMS[n-1]+')
 st.innerHTML=`<div class="tr">${ok.map(([l,u])=>fig(u,l,+n)).join('')}</div><button type="button" class="nv p" aria-label="Foto precedente">‹</button><button type="button" class="nv n" aria-label="Foto successiva">›</button>`;carousel(st)})).then(()=>{
 if(!MISS.length)return;console.warn('Foto non trovate:',MISS.join(', '));
 if(/debug/.test(location.search)){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#6d2b1c;color:#fff;padding:.8rem 1rem;font:14px/1.4 system-ui';d.textContent='Foto non trovate: '+MISS.join(', ');document.body.appendChild(d)}});
-/* video: layout in base al formato reale e mai due riproduzioni insieme */
+/* video: ricerca automatica percorsi/estensioni, layout verticale senza bande nere e mai due riproduzioni insieme */
+const VEXT=['mp4','MP4','mov','MOV','m4v','webm'];
+const vcand=b=>{const bs=[...new Set([b,b.replace(/ /g,'_'),b.replace(/ /g,'-'),b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])];return bs.flatMap(x=>VEXT.flatMap(e=>['','img/','video/','media/'].map(d=>d+encodeURI(x)+'.'+e)))};
+async function probeVid(b){for(const u of vcand(b)){try{const r=await fetch(u,{method:'HEAD'});if(r.ok)return u}catch(e){}}return null}
 const VS=[...document.querySelectorAll('.vid video')];
-VS.forEach(v=>{const ar=()=>{if(v.videoWidth&&v.videoHeight)v.closest('.vid').style.setProperty('--ar',(v.videoWidth/v.videoHeight).toFixed(4))};
-v.addEventListener('loadedmetadata',ar);if(v.readyState>=1)ar();
+VS.forEach(v=>{const box=v.closest('.vid'),base=v.dataset.vbase;let tried=false;
+const detect=()=>{if(!v.videoWidth||!v.videoHeight)return;const nat=v.videoWidth/v.videoHeight;
+if(nat<1){box.style.setProperty('--ar',nat.toFixed(4));v.style.objectFit='cover';return}
+try{const c=document.createElement('canvas');c.width=32;c.height=18;const ctx=c.getContext('2d');ctx.drawImage(v,0,0,32,18);
+const px=ctx.getImageData(0,0,32,18).data;
+const lum=(x0,x1)=>{let s=0,n=0;for(let y=3;y<15;y++)for(let x=x0;x<x1;x++){const i=(y*32+x)*4;s+=(px[i]+px[i+1]+px[i+2])/3;n++}return s/n};
+if(lum(0,5)>22||lum(27,32)>22){box.style.setProperty('--ar',nat.toFixed(4));v.style.objectFit='contain'}
+else{box.style.setProperty('--ar','0.5625');v.style.objectFit='cover'}}catch(e){box.style.setProperty('--ar','0.5625');v.style.objectFit='cover'}};
+const fallback=async()=>{if(tried||!base)return;tried=true;const u=await probeVid(base);if(u){v.src=u+'#t=0.1';v.load()}else console.warn('Video non trovato:',base)};
+v.addEventListener('loadeddata',detect);if(v.readyState>=2)detect();
+const srcs=v.querySelectorAll('source');if(srcs.length)srcs[srcs.length-1].addEventListener('error',fallback);
+v.addEventListener('error',fallback);
 v.addEventListener('play',()=>VS.forEach(o=>{if(o!==v&&!o.paused)o.pause()}))});
 
 const LOGO='logo.jpeg';/* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
@@ -195,7 +212,7 @@ $('f').style.display='none';$('ok').style.display='block';
 $('wl').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Ciao! Ho inviato una richiesta dal sito.\n${nice(r)}\nDal ${it(ci)} al ${it(co)}\nOspiti: ${p.ospiti}\nNome: ${p.nome_cliente}\nTel: ${p.telefono}`)};
 getLogo().then(f=>{if(!f)return;['logo','logo2'].forEach(i=>{const e=$(i);e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(f)}};e.src=encodeURI(f)});});
 $('mbtn').onclick=()=>{$('mb').innerHTML='<iframe title="Mappa Stella Maris Appartamenti" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=40.0041954,15.3760719&z=16&hl=it&output=embed"></iframe>'};
-(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.vid,.cal,#f,.mapbox,.facts li');
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.cal,#f,.mapbox,.facts li');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
 </script></body></html>
