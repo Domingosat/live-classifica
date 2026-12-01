@@ -1,1378 +1,214 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="robots" content="noindex" />
-  <title>Stella Maris Appartamenti – Gestione</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0d4a63" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Stella Maris Appartamenti" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --deep: #0d4a63;
-      --deep-hover: #0a3a4e;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --line: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --amber: #b45309;
-      --green: #15803d;
-      --red: #b91c1c;
-      --w: 78px;
-      --rh: 108px;
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body {
-      margin: 0;
-      font: 15px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: env(safe-area-inset-bottom);
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, .brand-name {
-      font-family: "Fraunces", Georgia, serif;
-    }
-    .num { font-variant-numeric: tabular-nums; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      padding: calc(.7rem + env(safe-area-inset-top)) 1.5rem .7rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      flex-shrink: 0;
-    }
-    .lgo {
-      display: block;
-      height: 36px;
-      width: auto;
-      border-radius: 8px;
-      object-fit: contain;
-    }
-    .lgo.big {
-      height: 110px;
-      border-radius: 14px;
-      margin: 0 auto 1rem;
-    }
-    .brand-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--deep);
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-    .nav-btn {
-      background: none;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      padding: .35rem 0;
-      font: inherit;
-      font-size: .92rem;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .nav-btn:hover { color: var(--text); }
-    .nav-btn.on {
-      color: var(--deep);
-      border-bottom-color: var(--deep);
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 1280px;
-      margin: auto;
-      padding: 1.5rem;
-    }
-    .card-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-    .lc {
-      max-width: 420px;
-      margin: 3rem auto;
-      padding: 2rem;
-    }
-
-    .b {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .4rem;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: .55rem 1rem;
-      font: inherit;
-      font-size: .88rem;
-      font-weight: 600;
-      color: #fff;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color .15s, border-color .15s;
-    }
-    .b:disabled { opacity: .45; cursor: not-allowed; }
-    .b.dk { background: var(--deep); }
-    .b.dk:hover:not(:disabled) { background: var(--deep-hover); }
-    .b.g { background: var(--green); }
-    .b.g:hover:not(:disabled) { background: #166534; }
-    .b.ol { background: #fff; color: #334155; border-color: #cbd5e1; }
-    .b.ol:hover:not(:disabled) { background: #f8fafc; }
-    .b.rd { background: #fff; color: var(--red); border-color: #fca5a5; }
-    .b.rd:hover:not(:disabled) { background: #fef2f2; }
-    .b.sm { padding: .42rem .78rem; font-size: .8rem; }
-    .b.sq { width: 38px; height: 38px; padding: 0; }
-
-    input, select, textarea {
-      font: inherit;
-      font-size: .9rem;
-      width: 100%;
-      padding: .55rem .75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--deep);
-      outline-offset: -1px;
-      border-color: var(--deep);
-    }
-
-    .toolbar {
-      padding: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: .85rem;
-      margin-bottom: 1.25rem;
-    }
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .6rem;
-    }
-    .seg {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
-    }
-    .seg button {
-      border: 0;
-      background: none;
-      padding: .4rem .8rem;
-      border-radius: 6px;
-      font: inherit;
-      font-size: .85rem;
-      font-weight: 500;
-      color: #475569;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .seg button:hover { color: var(--text); }
-    .seg button.on {
-      background: #fff;
-      color: var(--text);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
-    }
-    #ms {
-      width: auto;
-      height: 38px;
-      font-weight: 600;
-      color: var(--deep);
-      padding: .35rem .75rem;
-    }
-    #sq {
-      width: 260px;
-      height: 38px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .stat-card {
-      text-align: left;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem;
-      cursor: pointer;
-      transition: border-color .15s;
-      font: inherit;
-      width: 100%;
-    }
-    .stat-card:hover { border-color: #94a3b8; }
-    .stat-card.on {
-      border-color: var(--deep);
-      box-shadow: 0 0 0 1px var(--deep);
-    }
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: .5rem;
-    }
-    .stat-title { font-size: .88rem; font-weight: 600; color: #475569; }
-    .stat-scope { font-size: .75rem; color: #94a3b8; }
-    .stat-num {
-      margin-top: .35rem;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .stat-desc { margin-top: .25rem; font-size: .78rem; color: var(--muted); }
-    .c-att { color: var(--amber); }
-    .c-conf { color: var(--green); }
-    .c-rif { color: var(--red); }
-
-    .list-head {
-      padding: .85rem 1.25rem;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-    }
-    .sec-bar {
-      padding: .55rem 1.25rem;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--line);
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: .8rem;
-      font-weight: 600;
-    }
-    .sec-bar:first-child { border-top: 0; }
-    table.btbl {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-    table.btbl th {
-      padding: .6rem 1rem;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--muted);
-      border-bottom: 1px solid var(--line);
-      background: #fff;
-    }
-    table.btbl td {
-      padding: .85rem 1rem;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-      font-size: .9rem;
-    }
-    table.btbl tr:last-child td { border-bottom: 0; }
-    table.btbl tbody tr { cursor: pointer; transition: background-color .12s; }
-    table.btbl tbody tr:hover { background: #f8fafc; }
-    .sub { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
-    .mob-list { display: none; }
-    .mob-row {
-      padding: 1rem;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-    }
-    .mob-row:last-child { border-bottom: 0; }
-    .empty-box {
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .lg {
-      display: flex;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-      font-size: .82rem;
-      color: #475569;
-      margin: 0 0 .9rem;
-    }
-    .lg i {
-      display: inline-block;
-      width: 1.2rem;
-      height: .78rem;
-      border-radius: 3px;
-      vertical-align: -1px;
-      margin-right: .35rem;
-      border: 1.5px solid;
-    }
-    .tlw {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow-x: auto;
-    }
-    .tl { width: max-content; min-width: 100%; }
-    .tr { display: flex; border-bottom: 1px solid var(--line); }
-    .tr:last-child { border-bottom: 0; }
-    .rc {
-      position: sticky;
-      left: 0;
-      z-index: 4;
-      flex: 0 0 200px;
-      background: #fff;
-      border-right: 1px solid var(--line);
-      padding: .75rem 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: .45rem;
-    }
-    .rc b { font-size: .92rem; color: var(--deep); }
-    .pul {
-      align-self: flex-start;
-      border: 1px solid;
-      border-radius: 6px;
-      padding: .22rem .6rem;
-      font: 600 .76rem inherit;
-      cursor: pointer;
-    }
-    .pulita { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
-    .da_pulire { color: #92400e; background: #fffbeb; border-color: #fde68a; }
-    .dys {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(var(--n), var(--w));
-      width: calc(var(--n) * var(--w));
-      height: var(--rh);
-    }
-    .hd .dys { height: 56px; }
-    .dh {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid #f1f5f9;
-      line-height: 1.2;
-    }
-    .dh small { color: #94a3b8; font-size: .72rem; }
-    .dh b { font-size: .92rem; }
-    .dh.td { background: var(--deep); color: #fff; }
-    .dh.td small { color: #bae6fd; }
-    .dc { border-right: 1px solid #f1f5f9; cursor: pointer; }
-    .we { background: #f8fafc; }
-    .dc.td { background: #f0f9ff; }
-    .dc:hover { background: #e0f2fe; }
-    .bar {
-      position: absolute;
-      z-index: 2;
-      border: 2px solid;
-      border-radius: 8px;
-      padding: 4px 8px;
-      text-align: left;
-      font: inherit;
-      color: #fff;
-      cursor: pointer;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .bar b, .bar span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
-    }
-    .bar b { font-size: .82rem; }
-    .bar span { font-size: .72rem; opacity: .92; }
-    .bar.out { opacity: .55; }
-    .conf { background: #1f7a4d; border-color: #15603a; }
-    .acc { background: #1d6a96; border-color: #14526f; }
-    .opz { background: #a65d03; border-color: #7e4500; border-style: dashed; }
-
-    .ov { position: fixed; inset: 0; background: rgba(15, 23, 42, .4); z-index: 50; }
-    .dr {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(500px, 100vw);
-      background: #fff;
-      z-index: 51;
-      display: flex;
-      flex-direction: column;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, .18);
-    }
-    .dhd {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 1.1rem 1.4rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .dhd h3 { margin: 0; font-size: 1.25rem; }
-    .x {
-      border: 0;
-      background: #f1f5f9;
-      border-radius: 50%;
-      width: 2.2rem;
-      height: 2.2rem;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .db { flex: 1; overflow: auto; padding: 1.2rem 1.4rem; }
-    .df {
-      padding: 1rem 1.4rem calc(1rem + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line);
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: .55rem;
-    }
-    .df-row { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .f { display: block; margin-bottom: .75rem; }
-    .f > span {
-      display: block;
-      font-size: .78rem;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: .25rem;
-    }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-    .nt-box {
-      height: 39px;
-      padding: 0 .75rem;
-      display: flex;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-weight: 600;
-    }
-    .al {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      border-radius: 8px;
-      padding: .75rem .9rem;
-      margin-bottom: .9rem;
-      font-size: .86rem;
-    }
-    .sum2 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: .75rem 1rem;
-      margin-bottom: .85rem;
-    }
-    .qa {
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: .75rem;
-      margin-top: .5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      align-items: center;
-    }
-    .confirm-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: .75rem;
-      font-size: .82rem;
-      color: #78350f;
-    }
-    .confirm-box.danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #7f1d1d;
-    }
-
-    #ts {
-      position: fixed;
-      left: 50%;
-      bottom: 1.5rem;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: .65rem 1.15rem;
-      border-radius: 8px;
-      font-size: .88rem;
-      z-index: 99;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
-    }
-    .po { display: none; }
-
-    .pw { position: relative; }
-    .pop {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      z-index: 30;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .14);
-      padding: .35rem;
-      min-width: 240px;
-    }
-    .pop button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: 0;
-      border-radius: 6px;
-      padding: .6rem .75rem;
-      font: inherit;
-      font-size: .86rem;
-      font-weight: 600;
-      color: var(--deep);
-      cursor: pointer;
-    }
-    .pop button:hover { background: #f1f5f9; }
-    .pop small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
-
-    @media (max-width: 760px) {
-      header { padding: calc(.65rem + env(safe-area-inset-top)) 1rem .65rem; gap: .75rem; }
-      .brand-name { font-size: 1rem; }
-      main { padding: 1rem; }
-      .summary-grid { grid-template-columns: 1fr; }
-      #sq { width: 100%; }
-      .desktop-tbl { display: none; }
-      .mob-list { display: block; }
-      .rc { flex-basis: 145px; }
-    }
-    @media print {
-      @page { size: A4 landscape; margin: 8mm; }
-      body { background: #fff; color: #000; }
-      header, .toolbar, .lg, .ov, .dr, #ts, .no-print { display: none !important; }
-      main { padding: 0; max-width: none; }
-      .po { display: block; margin-bottom: 6px; }
-      .po h2 { margin: 0; font-size: 18px; }
-      .tlw { overflow: visible; border: 2px solid #000; border-radius: 0; }
-      .tl { width: 100%; }
-      .dys { width: auto; flex: 1; grid-template-columns: repeat(var(--n), 1fr); --rh: 112px; }
-      .rc { position: static; flex-basis: 110px; border-right: 2px solid #000; }
-      .bar {
-        background: #fff !important;
-        color: #000 !important;
-        border: 2px solid #000 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .conf { background: #e4f3ea !important; }
-      .acc { background: #e1eef7 !important; border-width: 4px !important; border-style: double !important; }
-      .opz { background: #fdf0d8 !important; border-style: dashed !important; }
-      .bar b, .bar span { white-space: normal; overflow: visible; font-size: 9px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <img class="lgo" alt="Logo Stella Maris Appartamenti" hidden />
-      <span class="brand-name">Stella Maris Appartamenti</span>
-    </div>
-    <nav class="nav-links" id="nav" hidden>
-      <button class="nav-btn on" data-v="pan">Panoramica</button>
-      <button class="nav-btn" data-v="cal">Calendario</button>
-      <button class="nav-btn" id="lo">Esci</button>
-    </nav>
-    <div id="hdr-act" hidden>
-      <button class="b dk sm" data-a="new">+ Nuova prenotazione</button>
-    </div>
-  </header>
-
-  <main id="app"></main>
-  <div id="ov" class="ov" data-a="close" hidden></div>
-  <aside id="dr" class="dr" hidden></aside>
-  <div id="ts" hidden></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-  <script>
-    const U = 'https://qqklguehadybuypsgowd.supabase.co';
-    const K = 'sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2';
-    const ROOMS = ['APPARTAMENTO A', 'APPARTAMENTO B', 'APPARTAMENTO C', 'APPARTAMENTO D'];
-    const LOGO = 'logo.jpeg';
-
-    function setLogo() {
-      if (!LOGO) return;
-      document.querySelectorAll('.lgo').forEach((e) => {
-        e.onload = () => { e.hidden = false; };
-        e.onerror = () => {
-          if (!e.dataset.r) {
-            e.dataset.r = '1';
-            e.src = 'img/' + encodeURI(LOGO);
-          }
-        };
-        e.src = encodeURI(LOGO);
-      });
-    }
-
-    const sb = supabase.createClient(U, K);
-    const $ = (i) => document.getElementById(i);
-    const $$ = (q) => document.querySelectorAll(q);
-    const A = $('app');
-
-    let D = [];
-    let PS = { pulizia: {}, arrivi: {} };
-    let PSL = false;
-    let ED = null;
-    let SL = null;
-    let view = 'pan';
-    let statusFilter = 'tutte';
-    let monthScope = 'month';
-    let searchQuery = '';
-
-    const pad = (n) => String(n).padStart(2, '0');
-    const P = (s) => { const [a, b, c] = s.split('-').map(Number); return Date.UTC(a, b - 1, c); };
-    const dd = (a, b) => Math.round((P(b) - P(a)) / 864e5);
-    const addD = (s, n) => {
-      const t = new Date(P(s) + n * 864e5);
-      return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
-    };
-    const dow = (s) => (new Date(P(s)).getUTCDay() + 6) % 7;
-    const today = () => {
-      const d = new Date();
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    };
-    const it = (s) => s.split('-').reverse().join('/');
-    const MN = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
-    const WD = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
-
-    let cm = { y: +today().slice(0, 4), m: +today().slice(5, 7) - 1 };
-    const mF = () => cm.y + '-' + pad(cm.m + 1) + '-01';
-    const nD = () => new Date(Date.UTC(cm.y, cm.m + 1, 0)).getUTCDate();
-    const mN = () => addD(mF(), nD());
-
-    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const num = (v) => (v == null || v === '' ? null : +v);
-    const eur = (n) => (n || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    const tot = (r) => num(r.prezzo_totale);
-    const cap = (r) => +r.caparra || 0;
-    const saldo = (r) => (tot(r) == null ? null : Math.max(0, tot(r) - cap(r)));
-    const kind = (r) => (r.stato === 'rifiutata' ? 'rif' : r.stato === 'in_attesa' ? 'opz' : cap(r) > 0 && (tot(r) == null || cap(r) < tot(r)) ? 'acc' : 'conf');
-    const KL = { conf: 'Confermata', acc: 'Acconto', opz: 'In attesa', rif: 'Rifiutata' };
-    const live = (r) => r.stato !== 'rifiutata';
-    const conflict = (room, ci, co, st, id) =>
-      st === 'rifiutata'
-        ? null
-        : D.find((x) => x.id != id && x.camera === room && live(x) && !(st === 'in_attesa' && x.stato === 'in_attesa') && ci < x.check_out && co > x.check_in);
-
-    const toast = (m) => {
-      const t = $('ts');
-      t.textContent = m;
-      t.hidden = false;
-      clearTimeout(toast.t);
-      toast.t = setTimeout(() => { t.hidden = true; }, 2600);
-    };
-
-    function wa(t) {
-      t = String(t || '').replace(/[^\d]/g, '').replace(/^00/, '');
-      if (t.length === 10 && t[0] === '3') t = '39' + t;
-      return t;
-    }
-
-    const confTxt = (r) =>
-      `Gentile ${r.nome_cliente},\n\nsiamo lieti di confermare la sua prenotazione: ${r.camera} dal ${it(r.check_in)} al ${it(r.check_out)} (${r.ospiti} ospiti).\n\nLa contatteremo per i dettagli su caparra e arrivo.\n\nA presto a Marina di Camerota!\nStella Maris Appartamenti`;
-
-    function setHeaderAuth(isAuth) {
-      $('nav').hidden = !isAuth;
-      $('hdr-act').hidden = !isAuth;
-      $$('.nav-btn[data-v]').forEach((btn) => {
-        btn.classList.toggle('on', btn.dataset.v === view);
-      });
-    }
-
-    function login(msg = '') {
-      setHeaderAuth(false);
-      A.innerHTML = `<div class="card-box lc">
-        <img class="lgo big" alt="Logo Stella Maris Appartamenti" hidden />
-        <h2 style="text-align:center;margin:0 0 .25rem">Stella Maris Appartamenti</h2>
-        <p style="text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 1.25rem">Accedi al pannello prenotazioni</p>
-        <label class="f"><span>Email</span><input id="e" type="email" placeholder="Email" autocomplete="username"></label>
-        <label class="f"><span>Password</span><input id="p" type="password" placeholder="Password" autocomplete="current-password"></label>
-        <button class="b dk" style="width:100%" id="lg">Entra</button>
-        ${msg ? `<div class="al" style="margin-top:1rem;margin-bottom:0">${esc(msg)}</div>` : ''}
-      </div>`;
-      setLogo();
-      $('lg').onclick = async () => {
-        const { error } = await sb.auth.signInWithPassword({ email: $('e').value, password: $('p').value });
-        if (error) login('Email o password errate');
-        else load();
-      };
-    }
-
-    $('lo').onclick = async () => {
-      await sb.auth.signOut();
-      login();
-    };
-
-    const PK = 'planning_stato';
-    async function loadPS() {
-      let l = {};
-      try { l = JSON.parse(localStorage.getItem(PK) || '{}'); } catch (e) {}
-      let v = null;
-      try {
-        const { data, error } = await sb.from('impostazioni').select('valore').eq('chiave', PK).maybeSingle();
-        if (error) throw error;
-        v = data && data.valore;
-        if (typeof v === 'string') v = JSON.parse(v);
-      } catch (e) { v = null; }
-      PS = Object.assign({ pulizia: {}, arrivi: {} }, v || l);
-      PSL = true;
-    }
-
-    async function savePS() {
-      try { localStorage.setItem(PK, JSON.stringify(PS)); } catch (e) {}
-      const { error } = await sb.from('impostazioni').upsert({ chiave: PK, valore: JSON.stringify(PS) });
-      if (error) toast('Salvato solo su questo dispositivo');
-    }
-
-    async function load() {
-      setHeaderAuth(true);
-      const { data, error } = await sb.from('prenotazioni').select('*').order('check_in');
-      if (error) return login('Sessione scaduta, rientra.');
-      D = data || [];
-      if (!PSL) await loadPS();
-      draw();
-    }
-
-    const inMAll = () => {
-      const f = mF(), nx = mN();
-      const base = monthScope === 'all' ? D : D.filter((r) => r.check_in < nx && r.check_out > f);
-      return [...base].sort((a, b) => (a.check_in < b.check_in ? -1 : 1));
-    };
-
-    const inMCal = () => {
-      const f = mF(), nx = mN();
-      return D.filter((r) => live(r) && r.check_in < nx && r.check_out > f).sort((a, b) => (a.check_in < b.check_in ? -1 : 1));
-    };
-
-    const rooms = (B) => [...ROOMS, ...new Set(B.map((r) => r.camera).filter((c) => !ROOMS.includes(c)))];
-
-    function monthOptsHtml() {
-      let opts = '';
-      for (let i = -18; i <= 18; i++) {
-        const d = new Date(Date.UTC(cm.y, cm.m + i, 1));
-        const v = d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1);
-        opts += `<option value="${v}"${i === 0 ? ' selected' : ''}>${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}</option>`;
-      }
-      return opts;
-    }
-
-    const STATUS_META = {
-      in_attesa: { label: 'In attesa', plural: 'In attesa', cls: 'c-att', desc: 'Richieste da confermare o rifiutare' },
-      confermata: { label: 'Confermata', plural: 'Confermate', cls: 'c-conf', desc: 'Prenotazioni confermate' },
-      rifiutata: { label: 'Rifiutata', plural: 'Rifiutate', cls: 'c-rif', desc: 'Richieste rifiutate' },
-    };
-    const STATUS_ORDER = ['in_attesa', 'confermata', 'rifiutata'];
-
-    function drawPanoramica() {
-      const scoped = inMAll();
-      const counts = { in_attesa: 0, confermata: 0, rifiutata: 0 };
-      scoped.forEach((b) => { if (b.stato in counts) counts[b.stato]++; });
-
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = scoped.filter((b) => {
-        if (statusFilter !== 'tutte' && b.stato !== statusFilter) return false;
-        if (!q) return true;
-        return (
-          b.nome_cliente.toLowerCase().includes(q) ||
-          b.camera.toLowerCase().includes(q) ||
-          (b.telefono || '').toLowerCase().includes(q) ||
-          (b.email_cliente || '').toLowerCase().includes(q)
-        );
-      });
-
-      const scopeLabel = monthScope === 'all' ? 'Tutti i mesi' : `${MN[cm.m]} ${cm.y}`;
-      const groups = (statusFilter === 'tutte' ? STATUS_ORDER : [statusFilter])
-        .map((st) => ({ status: st, items: filtered.filter((b) => b.stato === st) }))
-        .filter((g) => statusFilter !== 'tutte' || g.items.length > 0);
-
-      const toolbarHtml = `<div class="card-box toolbar">
-        <div class="toolbar-left">
-          <div class="seg">
-            <button type="button" class="${monthScope === 'month' ? 'on' : ''}" data-scope="month">Per mese</button>
-            <button type="button" class="${monthScope === 'all' ? 'on' : ''}" data-scope="all">Tutti i mesi</button>
-          </div>
-          ${monthScope === 'month' ? `
-            <button type="button" class="b ol sq" data-m="-1" aria-label="Mese precedente">‹</button>
-            <button type="button" class="b ol sm" data-a="today">Oggi</button>
-            <button type="button" class="b ol sq" data-m="1" aria-label="Mese successivo">›</button>
-            <select id="ms" aria-label="Seleziona mese">${monthOptsHtml()}</select>
-          ` : ''}
-        </div>
-        <input id="sq" type="search" value="${esc(searchQuery)}" placeholder="Cerca ospite o appartamento…" aria-label="Cerca ospite o appartamento" />
-      </div>`;
-
-      const summaryHtml = `<div class="summary-grid">
-        ${STATUS_ORDER.map((st) => {
-          const m = STATUS_META[st];
-          const on = statusFilter === st;
-          return `<button type="button" class="stat-card${on ? ' on' : ''}" data-st="${st}">
-            <div class="stat-top"><span class="stat-title">${m.plural}</span><span class="stat-scope">${esc(scopeLabel)}</span></div>
-            <div class="stat-num num ${m.cls}">${counts[st]}</div>
-            <div class="stat-desc">${m.desc}</div>
-          </button>`;
-        }).join('')}
-      </div>`;
-
-      let listBody = '';
-      if (filtered.length === 0) {
-        listBody = `<div class="empty-box">
-          <p style="font-weight:600;color:var(--text);margin:0 0 .35rem">Nessuna prenotazione trovata</p>
-          <p style="margin:0 0 1rem;font-size:.86rem">Non ci sono prenotazioni per ${esc(scopeLabel.toLowerCase())} con questo filtro.</p>
-          <button type="button" class="b dk sm" data-a="new">+ Nuova prenotazione</button>
-        </div>`;
-      } else {
-        listBody = groups.map((g) => {
-          const m = STATUS_META[g.status];
-          const secHead = statusFilter === 'tutte'
-            ? `<div class="sec-bar"><span class="${m.cls}">${m.plural}</span><span class="num" style="color:var(--muted)">${g.items.length}</span></div>`
-            : '';
-
-          const deskRows = g.items.map((r) => {
-            const n = dd(r.check_in, r.check_out);
-            const t = tot(r), s = saldo(r);
-            const wNum = wa(r.telefono);
-            const stMeta = STATUS_META[r.stato] || STATUS_META.confermata;
-            const waBtn = wNum.length >= 10
-              ? `<a class="b g sm" href="https://wa.me/${wNum}" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>`
-              : `<span class="b ol sm" style="opacity:.45;cursor:default" data-stop="1">No tel.</span>`;
-            return `<tr data-i="${r.id}">
-              <td><b>${esc(r.nome_cliente)}</b><div class="sub num">${esc(r.telefono || r.email_cliente || 'Nessun contatto')}</div></td>
-              <td>${esc(r.camera)}</td>
-              <td class="num"><b>${it(r.check_in)} → ${it(r.check_out)}</b><div class="sub">${n} ${n === 1 ? 'notte' : 'notti'} · ${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</div></td>
-              <td class="num" style="text-align:right">${t == null ? '<span class="sub">Da definire</span>' : `<b>${eur(t)}</b><div class="sub">${s > 0 ? 'Saldo ' + eur(s) : 'Saldato'}</div>`}</td>
-              <td><b class="${stMeta.cls}">${stMeta.label}</b></td>
-              <td style="text-align:right;white-space:nowrap">${waBtn} <button type="button" class="b ol sm" data-i="${r.id}">Gestisci</button></td>
-            </tr>`;
-          }).join('');
-
-          const mobRows = g.items.map((r) => {
-            const n = dd(r.check_in, r.check_out);
-            const t = tot(r), s = saldo(r);
-            const wNum = wa(r.telefono);
-            const stMeta = STATUS_META[r.stato] || STATUS_META.confermata;
-            const waBtn = wNum.length >= 10
-              ? `<a class="b g sm" style="flex:1" href="https://wa.me/${wNum}" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>`
-              : `<span class="b ol sm" style="flex:1;opacity:.45;cursor:default" data-stop="1">Nessun tel.</span>`;
-            return `<div class="mob-row" data-i="${r.id}">
-              <div style="display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.35rem">
-                <div><b>${esc(r.nome_cliente)}</b><div class="sub">${esc(r.camera)} · ${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</div></div>
-                <b class="${stMeta.cls}" style="font-size:.82rem">${stMeta.label}</b>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:#475569;margin-bottom:.65rem" class="num">
-                <span>${it(r.check_in)} → ${it(r.check_out)} (${n} notti)</span>
-                <b>${t == null ? 'Da definire' : s > 0 ? 'Saldo ' + eur(s) : eur(t)}</b>
-              </div>
-              <div style="display:flex;gap:.5rem">${waBtn}<button type="button" class="b ol sm" data-i="${r.id}">Gestisci</button></div>
-            </div>`;
-          }).join('');
-
-          return `${secHead}
-            <div class="desktop-tbl"><table class="btbl"><thead><tr><th>Ospite</th><th>Appartamento</th><th>Soggiorno</th><th style="text-align:right">Totale / Saldo</th><th>Stato</th><th style="text-align:right">Azioni</th></tr></thead><tbody>${deskRows}</tbody></table></div>
-            <div class="mob-list">${mobRows}</div>`;
-        }).join('');
-      }
-
-      const listHtml = `<div class="card-box" style="overflow:hidden">
-        <div class="list-head">
-          <div class="seg">
-            <button type="button" class="${statusFilter === 'tutte' ? 'on' : ''}" data-st="tutte">Tutte (${scoped.length})</button>
-            ${STATUS_ORDER.map((st) => `<button type="button" class="${statusFilter === st ? 'on' : ''}" data-st="${st}">${STATUS_META[st].plural} (${counts[st]})</button>`).join('')}
-          </div>
-          <span class="num" style="font-size:.8rem;color:var(--muted)">${esc(scopeLabel)} · ${filtered.length} ${filtered.length === 1 ? 'prenotazione' : 'prenotazioni'}</span>
-        </div>
-        ${listBody}
-      </div>`;
-
-      A.innerHTML = toolbarHtml + summaryHtml + listHtml;
-    }
-
-    function bar(r, ln, L, N, f, nx) {
-      const cl = r.check_in < f;
-      const a = cl ? 0 : dd(f, r.check_in) + 0.5;
-      const b = Math.min(N, dd(f, r.check_out) + 0.5);
-      const k = kind(r);
-      const s = saldo(r);
-      const ar = PS.arrivi[r.id];
-      const g = cl ? 0 : 3;
-      const h = b >= N ? 0 : 3;
-      const t = `${r.nome_cliente} · ${r.ospiti} ospiti · ${it(r.check_in)} → ${it(r.check_out)} · ${KL[k]}`;
-      return `<button class="bar ${k}${ar === 'out' ? ' out' : ''}" data-i="${r.id}" title="${esc(t)}" style="left:calc(${(a / N) * 100}% + ${g}px);width:calc(${((b - a) / N) * 100}% - ${g + h}px);top:calc(10px + ${ln}*(100% - 20px)/${L});height:calc((100% - 20px)/${L} - ${L > 1 ? 4 : 0}px);${cl ? 'border-top-left-radius:0;border-bottom-left-radius:0;' : ''}${r.check_out > nx ? 'border-top-right-radius:0;border-bottom-right-radius:0;' : ''}"><b>${esc(r.nome_cliente)}</b><span>${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</span><span>${s == null ? 'Prezzo da definire' : s > 0 ? 'Saldo ' + eur(s) : 'Saldato'}</span></button>`;
-    }
-
-    function drawCalendario() {
-      const N = nD(), f = mF(), nx = mN(), td = today(), B = inMCal(), RM = rooms(B);
-      const key = cm.y + '-' + cm.m;
-      const old = $('tlw');
-      const sl = old && SL === key ? old.scrollLeft : null;
-      let hd = '';
-      for (let d = 0; d < N; d++) {
-        const s = addD(f, d), w = dow(s);
-        hd += `<div class="dh${w >= 5 ? ' we' : ''}${s === td ? ' td' : ''}"><small>${WD[w]}</small><b>${d + 1}</b></div>`;
-      }
-
-      const toolbarHtml = `<div class="card-box toolbar no-print">
-        <div class="toolbar-left">
-          <button type="button" class="b ol sq" data-m="-1" aria-label="Mese precedente">‹</button>
-          <button type="button" class="b ol sm" data-a="today">Oggi</button>
-          <button type="button" class="b ol sq" data-m="1" aria-label="Mese successivo">›</button>
-          <select id="ms" aria-label="Seleziona mese">${monthOptsHtml()}</select>
-        </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button type="button" class="b ol sm" data-a="print">Stampa Planning</button>
-          <div class="pw">
-            <button type="button" class="b dk sm" data-a="exp">Esporta ▾</button>
-            <div class="pop" hidden>
-              <button type="button" data-a="csv">Excel / CSV<small>Prenotazioni del mese</small></button>
-              <button type="button" data-a="pdf">PDF<small>Planning mensile A4 orizzontale</small></button>
-            </div>
-          </div>
-        </div>
-      </div>`;
-
-      const rows = RM.map((room) => {
-        const list = B.filter((r) => r.camera === room);
-        const ends = [], ln = new Map();
-        list.forEach((r) => {
-          let i = ends.findIndex((e) => e <= r.check_in);
-          if (i < 0) { i = ends.length; ends.push(r.check_out); }
-          else ends[i] = r.check_out;
-          ln.set(r.id, i);
-        });
-        const L = Math.max(1, ends.length), pu = PS.pulizia[room] || 'pulita';
-        let c = '';
-        for (let d = 0; d < N; d++) {
-          const s = addD(f, d);
-          c += `<div class="dc${dow(s) >= 5 ? ' we' : ''}${s === td ? ' td' : ''}" data-room="${esc(room)}" data-day="${s}"></div>`;
-        }
-        return `<div class="tr"><div class="rc"><b>${esc(room)}</b><button type="button" class="pul ${pu}" data-pul="${esc(room)}">${pu === 'pulita' ? 'Pulita' : 'Da pulire'}</button></div><div class="dys" style="--rh:${Math.max(108, 20 + L * 66)}px">${c}${list.map((r) => bar(r, ln.get(r.id), L, N, f, nx)).join('')}</div></div>`;
-      }).join('');
-
-      A.innerHTML = `${toolbarHtml}
-        <div class="lg">
-          <span><i class="conf"></i>Confermata</span>
-          <span><i class="acc"></i>Acconto versato</span>
-          <span><i class="opz"></i>In attesa</span>
-        </div>
-        <div class="po"><img class="lgo" alt="Logo" hidden style="margin-bottom:4px"><h2>Stella Maris Appartamenti · Planning ${MN[cm.m]} ${cm.y}</h2></div>
-        <div class="tlw" id="tlw"><div class="tl" style="--n:${N}"><div class="tr hd"><div class="rc"><b>Appartamento</b></div><div class="dys">${hd}</div></div>${rows}</div></div>`;
-
-      const w = $('tlw'), i = dd(f, td);
-      if (sl != null) w.scrollLeft = sl;
-      else if (i >= 0 && i < N) w.scrollLeft = Math.max(0, i * 78 - 160);
-      SL = key;
-      setLogo();
-    }
-
-    function draw() {
-      setHeaderAuth(true);
-      if (view === 'pan') drawPanoramica();
-      else drawCalendario();
-    }
-
-    function openDr(r, room, ci) {
-      ED = r ? r.id : null;
-      const v = r || {
-        camera: room || ROOMS[0],
-        nome_cliente: '',
-        telefono: '',
-        email_cliente: '',
-        ospiti: 2,
-        check_in: ci || today(),
-        check_out: addD(ci || today(), 1),
-        prezzo_totale: '',
-        caparra: '',
-        tassa_soggiorno: '',
-        note: '',
-        stato: 'confermata',
-      };
-      const ar = r && PS.arrivi[r.id];
-      const ro = rooms([v]);
-      const wNum = r ? wa(r.telefono) : '';
-
-      $('dr').innerHTML = `<div class="dhd">
-          <div><h3>${r ? esc(r.nome_cliente) : 'Nuova prenotazione'}</h3><small style="color:var(--muted)">${r ? KL[kind(r)] + (ar === 'in' ? ' · in casa' : ar === 'out' ? ' · partito' : '') : 'Inserimento diretto'}</small></div>
-          <button type="button" class="x" data-a="close" aria-label="Chiudi">✕</button>
-        </div>
-        <div class="db">
-          <div class="al" id="al" hidden></div>
-          <label class="f"><span>Appartamento</span><select id="fr">${ro.map((x) => `<option${x === v.camera ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-          <label class="f"><span>Nome ospite *</span><input id="fn" autocomplete="off" value="${esc(v.nome_cliente)}"></label>
-          <div class="two">
-            <label class="f"><span>Telefono</span><input id="fp" type="tel" value="${esc(v.telefono)}"></label>
-            <label class="f"><span>Email</span><input id="fe" type="email" value="${esc(v.email_cliente)}"></label>
-          </div>
-          <div class="two">
-            <label class="f"><span>Check-in</span><input id="fi" type="date" value="${v.check_in}"></label>
-            <label class="f"><span>Check-out</span><input id="fo" type="date" value="${v.check_out}"></label>
-          </div>
-          <div class="two">
-            <label class="f"><span>Numero ospiti</span><input id="fg" type="number" min="1" value="${v.ospiti}"></label>
-            <div class="f"><span>Notti</span><div class="nt-box num" id="nn">1</div></div>
-          </div>
-          <div class="two">
-            <label class="f"><span>Prezzo totale €</span><input id="fz" type="number" step="0.01" min="0" value="${v.prezzo_totale ?? ''}"></label>
-            <label class="f"><span>Acconto versato €</span><input id="fc" type="number" step="0.01" min="0" value="${v.caparra || ''}"></label>
-          </div>
-          <label class="f"><span>Tassa di soggiorno € (non rientra nel saldo)</span><input id="fx" type="number" step="0.01" min="0" value="${v.tassa_soggiorno || ''}" placeholder="0"></label>
-          <div class="sum2" id="dsum"></div>
-          <label class="f"><span>Stato prenotazione</span><select id="fs">
-            <option value="in_attesa"${v.stato === 'in_attesa' ? ' selected' : ''}>In attesa</option>
-            <option value="confermata"${v.stato === 'confermata' ? ' selected' : ''}>Confermata</option>
-            <option value="rifiutata"${v.stato === 'rifiutata' ? ' selected' : ''}>Rifiutata</option>
-          </select></label>
-          <label class="f"><span>Note</span><textarea id="ft" rows="3">${esc(v.note)}</textarea></label>
-          ${r ? `<div class="qa">
-            <span style="font-size:.78rem;font-weight:600;color:var(--muted);width:100%">Azioni rapide</span>
-            ${wNum.length >= 10 ? `<a class="b g sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wNum}">Apri WhatsApp cliente</a>` : ''}
-            <button type="button" class="b ol sm" data-a="saldo" data-save>Registra saldo</button>
-            ${ar === 'in' ? '<button type="button" class="b ol sm" data-a="co-ask">Check-out</button>' : ar === 'out' ? '<button type="button" class="b ol sm" data-a="undo">Annulla check-out</button>' : '<button type="button" class="b ol sm" data-a="ci">Check-in</button>'}
-          </div>
-          <div class="confirm-box" id="co-conf" hidden style="margin-top:.5rem"></div>` : ''}
-        </div>
-        <div class="df">
-          <div class="confirm-box danger" id="del-conf" hidden>
-            <p style="margin:0 0 .5rem;font-weight:600">Cancellare definitivamente questa prenotazione?</p>
-            <div class="df-row">
-              <button type="button" class="b sm" style="background:var(--red)" data-a="del-ok">Sì, cancella</button>
-              <button type="button" class="b ol sm" data-a="del-no">Annulla</button>
-            </div>
-          </div>
-          <button type="button" class="b g" style="width:100%" data-a="save" data-save>${r ? 'Salva modifiche' : 'Salva prenotazione'}</button>
-          <div class="df-row">
-            ${r && r.stato === 'in_attesa' ? '<button type="button" class="b dk sm" style="flex:1" data-a="ok" data-save>Conferma e WhatsApp</button><button type="button" class="b ol sm" data-a="no">Rifiuta</button>' : ''}
-            ${r ? '<button type="button" class="b rd sm" style="margin-left:auto" data-a="del-ask">Cancella</button>' : ''}
-          </div>
-        </div>`;
-
-      $('ov').hidden = $('dr').hidden = false;
-      upd();
-    }
-
-    const closeDr = () => { $('ov').hidden = $('dr').hidden = true; ED = null; };
-
-    function upd() {
-      const ci = $('fi').value, co = $('fo').value, ok = ci && co && co > ci;
-      const t = num($('fz').value), c = +$('fc').value || 0;
-      const st = t == null ? ['#64748b', 'Prezzo da definire'] : c <= 0 ? ['#b45309', 'Da incassare'] : c < t ? ['#1d6a96', 'Acconto versato'] : ['#15803d', 'Saldato'];
-      $('nn').textContent = ok ? dd(ci, co) : '—';
-      $('dsum').innerHTML = `<span><small style="color:var(--muted);display:block">Saldo da incassare</small><b class="num" style="font-size:1.1rem">${t == null ? '—' : eur(Math.max(0, t - c))}</b></span><b style="font-size:.8rem;color:${st[0]}">${st[1]}</b>`;
-
-      let m = '';
-      if (ci && co && co <= ci) m = 'Il check-out deve essere dopo il check-in.';
-      else if (ok) {
-        const x = conflict($('fr').value, ci, co, $('fs').value, ED);
-        if (x) m = `<b>Date non disponibili.</b> ${esc($('fr').value)} è già occupato da <b>${esc(x.nome_cliente)}</b> dal ${it(x.check_in)} al ${it(x.check_out)}.`;
-      }
-      $('al').hidden = !m;
-      $('al').innerHTML = m;
-      $$('[data-save]').forEach((b) => { b.disabled = !!m; });
-    }
-
-    async function dbw(fn, pl) {
-      let x = await fn(pl);
-      if (x.error && /tassa_soggiorno/.test(x.error.message || '')) {
-        const { tassa_soggiorno, ...p } = pl;
-        x = await fn(p);
-      }
-      return x;
-    }
-
-    async function save(extra) {
-      const nome = $('fn').value.trim(), ci = $('fi').value, co = $('fo').value;
-      if (!nome || !ci || co <= ci) {
-        $('al').hidden = false;
-        $('al').innerHTML = 'Inserisci il nome dell’ospite e date valide (check-out dopo check-in).';
-        return null;
-      }
-      const pl = {
-        camera: $('fr').value,
-        nome_cliente: nome,
-        telefono: $('fp').value.trim() || null,
-        email_cliente: $('fe').value.trim() || null,
-        ospiti: +$('fg').value || 1,
-        check_in: ci,
-        check_out: co,
-        prezzo_totale: num($('fz').value),
-        caparra: +$('fc').value || 0,
-        tassa_soggiorno: +$('fx').value || 0,
-        note: $('ft').value.trim() || null,
-        stato: $('fs').value,
-        ...extra,
-      };
-      if (conflict(pl.camera, ci, co, pl.stato, ED)) { upd(); return null; }
-      $$('.df button').forEach((b) => { b.disabled = true; });
-      if (!ED) pl.consenso_privacy = true;
-
-      const { error } = await dbw((x) => (ED ? sb.from('prenotazioni').update(x).eq('id', ED) : sb.from('prenotazioni').insert(x)), pl);
-      if (error) {
-        $$('.df button').forEach((b) => { b.disabled = false; });
-        $('al').hidden = false;
-        $('al').innerHTML = error.code === '23P01' || /no_overlap/.test(error.message || '')
-          ? '<b>Date non disponibili.</b> Esiste già una prenotazione sovrapposta su questo appartamento.'
-          : 'Errore salvataggio: ' + esc(error.message);
-        return null;
-      }
-      if (ci >= mN() || co <= mF()) cm = { y: +ci.slice(0, 4), m: +ci.slice(5, 7) - 1 };
-      closeDr();
-      toast('Prenotazione salvata');
-      await load();
-      return pl;
-    }
-
-    function printP() {
-      const t = document.title;
-      document.title = `Planning Stella Maris Appartamenti - ${MN[cm.m]} ${cm.y}`;
-      window.print();
-      setTimeout(() => { document.title = t; }, 500);
-    }
-
-    function dl(blob, name) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-    }
-
-    function csv() {
-      const m = (v) => (v == null ? '' : v.toFixed(2).replace('.', ','));
-      const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-      const x = (v) => (/^[=@+\-]/.test(v || '') ? "'" + v : v);
-      const H = ['Appartamento', 'Ospite', 'Telefono', 'Email', 'N. ospiti', 'Check-in', 'Check-out', 'Notti', 'Stato', 'Prezzo totale €', 'Acconto versato €', 'Saldo da incassare €', 'Tassa di soggiorno €', 'Note'];
-      const L = inMCal().sort((a, b) => (a.camera + a.check_in < b.camera + b.check_in ? -1 : 1)).map((r) => [
-        r.camera, x(r.nome_cliente), r.telefono, x(r.email_cliente), r.ospiti, it(r.check_in), it(r.check_out), dd(r.check_in, r.check_out), KL[kind(r)], m(tot(r)), m(cap(r)), m(saldo(r)), m(+r.tassa_soggiorno || 0), x(r.note),
-      ]);
-      dl(new Blob(['\ufeff' + [H, ...L].map((r) => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `prenotazioni-${cm.y}-${pad(cm.m + 1)}.csv`);
-    }
-
-    const jl = (s) => new Promise((ok, ko) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = ko; document.head.appendChild(e); });
-
-    async function pdf() {
-      toast('Preparo il PDF…');
-      if (!window.jspdf) {
-        try { await jl('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }
-        catch (e) { toast('Connessione assente: usa Stampa Planning'); return; }
-      }
-      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      const N = nD(), f = mF(), nx = mN(), td = today(), B = inMCal(), RM = rooms(B);
-      const M = 10, RW = 36, cw = (297 - 2 * M - RW) / N, y0 = M + 22, hh = 11, rh = Math.min(36, (210 - M - y0 - hh) / RM.length);
-      const C = { conf: [[228, 243, 234], [31, 122, 77]], acc: [[225, 238, 247], [29, 106, 150]], opz: [[253, 240, 216], [166, 93, 3]] };
-      const fit = (t, w) => { t = String(t); while (t.length > 1 && doc.getTextWidth(t) > w) t = t.slice(0, -1); return t; };
-      const pe = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' EUR';
-
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
-      doc.text(`Stella Maris Appartamenti - Planning ${MN[cm.m]} ${cm.y}`, M, M + 6);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-      doc.text('Stampato il ' + it(td), 297 - M, M + 6, { align: 'right' });
-
-      doc.setLineWidth(0.2); doc.setDrawColor(150); doc.rect(M, y0, RW, hh);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
-      doc.text('Appartamento', M + 2, y0 + 6.5);
-
-      for (let d = 0; d < N; d++) {
-        const s = addD(f, d), w = dow(s), x = M + RW + d * cw;
-        if (w >= 5 || s === td) { doc.setFillColor(...(s === td ? [255, 236, 170] : [235, 235, 235])); doc.rect(x, y0, cw, hh, 'F'); }
-        doc.rect(x, y0, cw, hh);
-        doc.setFontSize(6); doc.setFont('helvetica', 'normal'); doc.text(WD[w], x + cw / 2, y0 + 4, { align: 'center' });
-        doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.text(String(d + 1), x + cw / 2, y0 + 9, { align: 'center' });
-      }
-
-      RM.forEach((room, ri) => {
-        const y = y0 + hh + ri * rh, list = B.filter((r) => r.camera === room), ends = [], ln = new Map();
-        list.forEach((r) => {
-          let i = ends.findIndex((e) => e <= r.check_in);
-          if (i < 0) { i = ends.length; ends.push(r.check_out); } else ends[i] = r.check_out;
-          ln.set(r.id, i);
-        });
-        const L = Math.max(1, ends.length);
-        doc.setDrawColor(150); doc.rect(M, y, RW, rh);
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(fit(room, RW - 4), M + 2, y + 7);
-        for (let d = 0; d < N; d++) {
-          const s = addD(f, d), x = M + RW + d * cw;
-          if (dow(s) >= 5 || s === td) { doc.setFillColor(...(s === td ? [255, 247, 215] : [240, 240, 240])); doc.rect(x, y, cw, rh, 'F'); }
-          doc.rect(x, y, cw, rh);
-        }
-        list.forEach((r) => {
-          const cl = r.check_in < f, a = cl ? 0 : dd(f, r.check_in) + 0.5, b = Math.min(N, dd(f, r.check_out) + 0.5), k = kind(r);
-          const bx = M + RW + a * cw + (cl ? 0 : 0.4), bw = (b - a) * cw - (cl ? 0 : 0.4) - (b >= N ? 0 : 0.4);
-          const bh = (rh - 4) / L - (L > 1 ? 1 : 0), by = y + 2 + ln.get(r.id) * (rh - 4) / L;
-          doc.setFillColor(...C[k][0]); doc.setDrawColor(...C[k][1]); doc.setLineWidth(0.5);
-          doc.setLineDashPattern(k === 'opz' ? [1, 0.7] : [], 0);
-          doc.roundedRect(bx, by, bw, bh, 1, 1, 'FD');
-          doc.setLineDashPattern([], 0); doc.setTextColor(0);
-          const s = saldo(r), T = [[r.nome_cliente, 1], [r.ospiti + ' osp.', 0], [s == null ? 'Prezzo da def.' : s > 0 ? 'Saldo ' + pe(s) : 'Saldato', 0]];
-          T.forEach(([t, bd], i) => {
-            if (3.4 + i * 3.2 > bh) return;
-            doc.setFont('helvetica', bd ? 'bold' : 'normal');
-            doc.setFontSize(bd ? 7.5 : 6.5);
-            doc.text(fit(t, bw - 2), bx + 1.2, by + 3.4 + i * 3.2);
-          });
-        });
-        doc.setLineWidth(0.2);
-      });
-      doc.save(`planning-${cm.y}-${pad(cm.m + 1)}.pdf`);
-    }
-
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDr(); });
-    document.addEventListener('input', (e) => {
-      if (e.target.id === 'sq') {
-        searchQuery = e.target.value;
-        const pos = e.target.selectionStart;
-        draw();
-        const el = $('sq');
-        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
-        return;
-      }
-      if (e.target.closest('#dr')) upd();
-    });
-    document.addEventListener('change', (e) => {
-      if (e.target.id === 'ms') {
-        const [y, m] = e.target.value.split('-');
-        cm = { y: +y, m: m - 1 };
-        draw();
-      } else if (e.target.closest('#dr')) upd();
-    });
-
-    document.addEventListener('click', async (e) => {
-      if (e.target.closest('[data-stop]')) return;
-      if (!e.target.closest('.pw')) $$('.pop').forEach((p) => { p.hidden = true; });
-      const el = e.target.closest('[data-a],[data-m],[data-v],[data-st],[data-scope],[data-pul],[data-i],[data-room]');
-      if (!el) return;
-      const d = el.dataset, r = ED != null ? D.find((x) => x.id == ED) : null;
-
-      if (d.v) { view = d.v; return draw(); }
-      if (d.scope) { monthScope = d.scope; return draw(); }
-      if (d.st) {
-        statusFilter = (el.classList.contains('stat-card') && statusFilter === d.st) ? 'tutte' : d.st;
-        return draw();
-      }
-      if (d.m) {
-        const nd = new Date(Date.UTC(cm.y, cm.m + (+d.m), 1));
-        cm = { y: nd.getUTCFullYear(), m: nd.getUTCMonth() };
-        return draw();
-      }
-      if (d.pul) {
-        PS.pulizia[d.pul] = (PS.pulizia[d.pul] || 'pulita') === 'pulita' ? 'da_pulire' : 'pulita';
-        draw();
-        return savePS();
-      }
-      if (d.i && !d.a) return openDr(D.find((x) => x.id == d.i));
-      if (d.room) return openDr(null, d.room, d.day);
-
-      switch (d.a) {
-        case 'close': return closeDr();
-        case 'new': return openDr(null, null, today());
-        case 'today': cm = { y: +today().slice(0, 4), m: +today().slice(5, 7) - 1 }; SL = null; return draw();
-        case 'exp': { const p = el.nextElementSibling; p.hidden = !p.hidden; return; }
-        case 'print': return printP();
-        case 'csv': $$('.pop').forEach((p) => { p.hidden = true; }); return csv();
-        case 'pdf': $$('.pop').forEach((p) => { p.hidden = true; }); return pdf();
-        case 'save': return void await save();
-        case 'saldo':
-          if ($('fz').value === '') return toast('Inserisci prima il prezzo totale');
-          $('fc').value = $('fz').value;
-          upd();
-          return void await save();
-        case 'ok': {
-          $('fs').value = 'confermata';
-          upd();
-          const p = await save();
-          if (p && wa(p.telefono).length >= 10) {
-            const a = document.createElement('a');
-            a.href = `https://wa.me/${wa(p.telefono)}?text=${encodeURIComponent(confTxt(p))}`;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          }
-          return;
-        }
-        case 'no': {
-          const { error } = await sb.from('prenotazioni').update({ stato: 'rifiutata' }).eq('id', r.id);
-          if (error) return toast('Errore: ' + error.message);
-          closeDr();
-          toast('Richiesta rifiutata');
-          return load();
-        }
-        case 'ci': PS.arrivi[r.id] = 'in'; break;
-        case 'undo': delete PS.arrivi[r.id]; break;
-        case 'co-ask': {
-          const s = saldo(r);
-          if (s > 0) {
-            const box = $('co-conf');
-            box.innerHTML = `<p style="margin:0 0 .45rem">Resta un saldo di <b>${eur(s)}</b>. Confermi il check-out?</p><div class="df-row"><button type="button" class="b sm" style="background:var(--amber)" data-a="co-ok">Conferma check-out</button><button type="button" class="b ol sm" data-a="co-no">Annulla</button></div>`;
-            box.hidden = false;
-            return;
-          }
-          PS.arrivi[r.id] = 'out'; PS.pulizia[r.camera] = 'da_pulire'; break;
-        }
-        case 'co-ok': PS.arrivi[r.id] = 'out'; PS.pulizia[r.camera] = 'da_pulire'; break;
-        case 'co-no': $('co-conf').hidden = true; return;
-        case 'del-ask': $('del-conf').hidden = false; return;
-        case 'del-no': $('del-conf').hidden = true; return;
-        case 'del-ok': {
-          const { error } = await sb.from('prenotazioni').delete().eq('id', r.id);
-          if (error) return toast('Errore: ' + error.message);
-          delete PS.arrivi[r.id];
-          closeDr();
-          toast('Prenotazione cancellata');
-          return load();
-        }
-      }
-
-      if (['ci', 'undo', 'co-ask', 'co-ok'].includes(d.a)) {
-        closeDr();
-        draw();
-        toast('Aggiornato');
-        savePS();
-      }
-    });
-
-    setLogo();
-    sb.auth.getSession().then(({ data }) => (data.session ? load() : login()));
-  </script>
-</body>
-</html>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stella Maris Appartamenti – B&B a Marina di Camerota, Cilento</title>
+<meta name="description" content="Stella Maris Appartamenti: B&B e appartamenti vacanza a Marina di Camerota (Cilento), vicino al mare. Controlla le date libere e richiedi la disponibilità senza impegno.">
+<meta name="keywords" content="B&B Marina di Camerota, appartamenti Marina di Camerota, vacanze Cilento, bed and breakfast Cilento, Stella Maris">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Stella Maris Appartamenti">
+<meta property="og:title" content="Stella Maris Appartamenti – Marina di Camerota"><meta property="og:description" content="Appartamenti a Marina di Camerota, nel cuore del Cilento. Richiedi la disponibilità.">
+<meta property="og:image" content="https://live-classifica.pages.dev/vista%20casa.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e3a52"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BedAndBreakfast","name":"Stella Maris Appartamenti","address":{"@type":"PostalAddress","addressLocality":"Marina di Camerota","addressRegion":"SA","addressCountry":"IT"},"identifier":"IT065021C2MOCDGFGN","telephone":"+393283012517","image":"https://live-classifica.pages.dev/vista%20casa.jpg"}</script>
+<style>
+:root{--calce:#faf8f3;--sabbia:#eadfca;--sabbia2:#f3ece0;--mare:#0e3a52;--mare2:#1d6486;--terra:#a84a33;--oro:#b48a2c;--ink:#16272f;--muted:#53646b;--line:#ddd2bd;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--calce);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.015em;color:var(--mare);margin:0}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:1.2rem}h3{font-size:1.5rem}
+a{color:var(--mare2)}:focus-visible{outline:3px solid var(--oro);outline-offset:3px}p{margin:0 0 1.1rem}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:0 0 1rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:currentColor}
+section{max-width:1180px;margin:auto;padding:clamp(4.5rem,9vw,8.5rem) clamp(1.2rem,5vw,3rem)}.sand{background:var(--sabbia2)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr;position:relative;color:#fff;background:url("img/vista%20casa.jpg") center/cover no-repeat,url("vista%20casa.jpg") center/cover no-repeat,var(--mare)}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(8,30,43,.42)}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1.2rem,5vw,3.5rem)}
+#logo,#logo2{height:64px;width:auto;border-radius:14px;background:#fcfbf7}#logo[hidden],#logo2[hidden]{display:none}
+.links{display:flex;gap:clamp(.9rem,2.6vw,2.4rem)}.links a{color:#fff;text-decoration:none;font-size:.9rem;letter-spacing:.04em;padding:.7rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}.links a:hover{background-size:100% 1px}
+.hc{position:relative;z-index:2;align-self:end;padding:0 clamp(1.2rem,5vw,3.5rem) clamp(2.5rem,7vw,6rem);max-width:980px}
+.hc .eyebrow{color:#f0dba8}.hero h1{color:#fff;font-size:clamp(3.2rem,10vw,8.2rem);letter-spacing:-.03em;line-height:.95}.hero h1 span{display:block;font-style:italic;font-weight:400;color:var(--sabbia)}
+.sub{font-size:clamp(1.05rem,2vw,1.35rem);max-width:34rem;margin:1.6rem 0 2rem;color:#f6f0e4}.acts{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap}
+.hc>*{animation:rise 1s var(--ease) both}.hc>*:nth-child(2){animation-delay:.12s}.hc>*:nth-child(3){animation-delay:.24s}.hc>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:6px;padding:.95rem 1.8rem;min-height:48px;font:inherit;font-size:.92rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),background .3s}
+.btn:hover{background:#8f3c28;transform:translateY(-2px)}.btn.w{background:#1f8f4e}
+.lnk{color:#fff;font-weight:500;text-decoration:none;padding:.7rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--ease)}.lnk:hover{background-size:0 1px}
+/* offriamo */
+.two-col{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,5.5rem);align-items:stretch}
+.posto-card{position:relative;overflow:hidden;border-radius:16px;min-height:420px;padding:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:url("anteprima.jpeg") center/cover no-repeat,url("img/anteprima.jpeg") center/cover no-repeat,var(--mare)}
+.posto-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,43,.2) 0%,rgba(8,30,43,.78) 100%);pointer-events:none}
+.posto-card>*{position:relative;z-index:1}
+.posto-card .eyebrow{color:#f0dba8}.posto-card h2{color:#fff;margin-bottom:.8rem}.posto-card .cin{color:#e6edf0;margin-top:.4rem;margin-bottom:0}
+.lead{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.45;color:var(--mare)}
+.cin{font-size:.85rem;letter-spacing:.14em;color:var(--muted);margin-top:1.5rem}
+.facts{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;border-top:1px solid var(--line)}
+.facts li{padding-top:1.2rem;font-size:.92rem;color:var(--muted);line-height:1.4}.facts b{display:block;font:500 clamp(1.8rem,3.4vw,2.7rem)/1 var(--serif);color:var(--terra);margin-bottom:.4rem}
+/* appartamenti */
+.cards{display:grid;gap:clamp(3.5rem,8vw,7rem);margin-top:3rem}
+.card{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,4.5vw,4.5rem);align-items:center}
+.card:nth-child(even){grid-template-columns:1fr 1.4fr}.card:nth-child(even) .strip{order:2}
+.strip{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:var(--sabbia)}
+.strip .tr{display:flex;height:100%;transition:transform .7s var(--ease)}.strip figure{margin:0;flex:0 0 100%;height:100%}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform 1.2s var(--ease)}.strip:hover img{transform:scale(1.03)}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(250,248,243,.94);color:var(--mare);font-size:1.5rem;line-height:1;cursor:pointer;z-index:2;transition:background .3s,transform .3s var(--ease)}
+.nv:hover{background:#fff;transform:translateY(-50%) scale(1.08)}.nv.p{left:12px}.nv.n{right:12px}.strip.one .nv{display:none}
+.cb h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}.pl{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:.8rem 0 1.2rem}
+.ft{list-style:none;padding:0;margin:0 0 1.8rem;display:grid;gap:.35rem}.ft li{position:relative;padding-left:1.5rem}.ft li::before{content:"";position:absolute;left:0;top:.85em;width:.9rem;height:1px;background:var(--oro)}
+/* video */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start;justify-items:center}
+.vid{width:100%;max-width:calc(74svh * var(--ar,0.5625));min-width:0}
+.vid video{width:100%;display:block;height:auto;aspect-ratio:var(--ar,9/16);object-fit:cover;object-position:center;background:var(--mare);border-radius:16px}.vid div{padding:1.1rem 0 0}.vid h3{margin-bottom:.3rem}.vid p{color:var(--muted);font-size:.95rem}
+/* foto a schermo intero */
+#lb{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:rgba(8,26,37,.96);color:#fff;overflow:hidden}
+#lb[open]{display:grid;place-items:center}#lb::backdrop{background:transparent}
+#lb img{max-width:min(94vw,1500px);max-height:84dvh;object-fit:contain;border-radius:6px;display:block;touch-action:pan-y}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));text-align:center;font-size:.95rem;color:#e6edf0}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(250,248,243,.94);color:var(--mare);font-size:1.7rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+#lb button:hover{background:#fff}#lb .lp{left:clamp(.6rem,2vw,1.5rem);top:50%;margin-top:-26px}#lb .ln{right:clamp(.6rem,2vw,1.5rem);top:50%;margin-top:-26px}
+#lb .lx{right:clamp(.6rem,2vw,1.5rem);top:calc(.8rem + env(safe-area-inset-top));font-size:1.5rem}
+body:has(#lb[open]){overflow:hidden}
+/* richiesta */
+.tabs{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin:2rem 0 1.8rem;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px;padding:.5rem .1rem;font:inherit;font-size:.82rem;letter-spacing:.12em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}.tabs .on{color:var(--mare);border-color:var(--terra)}
+.wrap{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(2rem,6vw,5.5rem);align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem;position:sticky;top:1.5rem}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font:500 1.3rem var(--serif);color:var(--mare);text-transform:capitalize}
+.ch button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--mare);transition:background .3s}.ch button:hover{background:var(--sabbia2)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.g b{font-size:.7rem;letter-spacing:.1em;color:var(--muted);padding-bottom:.3rem}
+.d{min-height:44px;border:0;border-radius:10px;background:transparent;font:inherit;color:var(--ink);cursor:pointer;transition:background .25s}.d:hover:not(:disabled){background:var(--sabbia)}
+.d.x{background:#f3ddd3;color:#7e3523;text-decoration:line-through}.d:disabled{opacity:.38;cursor:not-allowed}.d.r{background:var(--sabbia)}.d.s,.d.s:hover{background:var(--mare);color:#fff}
+#hint{color:var(--muted)}
+form{display:grid;gap:1.4rem;max-width:560px}label{display:grid;gap:.1rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+input,select,textarea{font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);padding:.6rem 0;border:0;border-bottom:1px solid #b9ad94;border-radius:0;background:transparent;width:100%;min-height:46px;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--terra);box-shadow:0 1px 0 var(--terra)}textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.chk{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink)}.chk input{width:22px;min-height:22px;margin-top:.25rem;accent-color:var(--terra)}.hp{position:absolute;left:-9999px}
+#msg{padding:1rem;border-radius:10px;display:none}#msg.ko{display:block;background:#f3ddd3;color:#6d2b1c}#ok{display:none;background:var(--sabbia2);border-left:3px solid var(--oro);border-radius:10px;padding:1.5rem}
+/* mappa, footer, dialog */
+.mapbox{position:relative;border-radius:16px;overflow:hidden;min-height:360px;background:var(--sabbia2);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;margin:1.5rem 0 1.2rem}.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mappa .btn{margin:0 .6rem .6rem 0}
+footer{background:var(--mare);color:#d9e4e8;padding:4rem clamp(1.2rem,5vw,3rem) 6rem;font-size:.92rem;text-align:left}footer>*{max-width:1180px;margin-left:auto;margin-right:auto}footer a{color:#fff}footer b{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#fff}#logo2{display:block;margin:0 0 1.5rem max(0px,calc((100% - 1180px)/2))!important}
+.wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:20;transition:transform .3s var(--ease)}.wa:hover{transform:scale(1.08)}
+dialog{max-width:640px;border:0;border-radius:14px;padding:2rem;color:var(--ink);background:var(--calce)}dialog::backdrop{background:rgba(14,58,82,.55)}dialog h2{font-size:1.8rem}dialog p{font-size:.95rem}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.two-col,.wrap{grid-template-columns:1fr}.posto-card{min-height:320px}.vids{grid-template-columns:1fr}.cal{position:static}.card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .strip{order:0}.links{display:none}.facts{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><nav class="top" aria-label="Principale"><img id="logo" alt="Logo Stella Maris Appartamenti" hidden><div class="links"><a href="#camere">Appartamenti</a><a href="#video">Video</a><a href="#richiesta">Disponibilità</a><a href="#mappa">Dove siamo</a></div></nav>
+<div class="hc"><p class="eyebrow">Marina di Camerota · Cilento</p><h1>Stella Maris <span>Appartamenti</span></h1><p class="sub">A Marina di Camerota, nel Cilento: tre appartamenti con vista mare, spazio esterno privato e parcheggio.</p><div class="acts"><a class="btn" href="#richiesta">Richiedi disponibilità</a><a class="lnk" href="#camere">Scopri gli appartamenti</a></div></div></header>
+<section id="offriamo"><div class="two-col"><div class="posto-card" id="postoCard"><p class="eyebrow">Il posto</p><h2>Il tuo posto a Marina di Camerota</h2><p class="cin">CIN: IT065021C2MOCDGFGN</p></div>
+<div><p class="lead">Svegliarsi con il mare davanti, prendere un caffè nel proprio spazio esterno privato, tornare la sera in un appartamento fresco grazie all'aria condizionata: a Stella Maris trovi tutto per sentirti a casa. Hai a disposizione il parcheggio privato, il Wi-Fi gratuito e un benvenuto caloroso anche per il tuo animale. Gli appartamenti ospitano da 2 a 4 persone.</p>
+<p>Il mare è a circa 300 metri, ma la strada per raggiungerlo è in salita ripida: ti consigliamo di venire in auto, così puoi contare sul parcheggio privato dall'arrivo alla partenza. Il soggiorno minimo è di 4 notti, il tempo giusto per rallentare e goderti il Cilento.</p>
+<ul class="facts"><li><b>300 m</b>dal mare, con una salita ripida</li><li><b>2–4</b>persone negli appartamenti</li><li><b>4 notti</b>di soggiorno minimo</li></ul></div></div></section>
+
+<div class="sand"><section id="camere"><p class="eyebrow">Gli alloggi</p><h2>I nostri appartamenti</h2><div class="cards" id="cards"></div></section></div>
+<section id="video"><p class="eyebrow">In movimento</p><h2>Scopri la struttura in video</h2><p>Guarda il panorama che ti aspetta e quanto è vicina la spiaggia.</p><div class="vids"><article class="vid"><video controls playsinline preload="metadata"><source src="panorama.mp4" type="video/mp4"><source src="img/panorama.mp4" type="video/mp4"><source src="video/panorama.mp4" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Il panorama</h3><p>La vista che ti accoglie quando arrivi.</p></div></article><article class="vid"><video controls playsinline preload="metadata"><source src="distanza%20spiaggia.mp4" type="video/mp4"><source src="img/distanza%20spiaggia.mp4" type="video/mp4"><source src="video/distanza%20spiaggia.mp4" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><div><h3>Quanto dista la spiaggia</h3><p>Circa 300 metri dagli appartamenti, con una salita ripida da mettere in conto.</p></div></article></div></section>
+<section id="richiesta"><p class="eyebrow">Prenota senza impegno</p><h2>Disponibilità e richiesta</h2><p>Scegli l'appartamento e tocca arrivo e partenza. Soggiorno minimo 4 notti. Le date barrate sono già occupate.</p>
+<div class="tabs" id="tabs"></div>
+<div class="wrap"><div class="cal"><div class="ch"><button id="pv" aria-label="Mese precedente">‹</button><span id="mt"></span><button id="nx" aria-label="Mese successivo">›</button></div><div class="g" id="g"></div><p id="hint" style="font-size:.9rem;margin:.7rem 0 0"></p></div>
+<div class="fcol"><form id="f"><label>Appartamento<select id="rs"></select></label>
+<div class="two"><label>Arrivo<input type="date" id="ci" required></label><label>Partenza<input type="date" id="co" required></label></div>
+<div class="two"><label>Ospiti<input type="number" id="gu" min="1" max="12" value="2" required></label><label>Telefono<input id="ph" type="tel" autocomplete="tel" required></label></div>
+<label>Nome e cognome<input id="na" required maxlength="120" autocomplete="name"></label><label>Email<input id="em" type="email" required autocomplete="email"></label>
+<label>Note e richieste particolari<textarea id="nt" rows="3" required minlength="3" maxlength="1500" placeholder="Orario di arrivo previsto, presenza di bambini o animali, esigenze particolari…"></textarea></label><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" id="pc" required><span>Ho letto l'<a href="#" id="pl">informativa privacy</a> e acconsento al trattamento dei dati per ricevere risposta alla richiesta.</span></label>
+<button class="btn" id="go">Invia richiesta</button><div id="msg" role="alert"></div></form>
+<div id="ok"><b>Richiesta inviata!</b><p>Ti risponderemo il prima possibile. Se vuoi, mandaci subito un riepilogo anche su WhatsApp.</p><a class="btn w" id="wl" target="_blank" rel="noopener">Invia riepilogo su WhatsApp</a></div></div></div></section>
+<section id="mappa"><p class="eyebrow">Come arrivare</p><h2>Dove siamo</h2><p>Stella Maris Appartamenti, Marina di Camerota (SA).</p>
+<div class="mapbox" id="mb"><div><p>La mappa è fornita da Google e si carica solo se la richiedi: finché non clicchi, nessun dato viene inviato a Google.</p><button type="button" class="btn" id="mbtn">Mostra la mappa</button></div></div>
+<p style="margin-top:1rem"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/RLJHdXU7GCJMgBP76">Apri su Google Maps</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.0041954,15.3760719">Indicazioni stradali</a></p></section>
+<footer><img id="logo2" alt="Logo Stella Maris Appartamenti" hidden><p><b>Stella Maris Appartamenti</b> · Marina di Camerota (SA) · CIN IT065021C2MOCDGFGN · <a href="https://wa.me/393283012517">WhatsApp +39 328 301 2517</a></p><p><a href="#" id="pl2">Informativa privacy</a> · Questo sito non usa cookie di profilazione né tracciamento.</p></footer>
+<a class="wa" href="https://wa.me/393283012517?text=Ciao%2C%20vorrei%20informazioni%20su%20Stella%20Maris%20Appartamenti" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="34" height="34" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-1.900a12.600 12.600 0 0 0 5.600 1.300c7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.900 10.100 5.400 16 5.400s10.600 4.500 10.600 10.100S21.900 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200l-1 1.200c-.2.200-.4.200-.7.100-1.900-.9-3.100-1.700-4.300-3.700-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 3.900.8.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<dialog id="lb" aria-label="Foto a schermo intero"><button type="button" class="lx" aria-label="Chiudi">✕</button><button type="button" class="lp" aria-label="Foto precedente">‹</button><img alt=""><button type="button" class="ln" aria-label="Foto successiva">›</button><div class="cap" aria-live="polite"></div></dialog>
+<dialog id="dl"><h2>Informativa privacy (art. 13 GDPR)</h2><p><b>Titolare:</b> Stella Maris Appartamenti, Marina di Camerota (SA). Contatto: WhatsApp +39 328 301 2517.</p><p><b>Dati:</b> nome, email, telefono, date, numero ospiti, note.</p><p><b>Finalità e base giuridica:</b> rispondere alla richiesta e gestire l'eventuale prenotazione (art. 6.1.b); obblighi di legge sugli ospiti all'arrivo (art. 6.1.c).</p><p><b>Conservazione:</b> 24 mesi, poi cancellazione.</p><p><b>Destinatari:</b> Supabase (database) e il fornitore di hosting, come responsabili del trattamento. Nessuna cessione o profilazione.</p><p><b>Diritti:</b> accesso, rettifica, cancellazione, limitazione, portabilità, opposizione; reclamo al Garante (garanteprivacy.it).</p><p><b>Cookie e Google Maps:</b> il sito non usa cookie né strumenti di tracciamento. La mappa di Google si carica solo se clicchi «Mostra la mappa»: in quel caso Google può trattare i tuoi dati secondo la propria informativa. In alternativa puoi usare il link «Apri su Google Maps».</p><button class="btn" onclick="dl.close()">Chiudi</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+const U='https://qqklguehadybuypsgowd.supabase.co',K='sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2',WA='393283012517';
+const ROOMS=['APPARTAMENTO A','APPARTAMENTO B','APPARTAMENTO C'],$=i=>document.getElementById(i),sb=supabase.createClient(U,K);
+const fm=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,it=s=>s.split('-').reverse().join('/');
+let occ=[],room=ROOMS[0],a=null,b=null,m=new Date();m.setDate(1);
+const nice=r=>r;
+const INFO={'APPARTAMENTO A':{min:3,max:5,f:['Aria condizionata','Posto auto doppio','Spazio esterno']},'APPARTAMENTO B':{min:2,max:4,f:['Finemente ristrutturato','Aria condizionata','Posto auto','Spazio esterno coperto']},'APPARTAMENTO C':{min:2,max:4,f:['Finemente ristrutturato','Aria condizionata','Posto auto','Spazio esterno coperto']}};
+$('cards').innerHTML=ROOMS.map((r,i)=>`<article class="card"><div class="strip" data-n="${i+1}"></div><div class="cb"><h3>${nice(r)}</h3><p class="pl">Da ${INFO[r].min} a ${INFO[r].max} posti letto</p><ul class="ft">${INFO[r].f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-r="${r}">Vedi date libere</button></div></article>`).join('');
+$('tabs').innerHTML=ROOMS.map(r=>`<button data-r="${r}">${nice(r)}</button>`).join('');$('rs').innerHTML=ROOMS.map(r=>`<option value="${r}">${nice(r)}</option>`).join('');
+const EX=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
+const cand=b=>[b,b[0].toUpperCase()+b.slice(1),b.toUpperCase()].flatMap(x=>EX.map(e=>x+'.'+e));
+const find=bases=>new Promise(res=>{const L=bases.flatMap(cand);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
+/* ELENCO FOTO: nomi esatti dei file nel repository, già assegnati ad appartamento e ordinati dall'esterno al bagno */
+const FOTO={
+1:[['Anteprima','anteprima'],['Vista dalla terrazza','1a'],['Soggiorno e cucina','2a'],['Camera matrimoniale','3a'],['Camera con letti singoli','4a'],['Spazio esterno','5a']],
+2:[['Anteprima','anteprima'],['Spazio esterno','1b'],['Cucina','2b'],['Interno','3b'],['Camera','4b'],['Bagno','5b']],
+3:[['Anteprima','anteprima'],['Spazio esterno','1c'],['Zona pranzo','2c'],['Camera','3c'],['Camera con letto a castello','4c'],['Bagno','5c']]};
+/* ogni foto si cerca per nome base, con qualsiasi estensione (jpg, jpeg, png, webp, anche maiuscole), in img/ e nella cartella principale */
+const EXT=['jpeg','jpg','png','webp','JPEG','JPG','PNG','WEBP'];
+const fcand=b=>[...new Set([b,b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])].flatMap(x=>EXT.flatMap(e=>['','img/'].map(d=>d+encodeURI(x)+'.'+e)));
+const probe=b=>new Promise(res=>{const L=fcand(b);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
+/* anteprima.jpeg dietro "Il tuo posto a Marina di Camerota" */
+probe('anteprima').then(u=>{if(u)$('postoCard').style.backgroundImage=`url("${u}")`});
+/* lightbox: si apre al click sulla foto, con frecce, tastiera e swipe */
+const LB=$('lb'),LI=LB.querySelector('img'),LC=LB.querySelector('.cap');let LS=null,LX=0;
+const lbShow=d=>{const f=[...LS.querySelectorAll('figure img')];if(!f.length)return;LX=((LX+d)%f.length+f.length)%f.length;LI.src=f[LX].currentSrc||f[LX].src;LI.alt=f[LX].alt;LC.textContent=f[LX].alt+'  ·  '+(LX+1)+' / '+f.length};
+const lbOpen=(st,x)=>{LS=st;LX=x;lbShow(0);if(!LB.open)LB.showModal()};
+LB.querySelector('.lp').onclick=()=>lbShow(-1);LB.querySelector('.ln').onclick=()=>lbShow(1);LB.querySelector('.lx').onclick=()=>LB.close();
+LB.addEventListener('click',e=>{if(e.target===LB)LB.close()});
+LB.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();lbShow(-1)}else if(e.key=='ArrowRight'){e.preventDefault();lbShow(1)}});
+LB.addEventListener('close',()=>{if(LS&&LS.go)LS.go(LX,true);LI.removeAttribute('src')});
+let tx=null;LB.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+LB.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(dx<0?1:-1)},{passive:true});
+function carousel(st){const tr=st.querySelector('.tr');let i=0;
+const go=(d,abs)=>{const n=tr.children.length;st.classList.toggle('one',n<2);if(!n)return;i=abs?Math.min(Math.max(d,0),n-1):((i+d)%n+n)%n;tr.style.transform=`translateX(-${i*100}%)`};
+st.go=go;
+st.addEventListener('click',e=>{if(e.target.closest('.nv.p'))go(-1);else if(e.target.closest('.nv.n'))go(1);else if(e.target.tagName=='IMG')lbOpen(st,[...tr.children].indexOf(e.target.parentNode))});
+new MutationObserver(()=>{i=Math.min(i,Math.max(tr.children.length-1,0));go(0)}).observe(tr,{childList:true});go(0)}
+const fig=(u,l,n)=>`<figure><img src="${u}" alt="${l} – ${ROOMS[n-1]}" decoding="async"></figure>`;
+const MISS=[];
+Promise.all(Object.entries(FOTO).map(async([n,L])=>{const st=document.querySelector(`.strip[data-n="${n}"]`),r=await Promise.all(L.map(([l,b])=>probe(b)));
+const ok=L.map(([l,b],k)=>{if(r[k])return[l,r[k]];MISS.push(b+' ('+ROOMS[n-1]+')');return null}).filter(Boolean);
+st.innerHTML=`<div class="tr">${ok.map(([l,u])=>fig(u,l,+n)).join('')}</div><button type="button" class="nv p" aria-label="Foto precedente">‹</button><button type="button" class="nv n" aria-label="Foto successiva">›</button>`;carousel(st)})).then(()=>{
+if(!MISS.length)return;console.warn('Foto non trovate:',MISS.join(', '));
+if(/debug/.test(location.search)){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#6d2b1c;color:#fff;padding:.8rem 1rem;font:14px/1.4 system-ui';d.textContent='Foto non trovate: '+MISS.join(', ');document.body.appendChild(d)}});
+/* video: layout verticale pulito senza bande nere laterali, mai due riproduzioni insieme */
+const VS=[...document.querySelectorAll('.vid video')];
+VS.forEach(v=>{const box=v.closest('.vid');
+const detect=()=>{if(!v.videoWidth||!v.videoHeight)return;const nat=v.videoWidth/v.videoHeight;
+if(nat<1){box.style.setProperty('--ar',nat.toFixed(4));v.style.objectFit='cover';return}
+try{const c=document.createElement('canvas');c.width=32;c.height=18;const ctx=c.getContext('2d');ctx.drawImage(v,0,0,32,18);
+const px=ctx.getImageData(0,0,32,18).data;
+const lum=(x0,x1)=>{let s=0,n=0;for(let y=3;y<15;y++)for(let x=x0;x<x1;x++){const i=(y*32+x)*4;s+=(px[i]+px[i+1]+px[i+2])/3;n++}return s/n};
+if(lum(0,5)>22||lum(27,32)>22){box.style.setProperty('--ar',nat.toFixed(4));v.style.objectFit='contain'}
+else{box.style.setProperty('--ar','0.5625');v.style.objectFit='cover'}}catch(e){box.style.setProperty('--ar','0.5625');v.style.objectFit='cover'}};
+v.addEventListener('loadeddata',detect);if(v.readyState>=2)detect();
+v.addEventListener('play',()=>VS.forEach(o=>{if(o!==v&&!o.paused)o.pause()}))});
+
+const LOGO='logo.jpeg';/* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
+async function getLogo(){if(LOGO)return LOGO;const IM=/\.(png|jpe?g|webp|svg|gif|avif)$/i;
+try{const h=location.hostname;let r='';if(h.endsWith('.github.io')){const u=h.split('.')[0],p=location.pathname.split('/')[1];r=u+'/'+(p&&!p.includes('.')?p:h)}
+if(r){const x=await fetch('https://api.github.com/repos/'+r+'/contents/');if(x.ok){const f=(await x.json()).map(a=>a.name).find(n=>IM.test(n)&&/logo/i.test(n));if(f)return f}}}catch(e){}
+const ex=['png','svg','jpg','jpeg','webp','PNG','SVG','JPG','JPEG','WEBP'],bs=['logo','Logo','LOGO','logo-stella-maris','logo-stellamaris','stella-maris-logo','stellamaris','stella-maris'],L=bs.flatMap(b=>ex.map(e=>b+'.'+e));
+const ok=await Promise.all(L.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u})));return ok.find(Boolean)||null}
+const MIN=4,nts=(x,y)=>Math.round((new Date(y)-new Date(x))/864e5),addD=(x,n)=>{const d=new Date(x+'T00:00');d.setDate(d.getDate()+n);return fm(d)};
+const busy=(r,d)=>occ.some(o=>o.camera==r&&d>=o.check_in&&d<o.check_out);
+function free(r,x,y){for(let d=new Date(x+'T00:00');fm(d)<y;d.setDate(d.getDate()+1))if(busy(r,fm(d)))return false;return true}
+function pick(r){room=r;a=b=null;$('ci').value=$('co').value='';$('rs').value=r;$('gu').max=INFO[r].max;if(+$('gu').value>INFO[r].max)$('gu').value=INFO[r].max;[...$('tabs').children].forEach(t=>t.classList.toggle('on',t.dataset.r==r));cal()}
+function cal(){const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,today=fm(new Date());
+$('mt').textContent=m.toLocaleDateString('it-IT',{month:'long',year:'numeric'});let h=['L','M','M','G','V','S','D'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);
+for(let i=1;i<=n;i++){const d=fm(new Date(y,mo,i)),bz=busy(room,d),asDep=a&&!b&&d>a&&nts(a,d)>=MIN&&free(room,a,d),c=(d==a||d==b)?'s':(a&&b&&d>a&&d<b?'r':''),dis=d<today||(bz&&!asDep);
+h+=`<button type="button" class="d ${bz?'x':''} ${c}" data-d="${d}" ${dis?'disabled':''}>${i}</button>`}$('g').innerHTML=h;$('co').min=a?addD(a,MIN):'';$('hint').textContent=b?`${nts(a,b)} notti selezionate.`:a?`Arrivo ${it(a)}: scegli la partenza dal ${it(addD(a,MIN))} in poi.`:`Soggiorno minimo ${MIN} notti.`}
+$('g').onclick=e=>{const d=e.target.dataset.d;if(!d)return;if(a&&!b&&d>a&&nts(a,d)>=MIN&&free(room,a,d))b=d;else{a=d;b=null;const t=new Date(addD(a,MIN)+'T00:00');if(t.getFullYear()*12+t.getMonth()>m.getFullYear()*12+m.getMonth())m=new Date(t.getFullYear(),t.getMonth(),1)}$('ci').value=a||'';$('co').value=b||'';cal()};
+$('pv').onclick=()=>{m.setMonth(m.getMonth()-1);cal()};$('nx').onclick=()=>{m.setMonth(m.getMonth()+1);cal()};
+document.addEventListener('click',e=>{const r=e.target.dataset&&e.target.dataset.r;if(r){pick(r);if(e.target.classList.contains('btn'))$('richiesta').scrollIntoView()}});
+$('ci').min=fm(new Date());
+$('ci').onchange=()=>{const v=$('ci').value;if(!v||v<fm(new Date()))return;a=v;b=null;$('co').value='';const t=new Date(v+'T00:00');m=new Date(t.getFullYear(),t.getMonth(),1);cal();try{$('co').showPicker()}catch(e){$('co').focus()}};
+$('co').onchange=()=>{const v=$('co').value;if(!a||!v)return;let err='';if(nts(a,v)<MIN)err=`Il soggiorno minimo è di ${MIN} notti: scegli la partenza dal ${it(addD(a,MIN))} in poi.`;else if(!free(room,a,v))err="In quelle date l'appartamento è già occupato.";if(err){b=null;$('co').value=''}else b=v;cal();if(err)$('hint').textContent=err};
+$('rs').onchange=()=>pick($('rs').value);[$('pl'),$('pl2')].forEach(x=>x.onclick=e=>{e.preventDefault();$('dl').showModal()});
+(async()=>{const{data}=await sb.from('date_occupate').select('*');occ=data||[];pick(ROOMS[0])})();pick(ROOMS[0]);
+$('f').onsubmit=async e=>{e.preventDefault();const s=$('msg');s.className='';if($('hp').value)return;const ci=$('ci').value,co=$('co').value,r=$('rs').value;
+if(co<=ci){s.className='ko';s.textContent='La partenza deve essere dopo l\'arrivo.';return}if(nts(ci,co)<MIN){s.className='ko';s.textContent='Il soggiorno minimo è di '+MIN+' notti.';return}if(!free(r,ci,co)){s.className='ko';s.textContent='Nelle date scelte l\'appartamento è già occupato. Scegli altre date.';return}
+$('go').disabled=true;const p={camera:r,nome_cliente:$('na').value.trim(),email_cliente:$('em').value.trim(),telefono:$('ph').value.trim(),ospiti:+$('gu').value,check_in:ci,check_out:co,note:$('nt').value.trim(),stato:'in_attesa',consenso_privacy:$('pc').checked};
+const{error}=await sb.from('prenotazioni').insert(p);$('go').disabled=false;
+if(error){s.className='ko';s.textContent='Invio non riuscito. Riprova o scrivici su WhatsApp.';return}
+$('f').style.display='none';$('ok').style.display='block';
+$('wl').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Ciao! Ho inviato una richiesta dal sito.\n${nice(r)}\nDal ${it(ci)} al ${it(co)}\nOspiti: ${p.ospiti}\nNome: ${p.nome_cliente}\nTel: ${p.telefono}`)};
+getLogo().then(f=>{if(!f)return;['logo','logo2'].forEach(i=>{const e=$(i);e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(f)}};e.src=encodeURI(f)});});
+$('mbtn').onclick=()=>{$('mb').innerHTML='<iframe title="Mappa Stella Maris Appartamenti" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=40.0041954,15.3760719&z=16&hl=it&output=embed"></iframe>'};
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.vid,.cal,#f,.mapbox,.facts li,.posto-card');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
+</script></body></html>
