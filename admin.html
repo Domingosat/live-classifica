@@ -1,188 +1,1378 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><title>Stella Maris – Gestione</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d4a63">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stella Maris"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<style>
-:root{--deep:#0d4a63;--sea:#1b8fb5;--sand:#faf5ea;--line:#e2d6bb;--w:80px;--rh:112px}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--sand);color:#12303d;padding-bottom:env(safe-area-inset-bottom)}
-header{background:var(--deep);color:#fff;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;display:flex;justify-content:space-between;align-items:center}header b{font-family:Georgia,serif;font-size:1.15rem}
-main{max-width:1600px;margin:auto;padding:1.2rem}.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem}.lc{max-width:420px;margin:2rem auto}
-.b{border:2px solid transparent;border-radius:12px;padding:.7rem 1.1rem;font:inherit;font-weight:700;color:#fff;cursor:pointer;font-size:1rem}.b:disabled{opacity:.45;cursor:not-allowed}
-.g{background:#1f7a4d}.r{background:#b83232}.dk{background:var(--deep)}.ol{background:#fff;color:var(--deep);border-color:var(--deep)}.rd{background:#fff;color:#b83232;border-color:#b83232}.sm{padding:.55rem .9rem;font-size:.9rem}
-input,select,textarea{font:inherit;width:100%;padding:.7rem;border:1px solid #9bb4bf;border-radius:10px;margin:.2rem 0 .8rem;background:#fff;color:inherit}h3{font-family:Georgia,serif;margin:.2rem 0 .6rem}small.m{color:#46636e}
-.lgo{display:block;height:38px;width:auto;background:#fcfbf7;border-radius:10px}.lgo.big{height:150px;border-radius:18px;margin:0 auto 1rem}
-.tb{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1rem}.tb .rt{margin-left:auto;display:flex;gap:.6rem;flex-wrap:wrap}.tb .nv{display:flex;gap:.4rem}
-#ms{font:700 1.5rem Georgia,serif;width:auto;margin:0;padding:.4rem .6rem;border-color:var(--deep);color:var(--deep)}
-.pw{position:relative}.pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:.4rem;min-width:270px}
-.pop button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:.7rem .8rem;font:inherit;font-weight:600;color:var(--deep);cursor:pointer}.pop button:hover{background:#eef6f9}.pop small{display:block;font-weight:400;color:#46636e}
-.lg{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem;margin:0 0 1rem}.lg i{display:inline-block;width:1.5rem;height:.9rem;border-radius:4px;vertical-align:-1px;margin-right:.4rem;border:2px solid}
-.tlw{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}.tl{width:max-content;min-width:100%}.tr{display:flex;border-bottom:1px solid var(--line)}.tr:last-child{border:0}
-.rc{position:sticky;left:0;z-index:4;flex:0 0 210px;background:#fff;border-right:2px solid var(--line);padding:.8rem 1rem;display:flex;flex-direction:column;justify-content:center;gap:.5rem}.rc b{font-size:1.05rem;color:var(--deep)}
-.pul{align-self:flex-start;border:1.5px solid;border-radius:999px;padding:.3rem .8rem;font:700 .85rem system-ui;cursor:pointer}.pulita{color:#1f7a4d;background:#e8f5ee}.da_pulire{color:#8a4b00;background:#fff1da}
-.dys{position:relative;display:grid;grid-template-columns:repeat(var(--n),var(--w));width:calc(var(--n)*var(--w));height:var(--rh)}.hd{height:66px;background:#fff}.hd .dys{height:66px}
-.dh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #eee;line-height:1.2}.dh small{color:#46636e;font-size:.85rem}.dh b{font-size:1.3rem}.dh.td{background:var(--deep);color:#fff}.dh.td small{color:#d5eaf2}
-.dc{border-right:1px solid #eee;cursor:pointer;position:relative}.we{background:#f7f2e5}.dc.td{background:#e3f1f7}.dc:hover{background:#d8ecf4}.dc:hover::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:var(--deep);opacity:.5}
-.bar{position:absolute;z-index:2;border:2px solid;border-radius:12px;padding:5px 9px;text-align:left;font:inherit;color:#fff;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.bar b,.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.bar b{font-size:.98rem}.bar span{font-size:.8rem}.bar:hover{box-shadow:0 4px 14px rgba(0,0,0,.3)}.bar.out{opacity:.5}
-.conf{background:#1f7a4d;border-color:#15603a}.acc{background:#1d6a96;border-color:#14526f}.opz{background:#a65d03;border-color:#7e4500;border-style:dashed}.lg .conf{background:#1f7a4d}.lg .acc{background:#1d6a96}.lg .opz{background:#a65d03}
-.ov{position:fixed;inset:0;background:rgba(13,40,52,.45);z-index:50}.dr{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:51;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25);animation:sl .22s}@keyframes sl{from{transform:translateX(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.dr{animation:none}}
-.dhd{display:flex;justify-content:space-between;align-items:flex-start;padding:1.2rem 1.5rem;border-bottom:1px solid var(--line)}.dhd h3{margin:0;font-size:1.4rem}.x{border:0;background:#eef2f4;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.1rem;cursor:pointer}
-.db{flex:1;overflow:auto;padding:1.3rem 1.5rem}.df{padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem;background:#faf8f2}.df .main{flex:1 1 100%;padding:.9rem}
-.f>span,.nt>span{display:block;font-size:.88rem;font-weight:600;color:#46636e}.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.nt b{display:block;font-size:1.5rem;padding:.3rem 0}
-.al{background:#fde8e8;border:2px solid #b83232;color:#6e1a1a;border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem}.sum2{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#f1f7f9;border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem}.sum2 b{font-size:1.15rem}
-.chip{border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.85rem;color:#fff}.qa{border:1px dashed #9bb4bf;border-radius:12px;padding:.8rem;margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-.tabs{display:inline-flex;background:#e8e0cc;border-radius:12px;padding:4px;margin-bottom:1rem}.tabs button{border:0;background:none;padding:.6rem 1.5rem;border-radius:9px;font:700 1rem system-ui;color:var(--deep);cursor:pointer}.tabs .on{background:var(--deep);color:#fff}
-.sh{margin:1.2rem 0 .6rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}.card small{display:block;color:#46636e}.card b{display:block;font:700 1.9rem Georgia,serif;color:var(--deep);line-height:1.3}
-.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:.8rem}.li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:.8rem .2rem;font:inherit;color:inherit;cursor:pointer}.li:hover{background:#f1f7f9}.li small{display:block}
-.ar{display:grid;grid-template-columns:170px 1fr auto;gap:1rem;align-items:center;padding:.5rem 0}.bw{height:12px;background:#e8e0cc;border-radius:6px;overflow:hidden}.bw i{display:block;height:100%;background:var(--sea)}@media(max-width:700px){.ar{grid-template-columns:1fr}}
-#ts{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#12303d;color:#fff;padding:.7rem 1.2rem;border-radius:999px;z-index:99}.po{display:none}
-@media(max-width:700px){main{padding:.7rem}.tb .rt{margin-left:0}.rc{flex-basis:140px}}
-@media print{@page{size:A4 landscape;margin:8mm}body{background:#fff;color:#000}header,.tb,.tabs,.lg,.ov,.dr,#ts{display:none!important}main{padding:0;max-width:none}.po{display:block;margin-bottom:6px}.po h2{margin:0;font:700 18px Georgia,serif}
-.tlw{overflow:visible;border:2px solid #000;border-radius:0}.tl{width:100%}.dys{width:auto;flex:1;grid-template-columns:repeat(var(--n),1fr);--rh:118px}.rc{position:static;flex-basis:110px;border-right:2px solid #000;padding:4px 6px}.rc b{color:#000;font-size:12px}.pul{border-color:#000;color:#000;background:#fff;font-size:10px;padding:1px 6px}
-.tr{border-color:#000}.dh,.dc{border-color:#999}.dh b{font-size:12px}.dh small{font-size:8px;color:#000}.dh.td{background:#fff;color:#000;outline:2px solid #000}.we{background:#eee!important}.dc.td{background:#fff}
-.bar{background:#fff!important;color:#000!important;border:2px solid #000!important;border-radius:6px;padding:2px 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.conf{background:#e4f3ea!important}.acc{background:#e1eef7!important;border-width:4px!important;border-style:double!important}.opz{background:#fdf0d8!important;border-style:dashed!important}.bar.out{opacity:1}
-.bar b,.bar span{white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:9px}.bar b{font-size:10px}}
-</style></head><body>
-<header><span style="display:flex;align-items:center;gap:.6rem"><img class="lgo" alt="Logo" hidden><b>Stella Maris · Gestione</b></span><button class="b dk sm" id="lo" hidden>Esci</button></header><main id="app"></main>
-<div id="ov" class="ov" data-a="close" hidden></div><aside id="dr" class="dr" hidden></aside><div id="ts" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-<script>
-const U='https://qqklguehadybuypsgowd.supabase.co',K='sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2',WA='393283012517',ROOMS=['APPARTAMENTO A','APPARTAMENTO B','APPARTAMENTO C','APPARTAMENTO D'];
-const LOGO='logo.jpeg';/* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
-async function getLogo(){if(LOGO)return LOGO;const IM=/\.(png|jpe?g|webp|svg|gif|avif)$/i;
-try{const h=location.hostname;let r='';if(h.endsWith('.github.io')){const u=h.split('.')[0],p=location.pathname.split('/')[1];r=u+'/'+(p&&!p.includes('.')?p:h)}
-if(r){const x=await fetch('https://api.github.com/repos/'+r+'/contents/');if(x.ok){const f=(await x.json()).map(a=>a.name).find(n=>IM.test(n)&&/logo/i.test(n));if(f)return f}}}catch(e){}
-const ex=['png','svg','jpg','jpeg','webp','PNG','SVG','JPG','JPEG','WEBP'],bs=['logo','Logo','LOGO','logo-stella-maris','logo-stellamaris','stella-maris-logo','stellamaris','stella-maris'],L=bs.flatMap(b=>ex.map(e=>b+'.'+e));
-const ok=await Promise.all(L.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u})));return ok.find(Boolean)||null}
-let LG=null;const setLogo=()=>{if(LG)document.querySelectorAll('.lgo').forEach(e=>{e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(LG)}};e.src=encodeURI(LG)})};
-const sb=supabase.createClient(U,K),$=i=>document.getElementById(i),A=$('app');let D=[],PS={pulizia:{},arrivi:{}},PSL=false,ED=null,SL=null,view='pan';
-function login(msg=''){$('lo').hidden=true;A.innerHTML=`<div class="c lc"><img class="lgo big" alt="Logo Stella Maris" hidden><h3>Accedi</h3><input id="e" type="email" placeholder="Email" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="b dk" style="width:100%" id="lg">Entra</button><p>${msg}</p></div>`;
-setLogo();$('lg').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('e').value,password:$('p').value});error?login('Email o password errate'):load()}}
-$('lo').onclick=async()=>{await sb.auth.signOut();login()};
-/* ===== Date pure YYYY-MM-DD: nessun fuso orario (calcoli in UTC su stringhe) ===== */
-const pad=n=>String(n).padStart(2,'0'),P=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)},dd=(a,b)=>Math.round((P(b)-P(a))/864e5),
-addD=(s,n)=>{const t=new Date(P(s)+n*864e5);return t.getUTCFullYear()+'-'+pad(t.getUTCMonth()+1)+'-'+pad(t.getUTCDate())},dow=s=>(new Date(P(s)).getUTCDay()+6)%7,
-today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},it=s=>s.split('-').reverse().join('/');
-const MN=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],WD=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
-let cm={y:+today().slice(0,4),m:+today().slice(5,7)-1};const mF=()=>cm.y+'-'+pad(cm.m+1)+'-01',nD=()=>new Date(Date.UTC(cm.y,cm.m+1,0)).getUTCDate(),mN=()=>addD(mF(),nD());
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),num=v=>v==null||v===''?null:+v,
-eur=n=>(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2}),
-tot=r=>num(r.prezzo_totale),cap=r=>+r.caparra||0,saldo=r=>tot(r)==null?null:Math.max(0,tot(r)-cap(r)),
-kind=r=>r.stato=='in_attesa'?'opz':(cap(r)>0&&(tot(r)==null||cap(r)<tot(r))?'acc':'conf'),KL={conf:'Confermata',acc:'Acconto',opz:'Opzione / In attesa'};
-const live=r=>r.stato!='rifiutata',conflict=(room,ci,co,st,id)=>D.find(x=>x.id!=id&&x.camera==room&&live(x)&&!(st=='in_attesa'&&x.stato=='in_attesa')&&ci<x.check_out&&co>x.check_in);
-const toast=m=>{const t=$('ts');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
-function wa(t){t=String(t||'').replace(/[^\d]/g,'').replace(/^00/,'');if(t.length==10&&t[0]=='3')t='39'+t;return t}
-const confTxt=r=>`Gentile ${r.nome_cliente},\n\nsiamo lieti di confermare la sua prenotazione: ${r.camera} dal ${it(r.check_in)} al ${it(r.check_out)} (${r.ospiti} ospiti).\n\nLa contatteremo per i dettagli su caparra e arrivo.\n\nA presto a Marina di Camerota!\nStella Maris Appartamenti`;
-async function dbw(fn,pl){let x=await fn(pl);if(x.error&&/tassa_soggiorno/.test(x.error.message||'')){const{tassa_soggiorno,...p}=pl;x=await fn(p);if(!x.error)alert("Prenotazione salvata, ma la tassa di soggiorno NON è stata salvata: manca la colonna nel database.\nEsegui in Supabase (SQL Editor):\n\nalter table prenotazioni add column tassa_soggiorno numeric default 0;")}return x}
-/* stato pulizia e check-in/out rapidi: salvati nella tabella impostazioni (chiave planning_stato), con copia locale */
-const PK='planning_stato';
-async function loadPS(){let l={};try{l=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}let v=null;try{const{data,error}=await sb.from('impostazioni').select('valore').eq('chiave',PK).maybeSingle();if(error)throw error;v=data&&data.valore;if(typeof v=='string')v=JSON.parse(v)}catch(e){v=null}
-PS=Object.assign({pulizia:{},arrivi:{}},v||l);PSL=true}
-async function savePS(){try{localStorage.setItem(PK,JSON.stringify(PS))}catch(e){}const{error}=await sb.from('impostazioni').upsert({chiave:PK,valore:JSON.stringify(PS)});if(error)toast('Salvato solo su questo dispositivo')}
-async function load(){$('lo').hidden=false;const{data,error}=await sb.from('prenotazioni').select('*').order('check_in');if(error)return login('Sessione scaduta, rientra.');D=data;if(!PSL)await loadPS();draw()}
-/* ===== Planning ===== */
-function bar(r,ln,L,N,f,nx){const cl=r.check_in<f,a=cl?0:dd(f,r.check_in)+.5,b=Math.min(N,dd(f,r.check_out)+.5),k=kind(r),s=saldo(r),ar=PS.arrivi[r.id],g=cl?0:3,h=b>=N?0:3,
-t=`${r.nome_cliente} · ${r.ospiti} ospiti · ${it(r.check_in)} → ${it(r.check_out)} · ${KL[k]}`;
-return `<button class="bar ${k}${ar=='out'?' out':''}" data-i="${r.id}" title="${esc(t)}" style="left:calc(${a/N*100}% + ${g}px);width:calc(${(b-a)/N*100}% - ${g+h}px);top:calc(10px + ${ln}*(100% - 20px)/${L});height:calc((100% - 20px)/${L} - ${L>1?4:0}px);${cl?'border-top-left-radius:0;border-bottom-left-radius:0;':''}${r.check_out>nx?'border-top-right-radius:0;border-bottom-right-radius:0;':''}"><b>${ar=='in'?'● ':ar=='out'?'✓ ':''}${esc(r.nome_cliente)}</b><span>${r.ospiti} ${r.ospiti==1?'ospite':'ospiti'}</span><span>${s==null?'Prezzo da definire':s>0?'Saldo '+eur(s):'Saldato ✓'}</span></button>`}
-const inM=()=>{const f=mF(),nx=mN();return D.filter(r=>live(r)&&r.check_in<nx&&r.check_out>f).sort((a,b)=>a.check_in<b.check_in?-1:1)};
-const rooms=B=>[...ROOMS,...new Set(B.map(r=>r.camera).filter(c=>!ROOMS.includes(c)))];
-const CC={conf:'#1f7a4d',acc:'#1d6a96',opz:'#a65d03'};
-const tabs=()=>`<div class="tabs"><button data-v="pan" class="${view=='pan'?'on':''}">Panoramica</button><button data-v="cal" class="${view=='cal'?'on':''}">Calendario</button></div>`;
-const tbar=opts=>`<div class="tb"><div class="nv"><button class="b dk" data-m="-1" aria-label="Mese precedente">‹</button><button class="b dk" data-m="1" aria-label="Mese successivo">›</button><button class="b ol" data-a="today">Oggi</button></div><select id="ms" aria-label="Mese">${opts}</select>
-<div class="rt"><button class="b g" data-a="new">+ Nuova prenotazione</button>${view=='cal'?'<button class="b ol" data-a="print">Stampa Planning</button>':''}<div class="pw"><button class="b dk" data-a="exp">Esporta ▾</button><div class="pop" hidden><button data-a="csv">Excel / CSV<small>Prenotazioni del mese con ospiti, date, importi e saldi</small></button><button data-a="pdf">PDF<small>Planning mensile, A4 orizzontale</small></button></div></div></div>`;
-const li=(r,x)=>`<button class="li" data-i="${r.id}"><span><b>${esc(r.nome_cliente)}</b><small class="m">${esc(r.camera)} · ${it(r.check_in)} → ${it(r.check_out)} · ${r.ospiti} osp.</small></span><span class="chip" style="background:${CC[kind(r)]}">${x}</span></button>`;
-const lst=(t,a,fx,em)=>`<section class="c"><h3>${t}</h3>${a.length?a.map(r=>li(r,fx(r))).join(''):`<p class="m">${em}</p>`}</section>`,card=(l,v,s)=>`<div class="card"><small>${l}</small><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
-function pan(opts){const td=today(),f=mF(),nx=mN(),N=nD(),B=inM(),RM=rooms(B),L=D.filter(live),w7=addD(td,7),by=(a,b)=>a.check_in<b.check_in?-1:1,
-nt=r=>Math.max(0,dd(r.check_in>f?r.check_in:f,r.check_out<nx?r.check_out:nx)),C=B.filter(r=>r.stato=='confermata'),nights=B.reduce((x,r)=>x+nt(r),0),
-arr=L.filter(r=>r.check_in==td),par=L.filter(r=>r.check_out==td),casa=L.filter(r=>r.check_in<=td&&r.check_out>td&&PS.arrivi[r.id]!='out'),dap=RM.filter(x=>PS.pulizia[x]=='da_pulire').length,
-sal=C.reduce((x,r)=>x+(saldo(r)||0),0),att=B.filter(r=>r.stato=='in_attesa').length;
-A.innerHTML=tabs()+tbar(opts)+`<h3 class="sh">Oggi, ${it(td)}</h3><div class="cards">${card('Arrivi oggi',arr.length)}${card('Partenze oggi',par.length)}${card('In casa ora',casa.length)}${card('Appartamenti da pulire',dap,`su ${RM.length}`)}</div>
-<h3 class="sh">${MN[cm.m]} ${cm.y}</h3><div class="cards">${card('Prenotazioni',B.length,att?`di cui ${att} in attesa`:'')}${card('Occupazione',Math.round(nights/(RM.length*N)*100)+'%',`${nights} notti su ${RM.length*N}`)}${card('Acconti incassati',eur(C.reduce((x,r)=>x+cap(r),0)),'prenotazioni confermate')}${card('Saldo da incassare',eur(sal))}${card('Tassa di soggiorno',eur(C.reduce((x,r)=>x+(+r.tassa_soggiorno||0),0)),'importi inseriti')}</div>
-<section class="c" style="margin:1rem 0"><h3>Per appartamento</h3>${RM.map(x=>{const l=B.filter(r=>r.camera==x),n=l.reduce((q,r)=>q+nt(r),0),o=Math.round(n/N*100);return `<div class="ar"><b>${esc(x)}</b><div class="bw"><i style="width:${o}%"></i></div><span>${o}% · ${n} notti · ${l.length} pren.</span></div>`}).join('')}</section>
-<div class="pg">${lst('Prossimi arrivi (7 giorni)',L.filter(r=>r.check_in>=td&&r.check_in<=w7).sort(by),r=>r.check_in==td?'Oggi':it(r.check_in).slice(0,5),'Nessun arrivo in programma.')}${lst('Prossime partenze (7 giorni)',L.filter(r=>r.check_out>=td&&r.check_out<=w7).sort((a,b)=>a.check_out<b.check_out?-1:1),r=>r.check_out==td?'Oggi':it(r.check_out).slice(0,5),'Nessuna partenza in programma.')}
-${lst('Richieste e opzioni da confermare',L.filter(r=>r.stato=='in_attesa').sort(by),()=>'Da confermare','Nessuna richiesta in attesa.')}${lst('Saldi da incassare',L.filter(r=>r.stato=='confermata'&&saldo(r)>0).sort(by).slice(0,8),r=>eur(saldo(r)),'Nessun saldo in sospeso.')}</div>`}
-function draw(){const N=nD(),f=mF(),nx=mN(),td=today(),B=inM(),RM=rooms(B),key=cm.y+'-'+cm.m,old=$('tlw'),sl=old&&SL==key?old.scrollLeft:null;let hd='',opts='';
-for(let d=0;d<N;d++){const s=addD(f,d),w=dow(s);hd+=`<div class="dh${w>=5?' we':''}${s==td?' td':''}"><small>${WD[w]}</small><b>${d+1}</b></div>`}
-for(let i=-18;i<=18;i++){const d=new Date(Date.UTC(cm.y,cm.m+i,1)),v=d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1);opts+=`<option value="${v}"${i==0?' selected':''}>${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}</option>`}
-if(view=='pan')return pan(opts);
-const rows=RM.map(room=>{const list=B.filter(r=>r.camera==room),ends=[],ln=new Map();list.forEach(r=>{let i=ends.findIndex(e=>e<=r.check_in);if(i<0){i=ends.length;ends.push(r.check_out)}else ends[i]=r.check_out;ln.set(r.id,i)});
-const L=Math.max(1,ends.length),pu=PS.pulizia[room]||'pulita';let c='';for(let d=0;d<N;d++){const s=addD(f,d);c+=`<div class="dc${dow(s)>=5?' we':''}${s==td?' td':''}" data-room="${esc(room)}" data-day="${s}"></div>`}
-return `<div class="tr"><div class="rc"><b>${esc(room)}</b><button class="pul ${pu}" data-pul="${esc(room)}" title="Tocca per cambiare">${pu=='pulita'?'● Pulita':'● Da pulire'}</button></div><div class="dys" style="--rh:${Math.max(112,20+L*68)}px">${c}${list.map(r=>bar(r,ln.get(r.id),L,N,f,nx)).join('')}</div></div>`}).join('');
-A.innerHTML=`${tabs()}${tbar(opts)}
-<div class="lg"><span><i class="conf"></i>Confermata</span><span><i class="acc"></i>Acconto versato</span><span><i class="opz"></i>Opzione / In attesa</span><span>● Pulita / Da pulire: tocca per cambiare</span></div>
-<div class="po"><img class="lgo" alt="Logo" hidden style="margin-bottom:4px"><h2>Stella Maris · Planning ${MN[cm.m]} ${cm.y}</h2><small>Bordo continuo = Confermata · Doppio = Acconto · Tratteggiato = Opzione · Le barre iniziano a metà del giorno di arrivo e finiscono a metà del giorno di partenza</small></div>
-<div class="tlw" id="tlw"><div class="tl" style="--n:${N}"><div class="tr hd"><div class="rc"><b>Appartamento</b></div><div class="dys">${hd}</div></div>${rows}</div></div>`;
-const w=$('tlw'),i=dd(f,td);if(sl!=null)w.scrollLeft=sl;else if(i>=0&&i<N)w.scrollLeft=Math.max(0,i*80-160);SL=key;setLogo()}
-/* ===== Pannello laterale ===== */
-const $$=q=>document.querySelectorAll(q);
-function openDr(r,room,ci){ED=r?r.id:null;const v=r||{camera:room||ROOMS[0],nome_cliente:'',telefono:'',email_cliente:'',ospiti:2,check_in:ci||today(),check_out:addD(ci||today(),1),prezzo_totale:'',caparra:'',tassa_soggiorno:'',note:'',stato:'confermata'},ar=r&&PS.arrivi[r.id],ro=rooms([v]);
-$('dr').innerHTML=`<div class="dhd"><div><h3>${r?esc(r.nome_cliente):'Nuova prenotazione'}</h3><small class="m">${r?KL[kind(r)]+(ar=='in'?' · in casa':ar=='out'?' · partito':''):'Inserimento diretto'}</small></div><button class="x" data-a="close" aria-label="Chiudi">✕</button></div>
-<div class="db"><div class="al" id="al" hidden></div>
-<label class="f"><span>Appartamento</span><select id="fr">${ro.map(x=>`<option${x==v.camera?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
-<label class="f"><span>Nome ospite *</span><input id="fn" autocomplete="off" value="${esc(v.nome_cliente)}"></label>
-<div class="two"><label class="f"><span>Telefono</span><input id="fp" type="tel" value="${esc(v.telefono)}"></label><label class="f"><span>Email</span><input id="fe" type="email" value="${esc(v.email_cliente)}"></label></div>
-<div class="two"><label class="f"><span>Check-in</span><input id="fi" type="date" value="${v.check_in}"></label><label class="f"><span>Check-out</span><input id="fo" type="date" value="${v.check_out}"></label></div>
-<div class="two"><label class="f"><span>Numero ospiti</span><input id="fg" type="number" min="1" value="${v.ospiti}"></label><div class="nt"><span>Notti</span><b id="nn">1</b></div></div>
-<div class="two"><label class="f"><span>Prezzo totale €</span><input id="fz" type="number" step="0.01" min="0" value="${v.prezzo_totale??''}"></label><label class="f"><span>Acconto versato €</span><input id="fc" type="number" step="0.01" min="0" value="${v.caparra||''}"></label></div>
-<label class="f"><span>Tassa di soggiorno € (modificabile, non rientra nel saldo)</span><input id="fx" type="number" step="0.01" min="0" value="${v.tassa_soggiorno||''}" placeholder="0"></label>
-<div class="sum2" id="dsum"></div>
-<label class="f"><span>Stato prenotazione</span><select id="fs"><option value="confermata"${v.stato=='confermata'?' selected':''}>Confermata</option><option value="in_attesa"${v.stato=='in_attesa'?' selected':''}>Opzione / In attesa</option></select></label>
-<label class="f"><span>Note</span><textarea id="ft" rows="3">${esc(v.note)}</textarea></label>
-${r?`<div class="qa"><b>Rapide</b>${ar=='in'?'<button class="b ol sm" data-a="co">Check-out</button>':ar=='out'?'<button class="b ol sm" data-a="undo">Annulla check-out</button>':'<button class="b ol sm" data-a="ci">Check-in</button>'}<button class="b ol sm" data-a="saldo" data-save>Registra saldo</button>${wa(r.telefono).length>=10?`<a class="b ol sm" style="text-decoration:none" target="_blank" href="https://wa.me/${wa(r.telefono)}">WhatsApp</a>`:''}</div>`:''}</div>
-<div class="df"><button class="b g main" data-a="save" data-save>${r?'Salva modifiche':'Salva prenotazione'}</button>${r&&r.stato=='in_attesa'?'<button class="b dk sm" data-a="ok" data-save>Conferma e avvisa su WhatsApp</button><button class="b ol sm" data-a="no">Rifiuta richiesta</button>':''}${r?'<button class="b rd sm" data-a="del">Cancella prenotazione</button>':''}</div>`;
-$('ov').hidden=$('dr').hidden=false;upd();if(!r&&matchMedia('(hover:hover)').matches)$('fn').focus()}
-const closeDr=()=>{$('ov').hidden=$('dr').hidden=true;ED=null};
-function upd(){const ci=$('fi').value,co=$('fo').value,ok=ci&&co&&co>ci,t=num($('fz').value),c=+$('fc').value||0,st=t==null?['#5d7882','Prezzo da definire']:c<=0?['#a65d03','Da incassare']:c<t?['#1d6a96','Acconto versato']:['#1f7a4d','Saldato'];
-$('nn').textContent=ok?dd(ci,co):'—';$('dsum').innerHTML=`<span>Saldo da incassare<br><b>${t==null?'—':eur(Math.max(0,t-c))}</b></span><span class="chip" style="background:${st[0]}">${st[1]}</span>`;
-let m='';if(ci&&co&&co<=ci)m='Il check-out deve essere dopo il check-in.';else if(ok){const x=conflict($('fr').value,ci,co,$('fs').value,ED);if(x)m=`<b>Date non disponibili.</b> ${esc($('fr').value)} è già occupato da <b>${esc(x.nome_cliente)}</b> dal ${it(x.check_in)} al ${it(x.check_out)}. Cambia date o appartamento per poter salvare.`}
-$('al').hidden=!m;$('al').innerHTML=m;$$('[data-save]').forEach(b=>b.disabled=!!m)}
-async function save(extra){const nome=$('fn').value.trim(),ci=$('fi').value,co=$('fo').value;if(!nome||!ci||co<=ci){$('al').hidden=false;$('al').innerHTML='Inserisci il nome dell’ospite e date valide (check-out dopo check-in).';return null}
-const pl={camera:$('fr').value,nome_cliente:nome,telefono:$('fp').value||null,email_cliente:$('fe').value||null,ospiti:+$('fg').value||1,check_in:ci,check_out:co,prezzo_totale:num($('fz').value),caparra:+$('fc').value||0,tassa_soggiorno:+$('fx').value||0,note:$('ft').value||null,stato:$('fs').value,...extra};
-if(conflict(pl.camera,ci,co,pl.stato,ED)){upd();return null}$$('.df button').forEach(b=>b.disabled=true);
-if(!ED)pl.consenso_privacy=true;const{error}=await dbw(x=>ED?sb.from('prenotazioni').update(x).eq('id',ED):sb.from('prenotazioni').insert(x),pl);
-if(error){$$('.df button').forEach(b=>b.disabled=false);if(error.code=='23P01'||/no_overlap/.test(error.message||'')){$('al').hidden=false;$('al').innerHTML='<b>Date non disponibili.</b> Il database ha rifiutato il salvataggio: esiste già una prenotazione confermata che si sovrappone su questo appartamento.';return null}alert('Non salvata: '+error.message);return null}
-if(ci>=mN()||co<=mF())cm={y:+ci.slice(0,4),m:+ci.slice(5,7)-1};closeDr();toast('Prenotazione salvata ✓');await load();return pl}
-/* ===== Stampa ed esportazione ===== */
-function printP(){const t=document.title;document.title=`Planning Stella Maris - ${MN[cm.m]} ${cm.y}`;window.print();setTimeout(()=>document.title=t,500)}
-function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function csv(){const m=v=>v==null?'':v.toFixed(2).replace('.',','),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',x=v=>/^[=@+\-]/.test(v||'')?"'"+v:v,
-H=['Appartamento','Ospite','Telefono','Email','N. ospiti','Check-in','Check-out','Notti','Stato','Prezzo totale €','Acconto versato €','Saldo da incassare €','Tassa di soggiorno €','Note'],
-L=inM().sort((a,b)=>a.camera+a.check_in<b.camera+b.check_in?-1:1).map(r=>[r.camera,x(r.nome_cliente),r.telefono,x(r.email_cliente),r.ospiti,it(r.check_in),it(r.check_out),dd(r.check_in,r.check_out),KL[kind(r)],m(tot(r)),m(cap(r)),m(saldo(r)),m(+r.tassa_soggiorno||0),x(r.note)]);
-dl(new Blob(['\ufeff'+[H,...L].map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),`prenotazioni-${cm.y}-${pad(cm.m+1)}.csv`)}
-const jl=s=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
-async function pdf(){toast('Preparo il PDF…');if(!window.jspdf)try{await jl('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){return alert('Per creare il PDF serve la connessione internet. In alternativa usa «Stampa Planning» e scegli «Salva come PDF».')}
-const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),N=nD(),f=mF(),nx=mN(),td=today(),B=inM(),RM=rooms(B),M=10,RW=36,cw=(297-2*M-RW)/N,y0=M+22,hh=11,rh=Math.min(36,(210-M-y0-hh)/RM.length),
-C={conf:[[228,243,234],[31,122,77]],acc:[[225,238,247],[29,106,150]],opz:[[253,240,216],[166,93,3]]},fit=(t,w)=>{t=String(t);while(t.length>1&&doc.getTextWidth(t)>w)t=t.slice(0,-1);return t},pe=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2})+' EUR';
-doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(`Stella Maris - Planning ${MN[cm.m]} ${cm.y}`,M,M+6);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Stampato il '+it(td),297-M,M+6,{align:'right'});
-[['conf','Confermata'],['acc','Acconto'],['opz','Opzione / In attesa']].forEach(([k,l],i)=>{const x=M+i*42;doc.setFillColor(...C[k][0]);doc.setDrawColor(...C[k][1]);doc.setLineWidth(.5);doc.setLineDashPattern(k=='opz'?[1,.7]:[],0);doc.roundedRect(x,M+11,8,4,1,1,'FD');doc.setLineDashPattern([],0);doc.setTextColor(0);doc.text(l,x+10,M+14.2)});
-doc.setLineWidth(.2);doc.setDrawColor(150);doc.rect(M,y0,RW,hh);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(0);doc.text('Appartamento',M+2,y0+6.5);
-for(let d=0;d<N;d++){const s=addD(f,d),w=dow(s),x=M+RW+d*cw;if(w>=5||s==td){doc.setFillColor(...(s==td?[255,236,170]:[235,235,235]));doc.rect(x,y0,cw,hh,'F')}doc.rect(x,y0,cw,hh);doc.setFontSize(6);doc.setFont('helvetica','normal');doc.text(WD[w],x+cw/2,y0+4,{align:'center'});doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text(String(d+1),x+cw/2,y0+9,{align:'center'})}
-RM.forEach((room,ri)=>{const y=y0+hh+ri*rh,list=B.filter(r=>r.camera==room),ends=[],ln=new Map();list.forEach(r=>{let i=ends.findIndex(e=>e<=r.check_in);if(i<0){i=ends.length;ends.push(r.check_out)}else ends[i]=r.check_out;ln.set(r.id,i)});const L=Math.max(1,ends.length);
-doc.setDrawColor(150);doc.rect(M,y,RW,rh);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(fit(room,RW-4),M+2,y+7);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text((PS.pulizia[room]||'pulita')=='pulita'?'Pulita':'Da pulire',M+2,y+12);
-for(let d=0;d<N;d++){const s=addD(f,d),x=M+RW+d*cw;if(dow(s)>=5||s==td){doc.setFillColor(...(s==td?[255,247,215]:[240,240,240]));doc.rect(x,y,cw,rh,'F')}doc.rect(x,y,cw,rh)}
-list.forEach(r=>{const cl=r.check_in<f,a=cl?0:dd(f,r.check_in)+.5,b=Math.min(N,dd(f,r.check_out)+.5),k=kind(r),bx=M+RW+a*cw+(cl?0:.4),bw=(b-a)*cw-(cl?0:.4)-(b>=N?0:.4),bh=(rh-4)/L-(L>1?1:0),by=y+2+ln.get(r.id)*(rh-4)/L;
-doc.setFillColor(...C[k][0]);doc.setDrawColor(...C[k][1]);doc.setLineWidth(.5);doc.setLineDashPattern(k=='opz'?[1,.7]:[],0);doc.roundedRect(bx,by,bw,bh,1,1,'FD');doc.setLineDashPattern([],0);doc.setTextColor(0);const s=saldo(r),T=[[r.nome_cliente,1],[r.ospiti+' osp.',0],[s==null?'Prezzo da def.':s>0?'Saldo '+pe(s):'Saldato',0]];
-T.forEach(([t,bd],i)=>{if(3.4+i*3.2>bh)return;doc.setFont('helvetica',bd?'bold':'normal');doc.setFontSize(bd?7.5:6.5);doc.text(fit(t,bw-2),bx+1.2,by+3.4+i*3.2)})});doc.setLineWidth(.2)});
-doc.save(`planning-${cm.y}-${pad(cm.m+1)}.pdf`)}
-/* ===== Eventi ===== */
-document.addEventListener('keydown',e=>{if(e.key=='Escape')closeDr()});
-document.addEventListener('input',e=>{if(e.target.closest('#dr'))upd()});
-document.addEventListener('change',e=>{if(e.target.id=='ms'){const[y,m]=e.target.value.split('-');cm={y:+y,m:m-1};draw()}else if(e.target.closest('#dr'))upd()});
-document.addEventListener('click',async e=>{if(!e.target.closest('.pw'))$$('.pop').forEach(p=>p.hidden=true);const el=e.target.closest('[data-a],[data-m],[data-v],[data-pul],[data-i],[data-room]');if(!el)return;const d=el.dataset,r=ED!=null?D.find(x=>x.id==ED):null;
-if(d.v){view=d.v;return draw()}
-if(d.m){cm={y:cm.y,m:cm.m+(+d.m)};cm=new Date(Date.UTC(cm.y,cm.m,1));cm={y:cm.getUTCFullYear(),m:cm.getUTCMonth()};return draw()}
-if(d.pul){PS.pulizia[d.pul]=(PS.pulizia[d.pul]||'pulita')=='pulita'?'da_pulire':'pulita';draw();return savePS()}
-if(d.i&&!d.a)return openDr(D.find(x=>x.id==d.i));if(d.room)return openDr(null,d.room,d.day);
-switch(d.a){case'close':return closeDr();case'new':return openDr(null,null,today());case'today':cm={y:+today().slice(0,4),m:+today().slice(5,7)-1};SL=null;return draw();
-case'exp':{const p=el.nextElementSibling;p.hidden=!p.hidden;return}case'print':return printP();case'csv':$$('.pop').forEach(p=>p.hidden=true);return csv();case'pdf':$$('.pop').forEach(p=>p.hidden=true);return pdf();
-case'save':return void await save();
-case'saldo':if($('fz').value==='')return toast('Inserisci prima il prezzo totale');$('fc').value=$('fz').value;upd();return void await save();
-case'ok':{$('fs').value='confermata';upd();const p=await save();if(p&&wa(p.telefono).length>=10)location.href=`https://wa.me/${wa(p.telefono)}?text=${encodeURIComponent(confTxt(p))}`;return}
-case'no':{const{error}=await sb.from('prenotazioni').update({stato:'rifiutata'}).eq('id',r.id);if(error)return alert('Errore: '+error.message);closeDr();toast('Richiesta rifiutata');return load()}
-case'ci':PS.arrivi[r.id]='in';break;case'undo':delete PS.arrivi[r.id];break;
-case'co':{const s=saldo(r);if(s>0&&!confirm(`Resta un saldo di ${eur(s)} da incassare. Fare check-out comunque?`))return;PS.arrivi[r.id]='out';PS.pulizia[r.camera]='da_pulire';break}
-case'del':{if(!confirm(`Cancellare la prenotazione di ${r.nome_cliente} (${it(r.check_in)} → ${it(r.check_out)})? L’operazione non si può annullare.`))return;const{error}=await sb.from('prenotazioni').delete().eq('id',r.id);if(error)return alert('Errore: '+error.message);delete PS.arrivi[r.id];closeDr();toast('Prenotazione cancellata');return load()}}
-if(['ci','undo','co'].includes(d.a)){closeDr();draw();toast('Aggiornato ✓');savePS()}});
-getLogo().then(f=>{LG=f;setLogo();});
-sb.auth.getSession().then(({data})=>data.session?load():login());
-</script></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Stella Maris Appartamenti – Gestione</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d4a63" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Stella Maris Appartamenti" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep: #0d4a63;
+      --deep-hover: #0a3a4e;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --amber: #b45309;
+      --green: #15803d;
+      --red: #b91c1c;
+      --w: 78px;
+      --rh: 108px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font: 15px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-name {
+      font-family: "Fraunces", Georgia, serif;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: calc(.7rem + env(safe-area-inset-top)) 1.5rem .7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      flex-shrink: 0;
+    }
+    .lgo {
+      display: block;
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lgo.big {
+      height: 110px;
+      border-radius: 14px;
+      margin: 0 auto 1rem;
+    }
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-btn {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: .35rem 0;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.on {
+      color: var(--deep);
+      border-bottom-color: var(--deep);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: auto;
+      padding: 1.5rem;
+    }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .lc {
+      max-width: 420px;
+      margin: 3rem auto;
+      padding: 2rem;
+    }
+
+    .b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: .55rem 1rem;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color .15s, border-color .15s;
+    }
+    .b:disabled { opacity: .45; cursor: not-allowed; }
+    .b.dk { background: var(--deep); }
+    .b.dk:hover:not(:disabled) { background: var(--deep-hover); }
+    .b.g { background: var(--green); }
+    .b.g:hover:not(:disabled) { background: #166534; }
+    .b.ol { background: #fff; color: #334155; border-color: #cbd5e1; }
+    .b.ol:hover:not(:disabled) { background: #f8fafc; }
+    .b.rd { background: #fff; color: var(--red); border-color: #fca5a5; }
+    .b.rd:hover:not(:disabled) { background: #fef2f2; }
+    .b.sm { padding: .42rem .78rem; font-size: .8rem; }
+    .b.sq { width: 38px; height: 38px; padding: 0; }
+
+    input, select, textarea {
+      font: inherit;
+      font-size: .9rem;
+      width: 100%;
+      padding: .55rem .75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--deep);
+      outline-offset: -1px;
+      border-color: var(--deep);
+    }
+
+    .toolbar {
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .85rem;
+      margin-bottom: 1.25rem;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem;
+    }
+    .seg {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: none;
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button:hover { color: var(--text); }
+    .seg button.on {
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    }
+    #ms {
+      width: auto;
+      height: 38px;
+      font-weight: 600;
+      color: var(--deep);
+      padding: .35rem .75rem;
+    }
+    #sq {
+      width: 260px;
+      height: 38px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-card {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      cursor: pointer;
+      transition: border-color .15s;
+      font: inherit;
+      width: 100%;
+    }
+    .stat-card:hover { border-color: #94a3b8; }
+    .stat-card.on {
+      border-color: var(--deep);
+      box-shadow: 0 0 0 1px var(--deep);
+    }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .stat-title { font-size: .88rem; font-weight: 600; color: #475569; }
+    .stat-scope { font-size: .75rem; color: #94a3b8; }
+    .stat-num {
+      margin-top: .35rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .stat-desc { margin-top: .25rem; font-size: .78rem; color: var(--muted); }
+    .c-att { color: var(--amber); }
+    .c-conf { color: var(--green); }
+    .c-rif { color: var(--red); }
+
+    .list-head {
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+    }
+    .sec-bar {
+      padding: .55rem 1.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .sec-bar:first-child { border-top: 0; }
+    table.btbl {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.btbl th {
+      padding: .6rem 1rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    table.btbl td {
+      padding: .85rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      font-size: .9rem;
+    }
+    table.btbl tr:last-child td { border-bottom: 0; }
+    table.btbl tbody tr { cursor: pointer; transition: background-color .12s; }
+    table.btbl tbody tr:hover { background: #f8fafc; }
+    .sub { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+    .mob-list { display: none; }
+    .mob-row {
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .mob-row:last-child { border-bottom: 0; }
+    .empty-box {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .lg {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: .82rem;
+      color: #475569;
+      margin: 0 0 .9rem;
+    }
+    .lg i {
+      display: inline-block;
+      width: 1.2rem;
+      height: .78rem;
+      border-radius: 3px;
+      vertical-align: -1px;
+      margin-right: .35rem;
+      border: 1.5px solid;
+    }
+    .tlw {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .tl { width: max-content; min-width: 100%; }
+    .tr { display: flex; border-bottom: 1px solid var(--line); }
+    .tr:last-child { border-bottom: 0; }
+    .rc {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      flex: 0 0 200px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      padding: .75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .45rem;
+    }
+    .rc b { font-size: .92rem; color: var(--deep); }
+    .pul {
+      align-self: flex-start;
+      border: 1px solid;
+      border-radius: 6px;
+      padding: .22rem .6rem;
+      font: 600 .76rem inherit;
+      cursor: pointer;
+    }
+    .pulita { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+    .da_pulire { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+    .dys {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--n), var(--w));
+      width: calc(var(--n) * var(--w));
+      height: var(--rh);
+    }
+    .hd .dys { height: 56px; }
+    .dh {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #f1f5f9;
+      line-height: 1.2;
+    }
+    .dh small { color: #94a3b8; font-size: .72rem; }
+    .dh b { font-size: .92rem; }
+    .dh.td { background: var(--deep); color: #fff; }
+    .dh.td small { color: #bae6fd; }
+    .dc { border-right: 1px solid #f1f5f9; cursor: pointer; }
+    .we { background: #f8fafc; }
+    .dc.td { background: #f0f9ff; }
+    .dc:hover { background: #e0f2fe; }
+    .bar {
+      position: absolute;
+      z-index: 2;
+      border: 2px solid;
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: left;
+      font: inherit;
+      color: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bar b, .bar span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .bar b { font-size: .82rem; }
+    .bar span { font-size: .72rem; opacity: .92; }
+    .bar.out { opacity: .55; }
+    .conf { background: #1f7a4d; border-color: #15603a; }
+    .acc { background: #1d6a96; border-color: #14526f; }
+    .opz { background: #a65d03; border-color: #7e4500; border-style: dashed; }
+
+    .ov { position: fixed; inset: 0; background: rgba(15, 23, 42, .4); z-index: 50; }
+    .dr {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(500px, 100vw);
+      background: #fff;
+      z-index: 51;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, .18);
+    }
+    .dhd {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .dhd h3 { margin: 0; font-size: 1.25rem; }
+    .x {
+      border: 0;
+      background: #f1f5f9;
+      border-radius: 50%;
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .db { flex: 1; overflow: auto; padding: 1.2rem 1.4rem; }
+    .df {
+      padding: 1rem 1.4rem calc(1rem + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+    .df-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .f { display: block; margin-bottom: .75rem; }
+    .f > span {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: .25rem;
+    }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .nt-box {
+      height: 39px;
+      padding: 0 .75rem;
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .al {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: .75rem .9rem;
+      margin-bottom: .9rem;
+      font-size: .86rem;
+    }
+    .sum2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .75rem 1rem;
+      margin-bottom: .85rem;
+    }
+    .qa {
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: .75rem;
+      margin-top: .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+    }
+    .confirm-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: .75rem;
+      font-size: .82rem;
+      color: #78350f;
+    }
+    .confirm-box.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    #ts {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: .65rem 1.15rem;
+      border-radius: 8px;
+      font-size: .88rem;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+    .po { display: none; }
+
+    .pw { position: relative; }
+    .pop {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 30;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .14);
+      padding: .35rem;
+      min-width: 240px;
+    }
+    .pop button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      padding: .6rem .75rem;
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--deep);
+      cursor: pointer;
+    }
+    .pop button:hover { background: #f1f5f9; }
+    .pop small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+
+    @media (max-width: 760px) {
+      header { padding: calc(.65rem + env(safe-area-inset-top)) 1rem .65rem; gap: .75rem; }
+      .brand-name { font-size: 1rem; }
+      main { padding: 1rem; }
+      .summary-grid { grid-template-columns: 1fr; }
+      #sq { width: 100%; }
+      .desktop-tbl { display: none; }
+      .mob-list { display: block; }
+      .rc { flex-basis: 145px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #fff; color: #000; }
+      header, .toolbar, .lg, .ov, .dr, #ts, .no-print { display: none !important; }
+      main { padding: 0; max-width: none; }
+      .po { display: block; margin-bottom: 6px; }
+      .po h2 { margin: 0; font-size: 18px; }
+      .tlw { overflow: visible; border: 2px solid #000; border-radius: 0; }
+      .tl { width: 100%; }
+      .dys { width: auto; flex: 1; grid-template-columns: repeat(var(--n), 1fr); --rh: 112px; }
+      .rc { position: static; flex-basis: 110px; border-right: 2px solid #000; }
+      .bar {
+        background: #fff !important;
+        color: #000 !important;
+        border: 2px solid #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .conf { background: #e4f3ea !important; }
+      .acc { background: #e1eef7 !important; border-width: 4px !important; border-style: double !important; }
+      .opz { background: #fdf0d8 !important; border-style: dashed !important; }
+      .bar b, .bar span { white-space: normal; overflow: visible; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="lgo" alt="Logo Stella Maris Appartamenti" hidden />
+      <span class="brand-name">Stella Maris Appartamenti</span>
+    </div>
+    <nav class="nav-links" id="nav" hidden>
+      <button class="nav-btn on" data-v="pan">Panoramica</button>
+      <button class="nav-btn" data-v="cal">Calendario</button>
+      <button class="nav-btn" id="lo">Esci</button>
+    </nav>
+    <div id="hdr-act" hidden>
+      <button class="b dk sm" data-a="new">+ Nuova prenotazione</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="ov" class="ov" data-a="close" hidden></div>
+  <aside id="dr" class="dr" hidden></aside>
+  <div id="ts" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+  <script>
+    const U = 'https://qqklguehadybuypsgowd.supabase.co';
+    const K = 'sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2';
+    const ROOMS = ['APPARTAMENTO A', 'APPARTAMENTO B', 'APPARTAMENTO C', 'APPARTAMENTO D'];
+    const LOGO = 'logo.jpeg';
+
+    function setLogo() {
+      if (!LOGO) return;
+      document.querySelectorAll('.lgo').forEach((e) => {
+        e.onload = () => { e.hidden = false; };
+        e.onerror = () => {
+          if (!e.dataset.r) {
+            e.dataset.r = '1';
+            e.src = 'img/' + encodeURI(LOGO);
+          }
+        };
+        e.src = encodeURI(LOGO);
+      });
+    }
+
+    const sb = supabase.createClient(U, K);
+    const $ = (i) => document.getElementById(i);
+    const $$ = (q) => document.querySelectorAll(q);
+    const A = $('app');
+
+    let D = [];
+    let PS = { pulizia: {}, arrivi: {} };
+    let PSL = false;
+    let ED = null;
+    let SL = null;
+    let view = 'pan';
+    let statusFilter = 'tutte';
+    let monthScope = 'month';
+    let searchQuery = '';
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const P = (s) => { const [a, b, c] = s.split('-').map(Number); return Date.UTC(a, b - 1, c); };
+    const dd = (a, b) => Math.round((P(b) - P(a)) / 864e5);
+    const addD = (s, n) => {
+      const t = new Date(P(s) + n * 864e5);
+      return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
+    };
+    const dow = (s) => (new Date(P(s)).getUTCDay() + 6) % 7;
+    const today = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    };
+    const it = (s) => s.split('-').reverse().join('/');
+    const MN = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+    const WD = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+
+    let cm = { y: +today().slice(0, 4), m: +today().slice(5, 7) - 1 };
+    const mF = () => cm.y + '-' + pad(cm.m + 1) + '-01';
+    const nD = () => new Date(Date.UTC(cm.y, cm.m + 1, 0)).getUTCDate();
+    const mN = () => addD(mF(), nD());
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const num = (v) => (v == null || v === '' ? null : +v);
+    const eur = (n) => (n || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const tot = (r) => num(r.prezzo_totale);
+    const cap = (r) => +r.caparra || 0;
+    const saldo = (r) => (tot(r) == null ? null : Math.max(0, tot(r) - cap(r)));
+    const kind = (r) => (r.stato === 'rifiutata' ? 'rif' : r.stato === 'in_attesa' ? 'opz' : cap(r) > 0 && (tot(r) == null || cap(r) < tot(r)) ? 'acc' : 'conf');
+    const KL = { conf: 'Confermata', acc: 'Acconto', opz: 'In attesa', rif: 'Rifiutata' };
+    const live = (r) => r.stato !== 'rifiutata';
+    const conflict = (room, ci, co, st, id) =>
+      st === 'rifiutata'
+        ? null
+        : D.find((x) => x.id != id && x.camera === room && live(x) && !(st === 'in_attesa' && x.stato === 'in_attesa') && ci < x.check_out && co > x.check_in);
+
+    const toast = (m) => {
+      const t = $('ts');
+      t.textContent = m;
+      t.hidden = false;
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => { t.hidden = true; }, 2600);
+    };
+
+    function wa(t) {
+      t = String(t || '').replace(/[^\d]/g, '').replace(/^00/, '');
+      if (t.length === 10 && t[0] === '3') t = '39' + t;
+      return t;
+    }
+
+    const confTxt = (r) =>
+      `Gentile ${r.nome_cliente},\n\nsiamo lieti di confermare la sua prenotazione: ${r.camera} dal ${it(r.check_in)} al ${it(r.check_out)} (${r.ospiti} ospiti).\n\nLa contatteremo per i dettagli su caparra e arrivo.\n\nA presto a Marina di Camerota!\nStella Maris Appartamenti`;
+
+    function setHeaderAuth(isAuth) {
+      $('nav').hidden = !isAuth;
+      $('hdr-act').hidden = !isAuth;
+      $$('.nav-btn[data-v]').forEach((btn) => {
+        btn.classList.toggle('on', btn.dataset.v === view);
+      });
+    }
+
+    function login(msg = '') {
+      setHeaderAuth(false);
+      A.innerHTML = `<div class="card-box lc">
+        <img class="lgo big" alt="Logo Stella Maris Appartamenti" hidden />
+        <h2 style="text-align:center;margin:0 0 .25rem">Stella Maris Appartamenti</h2>
+        <p style="text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 1.25rem">Accedi al pannello prenotazioni</p>
+        <label class="f"><span>Email</span><input id="e" type="email" placeholder="Email" autocomplete="username"></label>
+        <label class="f"><span>Password</span><input id="p" type="password" placeholder="Password" autocomplete="current-password"></label>
+        <button class="b dk" style="width:100%" id="lg">Entra</button>
+        ${msg ? `<div class="al" style="margin-top:1rem;margin-bottom:0">${esc(msg)}</div>` : ''}
+      </div>`;
+      setLogo();
+      $('lg').onclick = async () => {
+        const { error } = await sb.auth.signInWithPassword({ email: $('e').value, password: $('p').value });
+        if (error) login('Email o password errate');
+        else load();
+      };
+    }
+
+    $('lo').onclick = async () => {
+      await sb.auth.signOut();
+      login();
+    };
+
+    const PK = 'planning_stato';
+    async function loadPS() {
+      let l = {};
+      try { l = JSON.parse(localStorage.getItem(PK) || '{}'); } catch (e) {}
+      let v = null;
+      try {
+        const { data, error } = await sb.from('impostazioni').select('valore').eq('chiave', PK).maybeSingle();
+        if (error) throw error;
+        v = data && data.valore;
+        if (typeof v === 'string') v = JSON.parse(v);
+      } catch (e) { v = null; }
+      PS = Object.assign({ pulizia: {}, arrivi: {} }, v || l);
+      PSL = true;
+    }
+
+    async function savePS() {
+      try { localStorage.setItem(PK, JSON.stringify(PS)); } catch (e) {}
+      const { error } = await sb.from('impostazioni').upsert({ chiave: PK, valore: JSON.stringify(PS) });
+      if (error) toast('Salvato solo su questo dispositivo');
+    }
+
+    async function load() {
+      setHeaderAuth(true);
+      const { data, error } = await sb.from('prenotazioni').select('*').order('check_in');
+      if (error) return login('Sessione scaduta, rientra.');
+      D = data || [];
+      if (!PSL) await loadPS();
+      draw();
+    }
+
+    const inMAll = () => {
+      const f = mF(), nx = mN();
+      const base = monthScope === 'all' ? D : D.filter((r) => r.check_in < nx && r.check_out > f);
+      return [...base].sort((a, b) => (a.check_in < b.check_in ? -1 : 1));
+    };
+
+    const inMCal = () => {
+      const f = mF(), nx = mN();
+      return D.filter((r) => live(r) && r.check_in < nx && r.check_out > f).sort((a, b) => (a.check_in < b.check_in ? -1 : 1));
+    };
+
+    const rooms = (B) => [...ROOMS, ...new Set(B.map((r) => r.camera).filter((c) => !ROOMS.includes(c)))];
+
+    function monthOptsHtml() {
+      let opts = '';
+      for (let i = -18; i <= 18; i++) {
+        const d = new Date(Date.UTC(cm.y, cm.m + i, 1));
+        const v = d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1);
+        opts += `<option value="${v}"${i === 0 ? ' selected' : ''}>${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}</option>`;
+      }
+      return opts;
+    }
+
+    const STATUS_META = {
+      in_attesa: { label: 'In attesa', plural: 'In attesa', cls: 'c-att', desc: 'Richieste da confermare o rifiutare' },
+      confermata: { label: 'Confermata', plural: 'Confermate', cls: 'c-conf', desc: 'Prenotazioni confermate' },
+      rifiutata: { label: 'Rifiutata', plural: 'Rifiutate', cls: 'c-rif', desc: 'Richieste rifiutate' },
+    };
+    const STATUS_ORDER = ['in_attesa', 'confermata', 'rifiutata'];
+
+    function drawPanoramica() {
+      const scoped = inMAll();
+      const counts = { in_attesa: 0, confermata: 0, rifiutata: 0 };
+      scoped.forEach((b) => { if (b.stato in counts) counts[b.stato]++; });
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = scoped.filter((b) => {
+        if (statusFilter !== 'tutte' && b.stato !== statusFilter) return false;
+        if (!q) return true;
+        return (
+          b.nome_cliente.toLowerCase().includes(q) ||
+          b.camera.toLowerCase().includes(q) ||
+          (b.telefono || '').toLowerCase().includes(q) ||
+          (b.email_cliente || '').toLowerCase().includes(q)
+        );
+      });
+
+      const scopeLabel = monthScope === 'all' ? 'Tutti i mesi' : `${MN[cm.m]} ${cm.y}`;
+      const groups = (statusFilter === 'tutte' ? STATUS_ORDER : [statusFilter])
+        .map((st) => ({ status: st, items: filtered.filter((b) => b.stato === st) }))
+        .filter((g) => statusFilter !== 'tutte' || g.items.length > 0);
+
+      const toolbarHtml = `<div class="card-box toolbar">
+        <div class="toolbar-left">
+          <div class="seg">
+            <button type="button" class="${monthScope === 'month' ? 'on' : ''}" data-scope="month">Per mese</button>
+            <button type="button" class="${monthScope === 'all' ? 'on' : ''}" data-scope="all">Tutti i mesi</button>
+          </div>
+          ${monthScope === 'month' ? `
+            <button type="button" class="b ol sq" data-m="-1" aria-label="Mese precedente">‹</button>
+            <button type="button" class="b ol sm" data-a="today">Oggi</button>
+            <button type="button" class="b ol sq" data-m="1" aria-label="Mese successivo">›</button>
+            <select id="ms" aria-label="Seleziona mese">${monthOptsHtml()}</select>
+          ` : ''}
+        </div>
+        <input id="sq" type="search" value="${esc(searchQuery)}" placeholder="Cerca ospite o appartamento…" aria-label="Cerca ospite o appartamento" />
+      </div>`;
+
+      const summaryHtml = `<div class="summary-grid">
+        ${STATUS_ORDER.map((st) => {
+          const m = STATUS_META[st];
+          const on = statusFilter === st;
+          return `<button type="button" class="stat-card${on ? ' on' : ''}" data-st="${st}">
+            <div class="stat-top"><span class="stat-title">${m.plural}</span><span class="stat-scope">${esc(scopeLabel)}</span></div>
+            <div class="stat-num num ${m.cls}">${counts[st]}</div>
+            <div class="stat-desc">${m.desc}</div>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+      let listBody = '';
+      if (filtered.length === 0) {
+        listBody = `<div class="empty-box">
+          <p style="font-weight:600;color:var(--text);margin:0 0 .35rem">Nessuna prenotazione trovata</p>
+          <p style="margin:0 0 1rem;font-size:.86rem">Non ci sono prenotazioni per ${esc(scopeLabel.toLowerCase())} con questo filtro.</p>
+          <button type="button" class="b dk sm" data-a="new">+ Nuova prenotazione</button>
+        </div>`;
+      } else {
+        listBody = groups.map((g) => {
+          const m = STATUS_META[g.status];
+          const secHead = statusFilter === 'tutte'
+            ? `<div class="sec-bar"><span class="${m.cls}">${m.plural}</span><span class="num" style="color:var(--muted)">${g.items.length}</span></div>`
+            : '';
+
+          const deskRows = g.items.map((r) => {
+            const n = dd(r.check_in, r.check_out);
+            const t = tot(r), s = saldo(r);
+            const wNum = wa(r.telefono);
+            const stMeta = STATUS_META[r.stato] || STATUS_META.confermata;
+            const waBtn = wNum.length >= 10
+              ? `<a class="b g sm" href="https://wa.me/${wNum}" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>`
+              : `<span class="b ol sm" style="opacity:.45;cursor:default" data-stop="1">No tel.</span>`;
+            return `<tr data-i="${r.id}">
+              <td><b>${esc(r.nome_cliente)}</b><div class="sub num">${esc(r.telefono || r.email_cliente || 'Nessun contatto')}</div></td>
+              <td>${esc(r.camera)}</td>
+              <td class="num"><b>${it(r.check_in)} → ${it(r.check_out)}</b><div class="sub">${n} ${n === 1 ? 'notte' : 'notti'} · ${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</div></td>
+              <td class="num" style="text-align:right">${t == null ? '<span class="sub">Da definire</span>' : `<b>${eur(t)}</b><div class="sub">${s > 0 ? 'Saldo ' + eur(s) : 'Saldato'}</div>`}</td>
+              <td><b class="${stMeta.cls}">${stMeta.label}</b></td>
+              <td style="text-align:right;white-space:nowrap">${waBtn} <button type="button" class="b ol sm" data-i="${r.id}">Gestisci</button></td>
+            </tr>`;
+          }).join('');
+
+          const mobRows = g.items.map((r) => {
+            const n = dd(r.check_in, r.check_out);
+            const t = tot(r), s = saldo(r);
+            const wNum = wa(r.telefono);
+            const stMeta = STATUS_META[r.stato] || STATUS_META.confermata;
+            const waBtn = wNum.length >= 10
+              ? `<a class="b g sm" style="flex:1" href="https://wa.me/${wNum}" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>`
+              : `<span class="b ol sm" style="flex:1;opacity:.45;cursor:default" data-stop="1">Nessun tel.</span>`;
+            return `<div class="mob-row" data-i="${r.id}">
+              <div style="display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.35rem">
+                <div><b>${esc(r.nome_cliente)}</b><div class="sub">${esc(r.camera)} · ${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</div></div>
+                <b class="${stMeta.cls}" style="font-size:.82rem">${stMeta.label}</b>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:#475569;margin-bottom:.65rem" class="num">
+                <span>${it(r.check_in)} → ${it(r.check_out)} (${n} notti)</span>
+                <b>${t == null ? 'Da definire' : s > 0 ? 'Saldo ' + eur(s) : eur(t)}</b>
+              </div>
+              <div style="display:flex;gap:.5rem">${waBtn}<button type="button" class="b ol sm" data-i="${r.id}">Gestisci</button></div>
+            </div>`;
+          }).join('');
+
+          return `${secHead}
+            <div class="desktop-tbl"><table class="btbl"><thead><tr><th>Ospite</th><th>Appartamento</th><th>Soggiorno</th><th style="text-align:right">Totale / Saldo</th><th>Stato</th><th style="text-align:right">Azioni</th></tr></thead><tbody>${deskRows}</tbody></table></div>
+            <div class="mob-list">${mobRows}</div>`;
+        }).join('');
+      }
+
+      const listHtml = `<div class="card-box" style="overflow:hidden">
+        <div class="list-head">
+          <div class="seg">
+            <button type="button" class="${statusFilter === 'tutte' ? 'on' : ''}" data-st="tutte">Tutte (${scoped.length})</button>
+            ${STATUS_ORDER.map((st) => `<button type="button" class="${statusFilter === st ? 'on' : ''}" data-st="${st}">${STATUS_META[st].plural} (${counts[st]})</button>`).join('')}
+          </div>
+          <span class="num" style="font-size:.8rem;color:var(--muted)">${esc(scopeLabel)} · ${filtered.length} ${filtered.length === 1 ? 'prenotazione' : 'prenotazioni'}</span>
+        </div>
+        ${listBody}
+      </div>`;
+
+      A.innerHTML = toolbarHtml + summaryHtml + listHtml;
+    }
+
+    function bar(r, ln, L, N, f, nx) {
+      const cl = r.check_in < f;
+      const a = cl ? 0 : dd(f, r.check_in) + 0.5;
+      const b = Math.min(N, dd(f, r.check_out) + 0.5);
+      const k = kind(r);
+      const s = saldo(r);
+      const ar = PS.arrivi[r.id];
+      const g = cl ? 0 : 3;
+      const h = b >= N ? 0 : 3;
+      const t = `${r.nome_cliente} · ${r.ospiti} ospiti · ${it(r.check_in)} → ${it(r.check_out)} · ${KL[k]}`;
+      return `<button class="bar ${k}${ar === 'out' ? ' out' : ''}" data-i="${r.id}" title="${esc(t)}" style="left:calc(${(a / N) * 100}% + ${g}px);width:calc(${((b - a) / N) * 100}% - ${g + h}px);top:calc(10px + ${ln}*(100% - 20px)/${L});height:calc((100% - 20px)/${L} - ${L > 1 ? 4 : 0}px);${cl ? 'border-top-left-radius:0;border-bottom-left-radius:0;' : ''}${r.check_out > nx ? 'border-top-right-radius:0;border-bottom-right-radius:0;' : ''}"><b>${esc(r.nome_cliente)}</b><span>${r.ospiti} ${r.ospiti === 1 ? 'ospite' : 'ospiti'}</span><span>${s == null ? 'Prezzo da definire' : s > 0 ? 'Saldo ' + eur(s) : 'Saldato'}</span></button>`;
+    }
+
+    function drawCalendario() {
+      const N = nD(), f = mF(), nx = mN(), td = today(), B = inMCal(), RM = rooms(B);
+      const key = cm.y + '-' + cm.m;
+      const old = $('tlw');
+      const sl = old && SL === key ? old.scrollLeft : null;
+      let hd = '';
+      for (let d = 0; d < N; d++) {
+        const s = addD(f, d), w = dow(s);
+        hd += `<div class="dh${w >= 5 ? ' we' : ''}${s === td ? ' td' : ''}"><small>${WD[w]}</small><b>${d + 1}</b></div>`;
+      }
+
+      const toolbarHtml = `<div class="card-box toolbar no-print">
+        <div class="toolbar-left">
+          <button type="button" class="b ol sq" data-m="-1" aria-label="Mese precedente">‹</button>
+          <button type="button" class="b ol sm" data-a="today">Oggi</button>
+          <button type="button" class="b ol sq" data-m="1" aria-label="Mese successivo">›</button>
+          <select id="ms" aria-label="Seleziona mese">${monthOptsHtml()}</select>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button type="button" class="b ol sm" data-a="print">Stampa Planning</button>
+          <div class="pw">
+            <button type="button" class="b dk sm" data-a="exp">Esporta ▾</button>
+            <div class="pop" hidden>
+              <button type="button" data-a="csv">Excel / CSV<small>Prenotazioni del mese</small></button>
+              <button type="button" data-a="pdf">PDF<small>Planning mensile A4 orizzontale</small></button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+      const rows = RM.map((room) => {
+        const list = B.filter((r) => r.camera === room);
+        const ends = [], ln = new Map();
+        list.forEach((r) => {
+          let i = ends.findIndex((e) => e <= r.check_in);
+          if (i < 0) { i = ends.length; ends.push(r.check_out); }
+          else ends[i] = r.check_out;
+          ln.set(r.id, i);
+        });
+        const L = Math.max(1, ends.length), pu = PS.pulizia[room] || 'pulita';
+        let c = '';
+        for (let d = 0; d < N; d++) {
+          const s = addD(f, d);
+          c += `<div class="dc${dow(s) >= 5 ? ' we' : ''}${s === td ? ' td' : ''}" data-room="${esc(room)}" data-day="${s}"></div>`;
+        }
+        return `<div class="tr"><div class="rc"><b>${esc(room)}</b><button type="button" class="pul ${pu}" data-pul="${esc(room)}">${pu === 'pulita' ? 'Pulita' : 'Da pulire'}</button></div><div class="dys" style="--rh:${Math.max(108, 20 + L * 66)}px">${c}${list.map((r) => bar(r, ln.get(r.id), L, N, f, nx)).join('')}</div></div>`;
+      }).join('');
+
+      A.innerHTML = `${toolbarHtml}
+        <div class="lg">
+          <span><i class="conf"></i>Confermata</span>
+          <span><i class="acc"></i>Acconto versato</span>
+          <span><i class="opz"></i>In attesa</span>
+        </div>
+        <div class="po"><img class="lgo" alt="Logo" hidden style="margin-bottom:4px"><h2>Stella Maris Appartamenti · Planning ${MN[cm.m]} ${cm.y}</h2></div>
+        <div class="tlw" id="tlw"><div class="tl" style="--n:${N}"><div class="tr hd"><div class="rc"><b>Appartamento</b></div><div class="dys">${hd}</div></div>${rows}</div></div>`;
+
+      const w = $('tlw'), i = dd(f, td);
+      if (sl != null) w.scrollLeft = sl;
+      else if (i >= 0 && i < N) w.scrollLeft = Math.max(0, i * 78 - 160);
+      SL = key;
+      setLogo();
+    }
+
+    function draw() {
+      setHeaderAuth(true);
+      if (view === 'pan') drawPanoramica();
+      else drawCalendario();
+    }
+
+    function openDr(r, room, ci) {
+      ED = r ? r.id : null;
+      const v = r || {
+        camera: room || ROOMS[0],
+        nome_cliente: '',
+        telefono: '',
+        email_cliente: '',
+        ospiti: 2,
+        check_in: ci || today(),
+        check_out: addD(ci || today(), 1),
+        prezzo_totale: '',
+        caparra: '',
+        tassa_soggiorno: '',
+        note: '',
+        stato: 'confermata',
+      };
+      const ar = r && PS.arrivi[r.id];
+      const ro = rooms([v]);
+      const wNum = r ? wa(r.telefono) : '';
+
+      $('dr').innerHTML = `<div class="dhd">
+          <div><h3>${r ? esc(r.nome_cliente) : 'Nuova prenotazione'}</h3><small style="color:var(--muted)">${r ? KL[kind(r)] + (ar === 'in' ? ' · in casa' : ar === 'out' ? ' · partito' : '') : 'Inserimento diretto'}</small></div>
+          <button type="button" class="x" data-a="close" aria-label="Chiudi">✕</button>
+        </div>
+        <div class="db">
+          <div class="al" id="al" hidden></div>
+          <label class="f"><span>Appartamento</span><select id="fr">${ro.map((x) => `<option${x === v.camera ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+          <label class="f"><span>Nome ospite *</span><input id="fn" autocomplete="off" value="${esc(v.nome_cliente)}"></label>
+          <div class="two">
+            <label class="f"><span>Telefono</span><input id="fp" type="tel" value="${esc(v.telefono)}"></label>
+            <label class="f"><span>Email</span><input id="fe" type="email" value="${esc(v.email_cliente)}"></label>
+          </div>
+          <div class="two">
+            <label class="f"><span>Check-in</span><input id="fi" type="date" value="${v.check_in}"></label>
+            <label class="f"><span>Check-out</span><input id="fo" type="date" value="${v.check_out}"></label>
+          </div>
+          <div class="two">
+            <label class="f"><span>Numero ospiti</span><input id="fg" type="number" min="1" value="${v.ospiti}"></label>
+            <div class="f"><span>Notti</span><div class="nt-box num" id="nn">1</div></div>
+          </div>
+          <div class="two">
+            <label class="f"><span>Prezzo totale €</span><input id="fz" type="number" step="0.01" min="0" value="${v.prezzo_totale ?? ''}"></label>
+            <label class="f"><span>Acconto versato €</span><input id="fc" type="number" step="0.01" min="0" value="${v.caparra || ''}"></label>
+          </div>
+          <label class="f"><span>Tassa di soggiorno € (non rientra nel saldo)</span><input id="fx" type="number" step="0.01" min="0" value="${v.tassa_soggiorno || ''}" placeholder="0"></label>
+          <div class="sum2" id="dsum"></div>
+          <label class="f"><span>Stato prenotazione</span><select id="fs">
+            <option value="in_attesa"${v.stato === 'in_attesa' ? ' selected' : ''}>In attesa</option>
+            <option value="confermata"${v.stato === 'confermata' ? ' selected' : ''}>Confermata</option>
+            <option value="rifiutata"${v.stato === 'rifiutata' ? ' selected' : ''}>Rifiutata</option>
+          </select></label>
+          <label class="f"><span>Note</span><textarea id="ft" rows="3">${esc(v.note)}</textarea></label>
+          ${r ? `<div class="qa">
+            <span style="font-size:.78rem;font-weight:600;color:var(--muted);width:100%">Azioni rapide</span>
+            ${wNum.length >= 10 ? `<a class="b g sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wNum}">Apri WhatsApp cliente</a>` : ''}
+            <button type="button" class="b ol sm" data-a="saldo" data-save>Registra saldo</button>
+            ${ar === 'in' ? '<button type="button" class="b ol sm" data-a="co-ask">Check-out</button>' : ar === 'out' ? '<button type="button" class="b ol sm" data-a="undo">Annulla check-out</button>' : '<button type="button" class="b ol sm" data-a="ci">Check-in</button>'}
+          </div>
+          <div class="confirm-box" id="co-conf" hidden style="margin-top:.5rem"></div>` : ''}
+        </div>
+        <div class="df">
+          <div class="confirm-box danger" id="del-conf" hidden>
+            <p style="margin:0 0 .5rem;font-weight:600">Cancellare definitivamente questa prenotazione?</p>
+            <div class="df-row">
+              <button type="button" class="b sm" style="background:var(--red)" data-a="del-ok">Sì, cancella</button>
+              <button type="button" class="b ol sm" data-a="del-no">Annulla</button>
+            </div>
+          </div>
+          <button type="button" class="b g" style="width:100%" data-a="save" data-save>${r ? 'Salva modifiche' : 'Salva prenotazione'}</button>
+          <div class="df-row">
+            ${r && r.stato === 'in_attesa' ? '<button type="button" class="b dk sm" style="flex:1" data-a="ok" data-save>Conferma e WhatsApp</button><button type="button" class="b ol sm" data-a="no">Rifiuta</button>' : ''}
+            ${r ? '<button type="button" class="b rd sm" style="margin-left:auto" data-a="del-ask">Cancella</button>' : ''}
+          </div>
+        </div>`;
+
+      $('ov').hidden = $('dr').hidden = false;
+      upd();
+    }
+
+    const closeDr = () => { $('ov').hidden = $('dr').hidden = true; ED = null; };
+
+    function upd() {
+      const ci = $('fi').value, co = $('fo').value, ok = ci && co && co > ci;
+      const t = num($('fz').value), c = +$('fc').value || 0;
+      const st = t == null ? ['#64748b', 'Prezzo da definire'] : c <= 0 ? ['#b45309', 'Da incassare'] : c < t ? ['#1d6a96', 'Acconto versato'] : ['#15803d', 'Saldato'];
+      $('nn').textContent = ok ? dd(ci, co) : '—';
+      $('dsum').innerHTML = `<span><small style="color:var(--muted);display:block">Saldo da incassare</small><b class="num" style="font-size:1.1rem">${t == null ? '—' : eur(Math.max(0, t - c))}</b></span><b style="font-size:.8rem;color:${st[0]}">${st[1]}</b>`;
+
+      let m = '';
+      if (ci && co && co <= ci) m = 'Il check-out deve essere dopo il check-in.';
+      else if (ok) {
+        const x = conflict($('fr').value, ci, co, $('fs').value, ED);
+        if (x) m = `<b>Date non disponibili.</b> ${esc($('fr').value)} è già occupato da <b>${esc(x.nome_cliente)}</b> dal ${it(x.check_in)} al ${it(x.check_out)}.`;
+      }
+      $('al').hidden = !m;
+      $('al').innerHTML = m;
+      $$('[data-save]').forEach((b) => { b.disabled = !!m; });
+    }
+
+    async function dbw(fn, pl) {
+      let x = await fn(pl);
+      if (x.error && /tassa_soggiorno/.test(x.error.message || '')) {
+        const { tassa_soggiorno, ...p } = pl;
+        x = await fn(p);
+      }
+      return x;
+    }
+
+    async function save(extra) {
+      const nome = $('fn').value.trim(), ci = $('fi').value, co = $('fo').value;
+      if (!nome || !ci || co <= ci) {
+        $('al').hidden = false;
+        $('al').innerHTML = 'Inserisci il nome dell’ospite e date valide (check-out dopo check-in).';
+        return null;
+      }
+      const pl = {
+        camera: $('fr').value,
+        nome_cliente: nome,
+        telefono: $('fp').value.trim() || null,
+        email_cliente: $('fe').value.trim() || null,
+        ospiti: +$('fg').value || 1,
+        check_in: ci,
+        check_out: co,
+        prezzo_totale: num($('fz').value),
+        caparra: +$('fc').value || 0,
+        tassa_soggiorno: +$('fx').value || 0,
+        note: $('ft').value.trim() || null,
+        stato: $('fs').value,
+        ...extra,
+      };
+      if (conflict(pl.camera, ci, co, pl.stato, ED)) { upd(); return null; }
+      $$('.df button').forEach((b) => { b.disabled = true; });
+      if (!ED) pl.consenso_privacy = true;
+
+      const { error } = await dbw((x) => (ED ? sb.from('prenotazioni').update(x).eq('id', ED) : sb.from('prenotazioni').insert(x)), pl);
+      if (error) {
+        $$('.df button').forEach((b) => { b.disabled = false; });
+        $('al').hidden = false;
+        $('al').innerHTML = error.code === '23P01' || /no_overlap/.test(error.message || '')
+          ? '<b>Date non disponibili.</b> Esiste già una prenotazione sovrapposta su questo appartamento.'
+          : 'Errore salvataggio: ' + esc(error.message);
+        return null;
+      }
+      if (ci >= mN() || co <= mF()) cm = { y: +ci.slice(0, 4), m: +ci.slice(5, 7) - 1 };
+      closeDr();
+      toast('Prenotazione salvata');
+      await load();
+      return pl;
+    }
+
+    function printP() {
+      const t = document.title;
+      document.title = `Planning Stella Maris Appartamenti - ${MN[cm.m]} ${cm.y}`;
+      window.print();
+      setTimeout(() => { document.title = t; }, 500);
+    }
+
+    function dl(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+
+    function csv() {
+      const m = (v) => (v == null ? '' : v.toFixed(2).replace('.', ','));
+      const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const x = (v) => (/^[=@+\-]/.test(v || '') ? "'" + v : v);
+      const H = ['Appartamento', 'Ospite', 'Telefono', 'Email', 'N. ospiti', 'Check-in', 'Check-out', 'Notti', 'Stato', 'Prezzo totale €', 'Acconto versato €', 'Saldo da incassare €', 'Tassa di soggiorno €', 'Note'];
+      const L = inMCal().sort((a, b) => (a.camera + a.check_in < b.camera + b.check_in ? -1 : 1)).map((r) => [
+        r.camera, x(r.nome_cliente), r.telefono, x(r.email_cliente), r.ospiti, it(r.check_in), it(r.check_out), dd(r.check_in, r.check_out), KL[kind(r)], m(tot(r)), m(cap(r)), m(saldo(r)), m(+r.tassa_soggiorno || 0), x(r.note),
+      ]);
+      dl(new Blob(['\ufeff' + [H, ...L].map((r) => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `prenotazioni-${cm.y}-${pad(cm.m + 1)}.csv`);
+    }
+
+    const jl = (s) => new Promise((ok, ko) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = ko; document.head.appendChild(e); });
+
+    async function pdf() {
+      toast('Preparo il PDF…');
+      if (!window.jspdf) {
+        try { await jl('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }
+        catch (e) { toast('Connessione assente: usa Stampa Planning'); return; }
+      }
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const N = nD(), f = mF(), nx = mN(), td = today(), B = inMCal(), RM = rooms(B);
+      const M = 10, RW = 36, cw = (297 - 2 * M - RW) / N, y0 = M + 22, hh = 11, rh = Math.min(36, (210 - M - y0 - hh) / RM.length);
+      const C = { conf: [[228, 243, 234], [31, 122, 77]], acc: [[225, 238, 247], [29, 106, 150]], opz: [[253, 240, 216], [166, 93, 3]] };
+      const fit = (t, w) => { t = String(t); while (t.length > 1 && doc.getTextWidth(t) > w) t = t.slice(0, -1); return t; };
+      const pe = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' EUR';
+
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
+      doc.text(`Stella Maris Appartamenti - Planning ${MN[cm.m]} ${cm.y}`, M, M + 6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+      doc.text('Stampato il ' + it(td), 297 - M, M + 6, { align: 'right' });
+
+      doc.setLineWidth(0.2); doc.setDrawColor(150); doc.rect(M, y0, RW, hh);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+      doc.text('Appartamento', M + 2, y0 + 6.5);
+
+      for (let d = 0; d < N; d++) {
+        const s = addD(f, d), w = dow(s), x = M + RW + d * cw;
+        if (w >= 5 || s === td) { doc.setFillColor(...(s === td ? [255, 236, 170] : [235, 235, 235])); doc.rect(x, y0, cw, hh, 'F'); }
+        doc.rect(x, y0, cw, hh);
+        doc.setFontSize(6); doc.setFont('helvetica', 'normal'); doc.text(WD[w], x + cw / 2, y0 + 4, { align: 'center' });
+        doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.text(String(d + 1), x + cw / 2, y0 + 9, { align: 'center' });
+      }
+
+      RM.forEach((room, ri) => {
+        const y = y0 + hh + ri * rh, list = B.filter((r) => r.camera === room), ends = [], ln = new Map();
+        list.forEach((r) => {
+          let i = ends.findIndex((e) => e <= r.check_in);
+          if (i < 0) { i = ends.length; ends.push(r.check_out); } else ends[i] = r.check_out;
+          ln.set(r.id, i);
+        });
+        const L = Math.max(1, ends.length);
+        doc.setDrawColor(150); doc.rect(M, y, RW, rh);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(fit(room, RW - 4), M + 2, y + 7);
+        for (let d = 0; d < N; d++) {
+          const s = addD(f, d), x = M + RW + d * cw;
+          if (dow(s) >= 5 || s === td) { doc.setFillColor(...(s === td ? [255, 247, 215] : [240, 240, 240])); doc.rect(x, y, cw, rh, 'F'); }
+          doc.rect(x, y, cw, rh);
+        }
+        list.forEach((r) => {
+          const cl = r.check_in < f, a = cl ? 0 : dd(f, r.check_in) + 0.5, b = Math.min(N, dd(f, r.check_out) + 0.5), k = kind(r);
+          const bx = M + RW + a * cw + (cl ? 0 : 0.4), bw = (b - a) * cw - (cl ? 0 : 0.4) - (b >= N ? 0 : 0.4);
+          const bh = (rh - 4) / L - (L > 1 ? 1 : 0), by = y + 2 + ln.get(r.id) * (rh - 4) / L;
+          doc.setFillColor(...C[k][0]); doc.setDrawColor(...C[k][1]); doc.setLineWidth(0.5);
+          doc.setLineDashPattern(k === 'opz' ? [1, 0.7] : [], 0);
+          doc.roundedRect(bx, by, bw, bh, 1, 1, 'FD');
+          doc.setLineDashPattern([], 0); doc.setTextColor(0);
+          const s = saldo(r), T = [[r.nome_cliente, 1], [r.ospiti + ' osp.', 0], [s == null ? 'Prezzo da def.' : s > 0 ? 'Saldo ' + pe(s) : 'Saldato', 0]];
+          T.forEach(([t, bd], i) => {
+            if (3.4 + i * 3.2 > bh) return;
+            doc.setFont('helvetica', bd ? 'bold' : 'normal');
+            doc.setFontSize(bd ? 7.5 : 6.5);
+            doc.text(fit(t, bw - 2), bx + 1.2, by + 3.4 + i * 3.2);
+          });
+        });
+        doc.setLineWidth(0.2);
+      });
+      doc.save(`planning-${cm.y}-${pad(cm.m + 1)}.pdf`);
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDr(); });
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'sq') {
+        searchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const el = $('sq');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+        return;
+      }
+      if (e.target.closest('#dr')) upd();
+    });
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'ms') {
+        const [y, m] = e.target.value.split('-');
+        cm = { y: +y, m: m - 1 };
+        draw();
+      } else if (e.target.closest('#dr')) upd();
+    });
+
+    document.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-stop]')) return;
+      if (!e.target.closest('.pw')) $$('.pop').forEach((p) => { p.hidden = true; });
+      const el = e.target.closest('[data-a],[data-m],[data-v],[data-st],[data-scope],[data-pul],[data-i],[data-room]');
+      if (!el) return;
+      const d = el.dataset, r = ED != null ? D.find((x) => x.id == ED) : null;
+
+      if (d.v) { view = d.v; return draw(); }
+      if (d.scope) { monthScope = d.scope; return draw(); }
+      if (d.st) {
+        statusFilter = (el.classList.contains('stat-card') && statusFilter === d.st) ? 'tutte' : d.st;
+        return draw();
+      }
+      if (d.m) {
+        const nd = new Date(Date.UTC(cm.y, cm.m + (+d.m), 1));
+        cm = { y: nd.getUTCFullYear(), m: nd.getUTCMonth() };
+        return draw();
+      }
+      if (d.pul) {
+        PS.pulizia[d.pul] = (PS.pulizia[d.pul] || 'pulita') === 'pulita' ? 'da_pulire' : 'pulita';
+        draw();
+        return savePS();
+      }
+      if (d.i && !d.a) return openDr(D.find((x) => x.id == d.i));
+      if (d.room) return openDr(null, d.room, d.day);
+
+      switch (d.a) {
+        case 'close': return closeDr();
+        case 'new': return openDr(null, null, today());
+        case 'today': cm = { y: +today().slice(0, 4), m: +today().slice(5, 7) - 1 }; SL = null; return draw();
+        case 'exp': { const p = el.nextElementSibling; p.hidden = !p.hidden; return; }
+        case 'print': return printP();
+        case 'csv': $$('.pop').forEach((p) => { p.hidden = true; }); return csv();
+        case 'pdf': $$('.pop').forEach((p) => { p.hidden = true; }); return pdf();
+        case 'save': return void await save();
+        case 'saldo':
+          if ($('fz').value === '') return toast('Inserisci prima il prezzo totale');
+          $('fc').value = $('fz').value;
+          upd();
+          return void await save();
+        case 'ok': {
+          $('fs').value = 'confermata';
+          upd();
+          const p = await save();
+          if (p && wa(p.telefono).length >= 10) {
+            const a = document.createElement('a');
+            a.href = `https://wa.me/${wa(p.telefono)}?text=${encodeURIComponent(confTxt(p))}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }
+          return;
+        }
+        case 'no': {
+          const { error } = await sb.from('prenotazioni').update({ stato: 'rifiutata' }).eq('id', r.id);
+          if (error) return toast('Errore: ' + error.message);
+          closeDr();
+          toast('Richiesta rifiutata');
+          return load();
+        }
+        case 'ci': PS.arrivi[r.id] = 'in'; break;
+        case 'undo': delete PS.arrivi[r.id]; break;
+        case 'co-ask': {
+          const s = saldo(r);
+          if (s > 0) {
+            const box = $('co-conf');
+            box.innerHTML = `<p style="margin:0 0 .45rem">Resta un saldo di <b>${eur(s)}</b>. Confermi il check-out?</p><div class="df-row"><button type="button" class="b sm" style="background:var(--amber)" data-a="co-ok">Conferma check-out</button><button type="button" class="b ol sm" data-a="co-no">Annulla</button></div>`;
+            box.hidden = false;
+            return;
+          }
+          PS.arrivi[r.id] = 'out'; PS.pulizia[r.camera] = 'da_pulire'; break;
+        }
+        case 'co-ok': PS.arrivi[r.id] = 'out'; PS.pulizia[r.camera] = 'da_pulire'; break;
+        case 'co-no': $('co-conf').hidden = true; return;
+        case 'del-ask': $('del-conf').hidden = false; return;
+        case 'del-no': $('del-conf').hidden = true; return;
+        case 'del-ok': {
+          const { error } = await sb.from('prenotazioni').delete().eq('id', r.id);
+          if (error) return toast('Errore: ' + error.message);
+          delete PS.arrivi[r.id];
+          closeDr();
+          toast('Prenotazione cancellata');
+          return load();
+        }
+      }
+
+      if (['ci', 'undo', 'co-ask', 'co-ok'].includes(d.a)) {
+        closeDr();
+        draw();
+        toast('Aggiornato');
+        savePS();
+      }
+    });
+
+    setLogo();
+    sb.auth.getSession().then(({ data }) => (data.session ? load() : login()));
+  </script>
+</body>
+</html>
