@@ -129,9 +129,13 @@ const cand=b=>[b,b[0].toUpperCase()+b.slice(1),b.toUpperCase()].flatMap(x=>EX.ma
 const find=bases=>new Promise(res=>{const L=bases.flatMap(cand);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
 /* ELENCO FOTO: nomi esatti dei file nel repository, già assegnati ad appartamento e ordinati dall'esterno al bagno */
 const FOTO={
-1:[['Anteprima','anteprima.jpeg'],['Vista','vista-app-a.jpg'],['Ingresso','ingresso-appartamento-a.jpeg'],['Cucina','cucina-appartamento-a.jpeg'],['Camera','camera1-app-a.jpeg'],['Spazio esterno','spazio-esterno-appartamento-A.jpeg']],
-2:[['Anteprima','anteprima.jpeg'],['Vista','app dx.jpg'],['Esterno','esterno-appartamento-a.jpg'],['Ingresso','ingresso-appartamento-b.jpg'],['Camera','camera-appartamento-b.jpg'],['Bagno','bagno-appartamento-b.jpg']],
-3:[['Anteprima','anteprima.jpeg'],['Esterno','esterno-appartamento-a.jpg'],['Ingresso','ingresso-app-c (5).jpg'],['Camera 1','camera1-app-c.jpg'],['Camera 2','camera2-app-c.jpg'],['Bagno','bagno-app-c.jpg']]};
+1:[['Anteprima','anteprima'],['Vista dalla terrazza','1a'],['Soggiorno e cucina','2a'],['Camera matrimoniale','3a'],['Camera con letti singoli','4a'],['Spazio esterno','5a']],
+2:[['Anteprima','anteprima'],['Spazio esterno','1b'],['Cucina','2b'],['Interno','3b'],['Camera','4b'],['Bagno','5b']],
+3:[['Anteprima','anteprima'],['Spazio esterno','1c'],['Zona pranzo','2c'],['Camera','3c'],['Camera con letto a castello','4c'],['Bagno','5c']]};
+/* ogni foto si cerca per nome base, con qualsiasi estensione (jpg, jpeg, png, webp, anche maiuscole), in img/ e nella cartella principale */
+const EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
+const fcand=b=>[...new Set([b,b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])].flatMap(x=>EXT.flatMap(e=>['img/','' ].map(d=>d+encodeURI(x)+'.'+e)));
+const probe=b=>new Promise(res=>{const L=fcand(b);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
 /* lightbox: si apre al click sulla foto, con frecce, tastiera e swipe */
 const LB=$('lb'),LI=LB.querySelector('img'),LC=LB.querySelector('.cap');let LS=null,LX=0;
 const lbShow=d=>{const f=[...LS.querySelectorAll('figure img')];if(!f.length)return;LX=((LX+d)%f.length+f.length)%f.length;LI.src=f[LX].currentSrc||f[LX].src;LI.alt=f[LX].alt;LC.textContent=f[LX].alt+'  ·  '+(LX+1)+' / '+f.length};
@@ -147,8 +151,13 @@ const go=(d,abs)=>{const n=tr.children.length;st.classList.toggle('one',n<2);if(
 st.go=go;
 st.addEventListener('click',e=>{if(e.target.closest('.nv.p'))go(-1);else if(e.target.closest('.nv.n'))go(1);else if(e.target.tagName=='IMG')lbOpen(st,[...tr.children].indexOf(e.target.parentNode))});
 new MutationObserver(()=>{i=Math.min(i,Math.max(tr.children.length-1,0));go(0)}).observe(tr,{childList:true});go(0)}
-const fig=(u,l,n)=>`<figure><img src="img/${encodeURI(u)}" data-f="${encodeURI(u)}" alt="${l} – ${ROOMS[n-1]}" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.f}else this.parentNode.remove()"></figure>`;
-Object.entries(FOTO).forEach(([n,L])=>{const st=document.querySelector(`.strip[data-n="${n}"]`);st.innerHTML=`<div class="tr">${L.map(([l,f])=>fig(f,l,+n)).join('')}</div><button type="button" class="nv p" aria-label="Foto precedente">‹</button><button type="button" class="nv n" aria-label="Foto successiva">›</button>`;carousel(st)});
+const fig=(u,l,n)=>`<figure><img src="${u}" alt="${l} – ${ROOMS[n-1]}" decoding="async"></figure>`;
+const MISS=[];
+Promise.all(Object.entries(FOTO).map(async([n,L])=>{const st=document.querySelector(`.strip[data-n="${n}"]`),r=await Promise.all(L.map(([l,b])=>probe(b)));
+const ok=L.map(([l,b],k)=>{if(r[k])return[l,r[k]];MISS.push(b+' ('+ROOMS[n-1]+')');return null}).filter(Boolean);
+st.innerHTML=`<div class="tr">${ok.map(([l,u])=>fig(u,l,+n)).join('')}</div><button type="button" class="nv p" aria-label="Foto precedente">‹</button><button type="button" class="nv n" aria-label="Foto successiva">›</button>`;carousel(st)})).then(()=>{
+if(!MISS.length)return;console.warn('Foto non trovate:',MISS.join(', '));
+if(/debug/.test(location.search)){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#6d2b1c;color:#fff;padding:.8rem 1rem;font:14px/1.4 system-ui';d.textContent='Foto non trovate: '+MISS.join(', ');document.body.appendChild(d)}});
 /* video: layout in base al formato reale e mai due riproduzioni insieme */
 const VS=[...document.querySelectorAll('.vid video')];
 VS.forEach(v=>{const ar=()=>{if(v.videoWidth&&v.videoHeight)v.closest('.vid').style.setProperty('--ar',(v.videoWidth/v.videoHeight).toFixed(4))};
