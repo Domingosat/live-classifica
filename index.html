@@ -91,7 +91,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--terr
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.chk{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink)}.chk input{width:22px;min-height:22px;margin-top:.25rem;accent-color:var(--terra)}.hp{position:absolute;left:-9999px}
 #msg{padding:1rem;border-radius:10px;display:none}#msg.ko{display:block;background:#f3ddd3;color:#6d2b1c}#ok{display:none;background:var(--sabbia2);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
 /* mappa, footer, dialog */
-.mapbox{position:relative;border-radius:16px;overflow:hidden;min-height:clamp(380px,54vh,520px);background:var(--sabbia2);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;margin:1.5rem 0 1rem;box-shadow:0 12px 32px rgba(14,58,82,.06)}.mapbox.ready{display:block;padding:0;text-align:left}.mapview{position:absolute;inset:0;width:100%;height:100%}.mreset{position:absolute;left:12px;bottom:12px;z-index:2;border:1px solid rgba(14,58,82,.18);background:rgba(250,248,243,.95);color:var(--mare);border-radius:8px;padding:.5rem .85rem;min-height:36px;font:600 .78rem/1 var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 12px rgba(14,58,82,.14)}.mreset:hover{background:#fff}.mpin{position:relative;cursor:pointer;user-select:none}.mpin i{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:block}.mpin span{position:absolute;left:21px;top:50%;transform:translateY(-50%);background:rgba(250,248,243,.96);color:var(--mare);border:1px solid rgba(14,58,82,.16);padding:2px 8px;border-radius:6px;font:600 12px/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 10px rgba(8,30,43,.18)}.mpin.home i{width:17px;height:17px;background:var(--terra)}.mpin.porto i{background:#1d6486}.mpin.spiaggia i{background:#b48a2c}.mleg{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.86rem;color:var(--muted);margin:0 0 1.2rem;align-items:center}.mleg span{display:inline-flex;align-items:center;gap:.45rem}.mleg i{width:18px;height:3px;border-radius:2px;display:inline-block}.maplibregl-popup-content{font:13.5px/1.45 var(--sans);color:var(--ink);border-radius:10px;padding:.75rem .9rem;box-shadow:0 10px 26px rgba(14,58,82,.18)}.maplibregl-popup-content b{font-family:var(--serif);color:var(--mare);font-size:1rem;display:block;margin-bottom:.15rem}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;min-height:clamp(400px,54vh,520px);background:var(--sabbia2);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;margin:1.5rem 0 1rem;box-shadow:0 12px 32px rgba(14,58,82,.06)}.mapbox.ready{display:block;padding:0;text-align:left;height:clamp(420px,56vh,540px)}.mapview{position:relative;width:100%;height:100%}.mreset{position:absolute;left:12px;bottom:12px;z-index:2;border:1px solid rgba(14,58,82,.18);background:rgba(250,248,243,.95);color:var(--mare);border-radius:8px;padding:.5rem .85rem;min-height:36px;font:600 .78rem/1 var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 12px rgba(14,58,82,.14)}.mreset:hover{background:#fff}.mpin{position:relative;cursor:pointer;user-select:none}.mpin i{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:block}.mpin span{position:absolute;left:21px;top:50%;transform:translateY(-50%);background:rgba(250,248,243,.96);color:var(--mare);border:1px solid rgba(14,58,82,.16);padding:2px 8px;border-radius:6px;font:600 12px/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 10px rgba(8,30,43,.18)}.mpin.home i{width:17px;height:17px;background:var(--terra)}.mpin.porto i{background:#1d6486}.mpin.spiaggia i{background:#b48a2c}.mleg{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.86rem;color:var(--muted);margin:0 0 1.2rem;align-items:center}.mleg span{display:inline-flex;align-items:center;gap:.45rem}.mleg i{width:18px;height:3px;border-radius:2px;display:inline-block}.maplibregl-popup-content,.leaflet-popup-content{font:13.5px/1.45 var(--sans);color:var(--ink);border-radius:10px;padding:.75rem .9rem}.maplibregl-popup-content b,.leaflet-popup-content b{font-family:var(--serif);color:var(--mare);font-size:1rem;display:block;margin-bottom:.15rem}
 #mappa .btn{margin:0 .6rem .6rem 0}
 footer{background:var(--mare);color:#d9e4e8;padding:4rem clamp(1.2rem,5vw,3rem) 6rem;font-size:.92rem;text-align:left}footer>*{max-width:1180px;margin-left:auto;margin-right:auto}footer a{color:#fff}footer b{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#fff}#logo2{display:block;margin:0 0 1.5rem max(0px,calc((100% - 1180px)/2))!important}
 .wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:20;transition:transform .3s var(--ease)}.wa:hover{transform:scale(1.08)}
@@ -217,18 +217,55 @@ $('f').style.display='none';$('ok').style.display='block';
 $('wl').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Ciao! Ho inviato una richiesta dal sito.\n${nice(r)}\nDal ${it(ci)} al ${it(co)}\nOspiti: ${p.ospiti}\nNome: ${p.nome_cliente}\nTel: ${p.telefono}`)};
 getLogo().then(f=>{if(!f)return;['logo','logo2'].forEach(i=>{const e=$(i);e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(f)}};e.src=encodeURI(f)});});
 const loadRes=(t,u)=>new Promise((res,rej)=>{const e=document.createElement(t==='css'?'link':'script');if(t==='css'){e.rel='stylesheet';e.href=u}else{e.src=u}e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+const loadAny=(t,urls)=>urls.reduce((p,u)=>p.catch(()=>loadRes(t,u)),Promise.reject());
 const ROUTE_BASE=[[15.3760719,40.0041954],[15.376054,40.004026],[15.37582,40.004043],[15.375413,40.003971],[15.375175,40.003972],[15.374681,40.004101],[15.374772,40.003833],[15.374796,40.00366],[15.374782,40.003514],[15.374688,40.003265],[15.374628,40.003033],[15.374684,40.00281],[15.374751,40.00274],[15.375109,40.002652],[15.375723,40.002372],[15.376122,40.002078],[15.376207,40.00193],[15.376243,40.001569],[15.376365,40.00143],[15.376685,40.001343],[15.376896,40.001314]];
 const ROUTE_PORTO=[[15.376896,40.001314],[15.376607,40.001171],[15.376722,40.000745],[15.375489,40.000531],[15.37446,40.000295],[15.374111,40.000123],[15.373864,39.999892],[15.373723,39.99951],[15.373669,39.999179],[15.373839,39.999051],[15.374893,39.998608],[15.375332,39.998577]];
 const ROUTE_SPIAGGE=[[15.376896,40.001314],[15.377021,40.001318],[15.377658,40.001628],[15.378555,40.002127],[15.378851,40.002277],[15.37932,40.00225],[15.379248,40.001976],[15.379338,40.001793],[15.379611,40.001539],[15.380083,40.00113],[15.380381,40.001049],[15.380836,40.001077],[15.38107,40.001007],[15.381228,40.000772],[15.381305,40.000718]];
-$('mbtn').onclick=async()=>{const btn=$('mbtn'),box=$('mb');btn.disabled=true;btn.textContent='Caricamento mappa 3D…';try{
-await Promise.all([loadRes('css','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'),loadRes('js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')]);
+const hasGL=()=>{try{const c=document.createElement('canvas');return!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
+async function show2DFallback(box){
+try{
+await Promise.all([
+loadAny('css',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.css']),
+loadAny('js',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.js'])
+]);
+box.classList.add('ready');box.innerHTML='<div id="map2d" class="mapview"></div>';
+const lm=L.map('map2d',{scrollWheelZoom:false});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(lm);
+const ll=a=>a.map(([x,y])=>[y,x]);
+L.polyline(ll(ROUTE_BASE),{color:'#fff',weight:8,opacity:.9}).addTo(lm);
+L.polyline(ll(ROUTE_PORTO),{color:'#fff',weight:8,opacity:.9}).addTo(lm);
+L.polyline(ll(ROUTE_SPIAGGE),{color:'#fff',weight:8,opacity:.9}).addTo(lm);
+L.polyline(ll(ROUTE_BASE),{color:'#0e3a52',weight:4.5}).addTo(lm);
+L.polyline(ll(ROUTE_PORTO),{color:'#1d6486',weight:4.5}).addTo(lm);
+L.polyline(ll(ROUTE_SPIAGGE),{color:'#a84a33',weight:4.5}).addTo(lm);
+L.circleMarker([40.001314,15.376896],{radius:6,color:'#0e3a52',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(lm);
+const mk=(lat,lng,cls,label,html)=>{const i=L.divIcon({className:'',html:'<div class="mpin '+cls+'"><i></i><span>'+label+'</span></div>',iconSize:[16,16],iconAnchor:[8,8]});return L.marker([lat,lng],{icon:i}).addTo(lm).bindPopup(html)};
+mk(40.0041954,15.3760719,'home','Stella Maris','<b>Stella Maris Appartamenti</b>Partenza in posizione panoramica e silenziosa.');
+mk(39.998577,15.375332,'porto','Porto e Centro · 2 min','<b>Porto Turistico e Centro</b>Prima diramazione al bivio: si ferma al porto (~1,1 km).');
+mk(40.000718,15.381305,'spiaggia','Spiagge · 2 min','<b>Spiagge (Marina delle Barche / Lentiscelle)</b>Seconda diramazione al bivio (~1,0 km).');
+lm.fitBounds([[39.9980,15.3728],[40.0048,15.3820]],{paddingTopLeft:[40,45],paddingBottomRight:[130,45]});
+setTimeout(()=>lm.invalidateSize(),150);
+}catch(e){
+box.classList.add('ready');box.innerHTML='<iframe title="Mappa Stella Maris Appartamenti" loading="lazy" style="width:100%;height:100%;border:0" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=40.0041954,15.3760719&z=16&hl=it&output=embed"></iframe>';
+}}
+$('mbtn').onclick=async()=>{const btn=$('mbtn'),box=$('mb');btn.disabled=true;btn.textContent='Caricamento mappa 3D…';
+if(!hasGL())return show2DFallback(box);
+try{
+await Promise.all([
+loadAny('css',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css']),
+loadAny('js',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'])
+]);
 box.classList.add('ready');box.innerHTML='<div id="map3d" class="mapview"></div><button type="button" class="mreset" id="mreset">Vista 3D iniziale</button>';
 const BOUNDS=[[15.3728,39.9980],[15.3820,40.0048]];
 const map=new maplibregl.Map({container:'map3d',style:'https://tiles.openfreemap.org/styles/liberty',center:[15.3770,40.0016],zoom:15.4,pitch:56,bearing:-15,maxPitch:75,antialias:true});
+let loaded=false;
+const guard=setTimeout(()=>{if(!loaded){try{map.remove()}catch(e){}show2DFallback(box)}},8500);
+map.on('error',ev=>{if(!loaded&&ev&&ev.error){clearTimeout(guard);try{map.remove()}catch(e){}show2DFallback(box)}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
 const resetView=()=>map.fitBounds(BOUNDS,{padding:{top:55,bottom:50,left:36,right:130},pitch:56,bearing:-15,duration:700});
 $('mreset').onclick=resetView;
 map.on('load',()=>{
+loaded=true;clearTimeout(guard);map.resize();
 map.fitBounds(BOUNDS,{padding:{top:55,bottom:50,left:36,right:130},pitch:56,bearing:-15,duration:0});
 if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15});
 map.setTerrain({source:'dem',exaggeration:1.35});
@@ -244,8 +281,9 @@ const addPin=(lngLat,cls,label,title,desc)=>{const el=document.createElement('di
 addPin([15.3760719,40.0041954],'home','Stella Maris','Stella Maris Appartamenti','Partenza in posizione panoramica e silenziosa.');
 addPin([15.375332,39.998577],'porto','Porto e Centro · 2 min','Porto Turistico e Centro','Prima diramazione al bivio: la strada si ferma al porto (~1,1 km).');
 addPin([15.381305,40.000718],'spiaggia','Spiagge · 2 min','Spiagge (Marina delle Barche / Lentiscelle)','Seconda diramazione al bivio verso le spiagge (~1,0 km).');
+setTimeout(()=>map.resize(),150);
 });
-}catch(err){box.classList.remove('ready');box.innerHTML='<div><p>Impossibile caricare la mappa 3D ora. Puoi usare i pulsanti qui sotto per aprire Google Maps.</p><button type="button" class="btn" onclick="location.reload()">Riprova</button></div>'}};
+}catch(err){show2DFallback(box)}};
 (()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.cal,#f,.mapbox,.facts li');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
