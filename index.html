@@ -59,9 +59,9 @@ const fm=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Stri
 let occ=[],room=ROOMS[0],a=null,b=null,m=new Date();m.setDate(1);
 const nice=r=>r;
 const INFO={
-'APPARTAMENTO A':{cap:'5 posti letto',max:5,f:[['2 camere comunicanti',1],'Patio esterno e dog space','Due posti auto','Smart TV','Aria condizionata']},
-'APPARTAMENTO B':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto']},
-'APPARTAMENTO C':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto']}};
+'APPARTAMENTO A':{cap:'5 posti letto',max:5,f:[['2 camere comunicanti',1],'Patio esterno e dog space','Due posti auto','Pass auto incluso','Smart TV','Aria condizionata']},
+'APPARTAMENTO B':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']},
+'APPARTAMENTO C':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']}};
 $('cards').innerHTML=ROOMS.map((r,i)=>`<article class="card"><div class="strip" data-n="${i+1}"></div><div class="cb"><h3>${nice(r)}</h3><p class="pl">${INFO[r].cap}</p><ul class="ft">${INFO[r].f.map(x=>Array.isArray(x)?`<li class="wide">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul><button class="btn" data-r="${r}">Vedi date libere</button></div></article>`).join('');
 $('tabs').innerHTML=ROOMS.map(r=>`<button data-r="${r}">${nice(r)}</button>`).join('');
 $('rs').innerHTML=ROOMS.map(r=>`<option value="${r}">${nice(r)}</option>`).join('');
@@ -111,7 +111,7 @@ getLogo().then(f=>{if(!f)return;['logo','logo2'].forEach(i=>{const e=$(i);e.onlo
 const loadRes=(t,u)=>new Promise((res,rej)=>{const e=document.createElement(t==='css'?'link':'script');if(t==='css'){e.rel='stylesheet';e.href=u}else{e.src=u}e.onload=res;e.onerror=rej;document.head.appendChild(e)});
 const loadAny=(t,urls)=>urls.reduce((p,u)=>p.catch(()=>loadRes(t,u)),Promise.reject());
 const ROUTE_BASE=[[15.3760719,40.0041954],[15.376054,40.004026],[15.37582,40.004043],[15.375413,40.003971],[15.375175,40.003972],[15.374681,40.004101],[15.374772,40.003833],[15.374796,40.00366],[15.374782,40.003514],[15.374688,40.003265],[15.374628,40.003033],[15.374684,40.00281],[15.374751,40.00274],[15.375109,40.002652],[15.375723,40.002372],[15.376122,40.002078],[15.376207,40.00193],[15.376243,40.001569],[15.376365,40.00143],[15.376685,40.001343],[15.376896,40.001314]];
-const ROUTE_PORTO=[[15.376896,40.001314],[15.376607,40.001171],[15.37632,40.00110],[15.375932,40.001009]];
+const ROUTE_PORTO=[[15.376896,40.001314],[15.376709,40.001216],[15.376607,40.001171],[15.376646,40.00103],[15.376654,40.001001],[15.376686,40.000901]];
 const ROUTE_SPIAGGE=[[15.376896,40.001314],[15.377021,40.001318],[15.377658,40.001628],[15.378555,40.002127],[15.378851,40.002277],[15.37932,40.00225],[15.379248,40.001976],[15.379338,40.001793],[15.379611,40.001539],[15.380083,40.00113],[15.380381,40.001049],[15.380836,40.001077],[15.38107,40.001007],[15.381228,40.000772],[15.381305,40.000718]];
 const densify=(pts,step=0.00011)=>{const out=[];for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/step));for(let k=0;k<n;k++){const t=k/n;out.push([x0+(x1-x0)*t,y0+(y1-y0)*t])}}out.push(pts[pts.length-1]);return out};
 const hasGL=()=>{try{const c=document.createElement('canvas');return!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
@@ -134,7 +134,7 @@ L.polyline(ll(ROUTE_SPIAGGE),{color:'#a84a33',weight:5,opacity:1}).addTo(lm);
 L.circleMarker([40.001314,15.376896],{radius:6,color:'#0e3a52',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(lm);
 const mk=(lat,lng,cls,label,html)=>{const i=L.divIcon({className:'',html:'<div class="mpin '+cls+'"><i></i><span>'+label+'</span></div>',iconSize:[16,16],iconAnchor:[8,8]});return L.marker([lat,lng],{icon:i}).addTo(lm).bindPopup(html)};
 mk(40.0041954,15.3760719,'home','Stella Maris','<b>Stella Maris Appartamenti</b>Partenza in posizione panoramica e silenziosa.');
-mk(40.001009,15.375932,'porto','Porto Turistico','<b>Porto Turistico</b>Lungomare Trieste 113 · Parcheggio con pass auto incluso all\x27inizio della passeggiata del lungomare.');
+mk(40.000901,15.376686,'porto','Porto Turistico','<b>Porto Turistico</b>Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');
 mk(40.000718,15.381305,'spiaggia','Spiagge · 2 min','<b>Spiagge (Marina delle Barche / Lentiscelle)</b>Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');
 const mob=window.innerWidth<=640;
 lm.fitBounds([[40.0001,15.3738],[40.0047,15.3820]],{paddingTopLeft:[mob?96:115,40],paddingBottomRight:[mob?92:120,40]});
@@ -222,7 +222,7 @@ map.on('render',drawRoutes);
 map.on('resize',drawRoutes);
 const addPin=(lngLat,cls,label,title,desc)=>{const el=document.createElement('div');el.className='mpin '+cls;el.innerHTML='<i></i><span>'+label+'</span>';return new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(lngLat).setPopup(new maplibregl.Popup({offset:14}).setHTML('<b>'+title+'</b>'+desc)).addTo(map)};
 addPin([15.3760719,40.0041954],'home','Stella Maris','Stella Maris Appartamenti','Partenza in posizione panoramica e silenziosa.');
-addPin([15.375932,40.001009],'porto','Porto Turistico','Porto Turistico',"Lungomare Trieste 113 · Parcheggio con pass auto incluso all'inizio della passeggiata del lungomare.");
+addPin([15.376686,40.000901],'porto','Porto Turistico','Porto Turistico','Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');
 addPin([15.381305,40.000718],'spiaggia','Spiagge · 2 min','Spiagge (Marina delle Barche / Lentiscelle)','Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');
 drawRoutes();
 setTimeout(()=>{map.resize();drawRoutes()},150);
