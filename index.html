@@ -10,7 +10,7 @@
 /* foto a schermo intero */
 #lb{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:rgba(8,26,37,.96);color:#fff;overflow:hidden}#lb[open]{display:grid;place-items:center}#lb::backdrop{background:transparent}#lb img{max-width:min(94vw,1500px);max-height:84dvh;object-fit:contain;border-radius:6px;display:block;touch-action:pan-y}#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));text-align:center;font-size:.95rem;color:#e6edf0}#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(250,248,243,.94);color:var(--mare);font-size:1.7rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .3s}#lb button:hover{background:#fff}#lb .lp{left:clamp(.6rem,2vw,1.5rem);top:50%;margin-top:-26px}#lb .ln{right:clamp(.6rem,2vw,1.5rem);top:50%;margin-top:-26px}#lb .lx{right:clamp(.6rem,2vw,1.5rem);top:calc(.8rem + env(safe-area-inset-top));font-size:1.5rem}body:has(#lb[open]){overflow:hidden}
 /* richiesta */
-.tabs{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin:2rem 0 1.8rem;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px;padding:.5rem .1rem;font:inherit;font-size:.82rem;letter-spacing:.12em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}.tabs .on{color:var(--mare);border-color:var(--terra)}.wrap{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(2rem,6vw,5.5rem);align-items:start}.cal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;position:sticky;top:1.5rem;box-shadow:0 12px 32px rgba(14,58,82,.06)}.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font:500 1.3rem var(--serif);color:var(--mare);text-transform:capitalize}.ch button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--mare);transition:background .3s}.ch button:hover{background:var(--sabbia2)}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.g b{font-size:.7rem;letter-spacing:.1em;color:var(--muted);padding-bottom:.3rem}.d{min-height:44px;border:0;border-radius:10px;background:transparent;font:inherit;color:var(--ink);cursor:pointer;transition:background .25s}.d:hover:not(:disabled){background:var(--sabbia)}.d.x{background:#f3ddd3;color:#7e3523;text-decoration:line-through}.d:disabled{opacity:.38;cursor:not-allowed}.d.r{background:var(--sabbia)}.d.s,.d.s:hover{background:var(--mare);color:#fff}#hint{color:var(--muted)}form{display:grid;gap:1.4rem;max-width:560px}label{display:grid;gap:.1rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}input,select,textarea{font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);padding:.6rem 0;border:0;border-bottom:1px solid #b9ad94;border-radius:0;background:transparent;width:100%;min-height:46px;transition:border-color .3s}input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--terra);box-shadow:0 1px 0 var(--terra)}textarea{resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.chk{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink)}.chk input{width:22px;min-height:22px;margin-top:.25rem;accent-color:var(--terra)}.hp{position:absolute;left:-9999px}#msg{padding:1rem;border-radius:10px;display:none}#msg.ko{display:block;background:#f3ddd3;color:#6d2b1c}#ok{display:none;background:var(--sabbia2);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.tabs{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin:2rem 0 1.8rem;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px;padding:.5rem .1rem;font:inherit;font-size:.82rem;letter-spacing:.12em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}.tabs .on{color:var(--mare);border-color:var(--terra)}.wrap{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(2rem,6vw,5.5rem);align-items:start}.cal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;position:sticky;top:1.5rem;box-shadow:0 12px 32px rgba(14,58,82,.06)}.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font:500 1.3rem var(--serif);color:var(--mare);text-transform:capitalize}.ch button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--mare);transition:background .3s}.ch button:hover{background:var(--sabbia2)}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.g b{font-size:.7rem;letter-spacing:.1em;color:var(--muted);padding-bottom:.3rem}.d{min-height:44px;border:0;border-radius:10px;background:transparent;font:inherit;color:var(--ink);cursor:pointer;transition:background .25s}.d:hover:not(:disabled){background:var(--sabbia)}.d.x{background:#f3ddd3;color:#7e3523;text-decoration:line-through}.d:disabled{opacity:.38;cursor:not-allowed}.d.r{background:var(--sabbia)}.d.s,.d.s:hover{background:var(--mare);color:#fff}#hint{color:var(--muted)}form{display:grid;gap:1.4rem;max-width:560px}label{display:grid;gap:.1rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}input,select,textarea{font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);padding:.6rem 0;border:0;border-bottom:1px solid #b9ad94;border-radius:0;background:transparent;width:100%;min-height:46px;transition:border-color .3s}input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--terra);box-shadow:0 1px 0 var(--terra)}textarea{resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.chk{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink)}.chk input{width:22px;min-height:22px;margin-top:.25rem;accent-color:var(--terra)}.hp{position:absolute;left:-9999px}.quote{background:var(--sabbia2);border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;display:grid;gap:.3rem;font-variant-numeric:tabular-nums}.quote[hidden]{display:none}.quote.warn{background:#f3ddd3;border-color:#e0b7aa;color:#6d2b1c}.quote-top{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}.quote-top b{font:500 1.55rem/1.1 var(--serif);color:var(--mare)}.quote.warn .quote-top b{color:#6d2b1c;font-size:1.15rem;font-family:var(--sans);font-weight:600}.quote small{color:var(--muted);font-size:.86rem;line-height:1.45}.quote.warn small{color:#6d2b1c}#msg{padding:1rem;border-radius:10px;display:none}#msg.ko{display:block;background:#f3ddd3;color:#6d2b1c}#ok{display:none;background:var(--sabbia2);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
 /* mappa, footer, dialog */
 .mapbox{position:relative;border-radius:16px;overflow:hidden;min-height:clamp(400px,54vh,520px);background:var(--sabbia2);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:1.5rem;margin:1.5rem 0 1rem;box-shadow:0 12px 32px rgba(14,58,82,.06)}.mapbox.ready{display:block;padding:0;text-align:left;height:clamp(420px,56vh,540px)}.mapview{position:relative;width:100%;height:100%}.route-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.maplibregl-marker{z-index:2}.maplibregl-popup{z-index:3}.mreset{position:absolute;left:12px;bottom:12px;z-index:4;border:1px solid rgba(14,58,82,.18);background:rgba(250,248,243,.95);color:var(--mare);border-radius:8px;padding:.5rem .85rem;min-height:36px;font:600 .78rem/1 var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 12px rgba(14,58,82,.14)}.mreset:hover{background:#fff}.mpin{position:relative;cursor:pointer;user-select:none}.mpin i{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:block}.mpin span{position:absolute;left:21px;top:50%;transform:translateY(-50%);background:rgba(250,248,243,.96);color:var(--mare);border:1px solid rgba(14,58,82,.16);padding:2px 8px;border-radius:6px;font:600 12px/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 10px rgba(8,30,43,.18)}.mpin.porto span{left:auto;right:21px}.mpin.home i{width:17px;height:17px;background:var(--terra)}.mpin.porto i{background:#1d6486}.mpin.spiaggia i{background:#b48a2c}.mleg{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.86rem;color:var(--muted);margin:0 0 1.2rem;align-items:center}.mleg span{display:inline-flex;align-items:center;gap:.45rem}.mleg i{width:18px;height:3px;border-radius:2px;display:inline-block}.maplibregl-popup-content,.leaflet-popup-content{font:13.5px/1.45 var(--sans);color:var(--ink);border-radius:10px;padding:.75rem .9rem}.maplibregl-popup-content b,.leaflet-popup-content b{font-family:var(--serif);color:var(--mare);font-size:1rem;display:block;margin-bottom:.15rem}
 #mappa .btn{margin:0 .6rem .6rem 0}
@@ -23,48 +23,37 @@ dialog{max-width:640px;border:0;border-radius:14px;padding:2rem;color:var(--ink)
 @media(max-width:520px){.ft{grid-template-columns:1fr;gap:.65rem}.facts{grid-template-columns:1fr}.two{grid-template-columns:1fr}.posto-card{min-height:260px;padding:1.1rem}.mpin span{font-size:11px;padding:2px 6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style></head><body>
-<header class="hero"><nav class="top" aria-label="Principale"><img id="logo" alt="Logo Stella Maris Appartamenti" hidden><div class="links"><a href="#camere">Appartamenti</a><a href="#video">Video</a><a href="#richiesta">Disponibilità</a><a href="#mappa">Dove siamo</a></div></nav>
-<div class="hc"><p class="eyebrow">Marina di Camerota · Cilento</p><h1>Stella Maris <span>Appartamenti</span></h1><p class="sub">La tua casa vista mare immersa nella quiete del Cilento.</p><div class="acts"><a class="btn" href="#richiesta">Richiedi disponibilità</a><a class="lnk" href="#camere">Scopri gli appartamenti</a></div></div></header>
-<section id="offriamo"><div class="two-col"><div class="posto-card"><img class="posto-bg" id="postoImg" alt="Stella Maris Appartamenti a Marina di Camerota" hidden><p class="eyebrow">Il posto</p><h2>Il tuo posto a Marina di Camerota</h2><p class="cin">CIN: IT065021C2MOCDGFGN</p></div>
-<div><p class="lead">Una posizione panoramica affacciata sul mare, immersa nella quiete e vicina al centro del paese.</p>
-<p>Lontano dal traffico ma comodo per ogni spostamento, con Wi-Fi gratuito, parcheggio privato, pass parcheggi incluso e animali sempre i benvenuti.</p>
-<ul class="facts"><li><b>2 min</b>in auto da spiagge e centro</li><li><b>2–6</b>posti letto</li><li><b>Da 4 notti</b>per goderti il mare senza fretta</li></ul></div></div></section>
+<header class="hero"><nav class="top" aria-label="Principale"><img id="logo" alt="Logo Stella Maris Appartamenti" hidden><div class="links"><a href="#camere">Appartamenti</a><a href="#video">Video</a><a href="#richiesta">Disponibilità</a><a href="#mappa">Dove siamo</a></div></nav><div class="hc"><p class="eyebrow">Marina di Camerota · Cilento</p><h1>Stella Maris <span>Appartamenti</span></h1><p class="sub">La tua casa vista mare immersa nella quiete del Cilento.</p><div class="acts"><a class="btn" href="#richiesta">Richiedi disponibilità</a><a class="lnk" href="#camere">Scopri gli appartamenti</a></div></div></header>
+
+<section id="offriamo"><div class="two-col"><div class="posto-card"><img class="posto-bg" id="postoImg" alt="Stella Maris Appartamenti a Marina di Camerota" hidden><p class="eyebrow">Il posto</p><h2>Il tuo posto a Marina di Camerota</h2><p class="cin">CIN: IT065021C2MOCDGFGN</p></div><div><p class="lead">Una posizione panoramica affacciata sul mare, immersa nella quiete e vicina al centro del paese.</p><p>Lontano dal traffico ma comodo per ogni spostamento, con Wi-Fi gratuito, parcheggio privato, pass parcheggi incluso e animali sempre i benvenuti.</p><ul class="facts"><li><b>2 min</b>in auto da spiagge e centro</li><li><b>2–6</b>posti letto</li><li><b>Da 4 notti</b>per goderti il mare senza fretta</li></ul></div></div></section>
 
 <div class="sand"><section id="camere"><p class="eyebrow">Gli alloggi</p><h2>I nostri appartamenti</h2><div class="cards" id="cards"></div></section></div>
+
 <section id="video"><h2>Scopri la struttura in video</h2><p>Un'anteprima della vista e del breve tragitto verso spiagge e centro.</p><div class="vids"><article class="vid"><div class="vframe" style="--ar:720/1280"><video controls playsinline preload="auto" src="panorama.mp4#t=0.001" data-bases="panorama,Panorama,PANORAMA">Il tuo browser non supporta la riproduzione video.</video></div><div class="vinfo"><h3>Il panorama</h3><p>Dal mare al porto turistico di Marina di Camerota.</p></div></article><article class="vid"><div class="vframe" style="--ar:472/848"><video controls playsinline preload="auto" src="distanza%20spiaggia.mp4#t=0.001" data-bases="distanza spiaggia,Distanza spiaggia,distanza_spiaggia,distanza-spiaggia,distanzaspiaggia">Il tuo browser non supporta la riproduzione video.</video></div><div class="vinfo"><h3>Verso spiagge e centro</h3><p>Il breve tragitto in auto dalla quiete della struttura al paese.</p></div></article></div></section>
-<section id="richiesta"><p class="eyebrow">Prenota senza impegno</p><h2>Disponibilità e richiesta</h2><p>Seleziona l'appartamento, l'arrivo e la partenza. Le date barrate non sono disponibili.</p>
-<div class="tabs" id="tabs"></div>
-<div class="wrap"><div class="cal"><div class="ch"><button id="pv" aria-label="Mese precedente">‹</button><span id="mt"></span><button id="nx" aria-label="Mese successivo">›</button></div><div class="g" id="g"></div><p id="hint" style="font-size:.9rem;margin:.7rem 0 0"></p></div>
-<div class="fcol"><form id="f"><label>Appartamento<select id="rs"></select></label>
-<div class="two"><label>Arrivo<input type="date" id="ci" required></label><label>Partenza<input type="date" id="co" required></label></div>
-<div class="two"><label>Ospiti<input type="number" id="gu" min="1" max="12" value="2" required></label><label>Telefono<input id="ph" type="tel" autocomplete="tel" required></label></div>
-<label>Nome e cognome<input id="na" required maxlength="120" autocomplete="name"></label><label>Email<input id="em" type="email" required autocomplete="email"></label>
-<label>Note e richieste particolari<textarea id="nt" rows="3" required minlength="3" maxlength="1500" placeholder="Orario di arrivo previsto, presenza di bambini o animali, esigenze particolari…"></textarea></label><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk"><input type="checkbox" id="pc" required><span>Ho letto l'<a href="#" id="pl">informativa privacy</a> e acconsento al trattamento dei dati per ricevere risposta alla richiesta.</span></label>
-<button class="btn" id="go">Invia richiesta</button><div id="msg" role="alert"></div></form>
-<div id="ok"><b>Richiesta inviata!</b><p>Ti risponderemo il prima possibile. Se vuoi, mandaci subito un riepilogo anche su WhatsApp.</p><a class="btn w" id="wl" target="_blank" rel="noopener">Invia riepilogo su WhatsApp</a></div></div></div></section>
-<section id="mappa"><p class="eyebrow">Come arrivare</p><h2>Dove siamo</h2><p>Stella Maris Appartamenti · Marina di Camerota (SA). Esplora in 3D il tragitto in auto fino al bivio verso porto e spiagge: i due punti evidenziati sono anche le aree in cui puoi parcheggiare l'auto grazie al pass auto incluso, uno sulla spiaggia Lentiscelle e l'altro all'inizio della passeggiata del lungomare.</p>
-<div class="mapbox" id="mb"><div><p>La mappa 3D si carica solo su richiesta per evitare connessioni esterne automatiche all'apertura della pagina.</p><button type="button" class="btn" id="mbtn">Mostra la mappa 3D</button></div></div>
-<div class="mleg"><span><i style="background:#0e3a52"></i>Tratto iniziale in auto</span><span><i style="background:#1d6486"></i>Ramo Porto Turistico</span><span><i style="background:#a84a33"></i>Ramo Spiagge (2 min)</span></div>
-<p style="margin-top:1rem"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/RLJHdXU7GCJMgBP76">Apri su Google Maps</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.0041954,15.3760719">Indicazioni stradali</a></p></section>
+
+<section id="richiesta"><p class="eyebrow">Prenota senza impegno</p><h2>Disponibilità e richiesta</h2><p>Seleziona l'appartamento, l'arrivo e la partenza. Le date barrate non sono disponibili.</p><div class="tabs" id="tabs"></div><div class="wrap"><div class="cal"><div class="ch"><button id="pv" aria-label="Mese precedente">‹</button><span id="mt"></span><button id="nx" aria-label="Mese successivo">›</button></div><div class="g" id="g"></div><p id="hint" style="font-size:.9rem;margin:.7rem 0 0"></p></div><div class="fcol"><form id="f"><label>Appartamento<select id="rs"></select></label><div class="two"><label>Arrivo<input type="date" id="ci" required></label><label>Partenza<input type="date" id="co" required></label></div><div class="two"><label>Ospiti<input type="number" id="gu" min="1" max="12" value="2" required></label><label>Telefono<input id="ph" type="tel" autocomplete="tel" required></label></div><div class="quote" id="quote" hidden aria-live="polite"></div><label>Nome e cognome<input id="na" required maxlength="120" autocomplete="name"></label><label>Email (opzionale)<input id="em" type="email" autocomplete="email"></label><label>Note e richieste particolari<textarea id="nt" rows="3" required minlength="3" maxlength="1500" placeholder="Orario di arrivo previsto, presenza di bambini o animali, esigenze particolari…"></textarea></label><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" id="pc" required><span>Ho letto l'<a href="#" id="pl">informativa privacy</a> e acconsento al trattamento dei dati per ricevere risposta alla richiesta.</span></label><button class="btn" id="go">Invia richiesta</button><div id="msg" role="alert"></div></form><div id="ok"><b>Richiesta inviata!</b><p>Ti risponderemo il prima possibile. Se vuoi, mandaci subito un riepilogo anche su WhatsApp.</p><a class="btn w" id="wl" target="_blank" rel="noopener">Invia riepilogo su WhatsApp</a></div></div></div></section>
+
+<section id="mappa"><p class="eyebrow">Come arrivare</p><h2>Dove siamo</h2><p>Stella Maris Appartamenti · Marina di Camerota (SA). Esplora in 3D il tragitto in auto fino al bivio verso porto e spiagge: i due punti evidenziati sono anche le aree in cui puoi parcheggiare l'auto grazie al pass auto incluso, uno sulla spiaggia Lentiscelle e l'altro all'inizio della passeggiata del lungomare.</p><div class="mapbox" id="mb"><div><p>La mappa 3D si carica solo su richiesta per evitare connessioni esterne automatiche all'apertura della pagina.</p><button type="button" class="btn" id="mbtn">Mostra la mappa 3D</button></div></div><div class="mleg"><span><i style="background:#0e3a52"></i>Tratto iniziale in auto</span><span><i style="background:#1d6486"></i>Ramo Porto Turistico</span><span><i style="background:#a84a33"></i>Ramo Spiagge (2 min)</span></div><p style="margin-top:1rem"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/RLJHdXU7GCJMgBP76">Apri su Google Maps</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.0041954,15.3760719">Indicazioni stradali</a></p></section>
+
 <footer><img id="logo2" alt="Logo Stella Maris Appartamenti" hidden><p><b>Stella Maris Appartamenti</b> · Marina di Camerota (SA) · CIN IT065021C2MOCDGFGN · <a href="https://wa.me/393283012517">WhatsApp +39 328 301 2517</a></p><p><a href="#" id="pl2">Informativa privacy</a> · Questo sito non usa cookie di profilazione né tracciamento.</p></footer>
+
 <a class="wa" href="https://wa.me/393283012517?text=Ciao%2C%20vorrei%20informazioni%20su%20Stella%20Maris%20Appartamenti" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="34" height="34" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-1.900a12.600 12.600 0 0 0 5.600 1.300c7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.900 10.100 5.400 16 5.400s10.600 4.500 10.600 10.100S21.900 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200l-1 1.200c-.2.200-.4.200-.7.100-1.900-.9-3.100-1.700-4.300-3.700-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 3.900.8.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
 <dialog id="lb" aria-label="Foto a schermo intero"><button type="button" class="lx" aria-label="Chiudi">✕</button><button type="button" class="lp" aria-label="Foto precedente">‹</button><img alt=""><button type="button" class="ln" aria-label="Foto successiva">›</button><div class="cap" aria-live="polite"></div></dialog>
+
 <dialog id="dl"><h2>Informativa privacy (art. 13 GDPR)</h2><p><b>Titolare:</b> Stella Maris Appartamenti, Marina di Camerota (SA). Contatto: WhatsApp +39 328 301 2517.</p><p><b>Dati:</b> nome, email, telefono, date, numero ospiti, note.</p><p><b>Finalità e base giuridica:</b> rispondere alla richiesta e gestire l'eventuale prenotazione (art. 6.1.b); obblighi di legge sugli ospiti all'arrivo (art. 6.1.c).</p><p><b>Conservazione:</b> 24 mesi, poi cancellazione.</p><p><b>Destinatari:</b> Supabase (database) e il fornitore di hosting, come responsabili del trattamento. Nessuna cessione o profilazione.</p><p><b>Diritti:</b> accesso, rettifica, cancellazione, limitazione, portabilità, opposizione; reclamo al Garante (garanteprivacy.it).</p><p><b>Cookie e mappa 3D:</b> il sito non usa cookie né strumenti di tracciamento. La mappa 3D interattiva (basata su dati cartografici pubblici OpenFreeMap e rilievi AWS Terrain) si carica solo se clicchi «Mostra la mappa 3D». In alternativa puoi aprire direttamente Google Maps dai pulsanti dedicati.</p><button class="btn" onclick="dl.close()">Chiudi</button></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-<script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script><script>
 const U='https://qqklguehadybuypsgowd.supabase.co',K='sb_publishable_IsgRVxuTTuVlCcjwDtmQzA_XHnyqbJ2',WA='393283012517';
 const ROOMS=['APPARTAMENTO A','APPARTAMENTO B','APPARTAMENTO C'],$=i=>document.getElementById(i),sb=supabase.createClient(U,K);
 const fm=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,it=s=>s.split('-').reverse().join('/');
-let occ=[],room=ROOMS[0],a=null,b=null,m=new Date();m.setDate(1);
+let occ=[],prices=[],room=ROOMS[0],a=null,b=null,m=new Date();m.setDate(1);
 const nice=r=>r;
-const INFO={
-'APPARTAMENTO A':{cap:'5 posti letto',max:5,f:[['2 camere comunicanti',1],'Patio esterno e dog space','Due posti auto','Pass auto incluso','Smart TV','Aria condizionata']},
-'APPARTAMENTO B':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']},
-'APPARTAMENTO C':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']}};
+const INFO={'APPARTAMENTO A':{cap:'5 posti letto',max:5,f:[['2 camere comunicanti',1],'Patio esterno e dog space','Due posti auto','Pass auto incluso','Smart TV','Aria condizionata']},'APPARTAMENTO B':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']},'APPARTAMENTO C':{cap:'4 posti letto',max:4,f:[['Matrimoniale + letto a castello',1],'Doppia Smart TV','Lavatrice interna','Finemente ristrutturato','Spazio esterno coperto','Aria condizionata','Posto auto','Pass auto incluso']}};
 $('cards').innerHTML=ROOMS.map((r,i)=>`<article class="card"><div class="strip" data-n="${i+1}"></div><div class="cb"><h3>${nice(r)}</h3><p class="pl">${INFO[r].cap}</p><ul class="ft">${INFO[r].f.map(x=>Array.isArray(x)?`<li class="wide">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul><button class="btn" data-r="${r}">Vedi date libere</button></div></article>`).join('');
 $('tabs').innerHTML=ROOMS.map(r=>`<button data-r="${r}">${nice(r)}</button>`).join('');
 $('rs').innerHTML=ROOMS.map(r=>`<option value="${r}">${nice(r)}</option>`).join('');
+
 /* ELENCO FOTO: nomi esatti dei file nel repository, già assegnati ad appartamento e ordinati dall'esterno al bagno */
 const FOTO={1:[['Vista dalla terrazza','1a'],['Soggiorno e cucina','2a'],['Camera matrimoniale','3a'],['Camera con letti singoli','4a'],['Spazio esterno','5a']],2:[['Spazio esterno','1b'],['Cucina','2b'],['Interno','3b'],['Camera','4b'],['Bagno','5b']],3:[['Spazio esterno','1c'],['Zona pranzo','2c'],['Camera','3c'],['Camera con letto a castello','4c'],['Bagno','5c']]};
 /* ogni foto si cerca per nome base, con qualsiasi estensione (jpg, jpeg, png, webp, anche maiuscole), nella cartella principale e in img/ */
@@ -72,41 +61,158 @@ const EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
 const fcand=b=>[...new Set([b,b.toUpperCase(),b[0].toUpperCase()+b.slice(1)])].flatMap(x=>EXT.flatMap(e=>['','img/'].map(d=>d+encodeURI(x)+'.'+e)));
 const probe=b=>new Promise(res=>{const L=fcand(b);let i=0;(function t(){if(i>=L.length)return res(null);const im=new Image();im.onload=()=>res(L[i]);im.onerror=()=>{i++;t()};im.src=L[i]})()});
 probe('anteprima').then(u=>{if(!u)return;const e=$('postoImg');e.onload=()=>{e.hidden=false};e.src=u;if(e.complete&&e.naturalWidth)e.hidden=false});
+
 /* lightbox: si apre al click sulla foto, con frecce, tastiera e swipe */
-const LB=$('lb'),LI=LB.querySelector('img'),LC=LB.querySelector('.cap');let LS=null,LX=0;
+const LB=$('lb'),LI=LB.querySelector('img'),LC=LB.querySelector('.cap');
+let LS=null,LX=0;
 const lbShow=d=>{const f=[...LS.querySelectorAll('figure img')];if(!f.length)return;LX=((LX+d)%f.length+f.length)%f.length;LI.src=f[LX].currentSrc||f[LX].src;LI.alt=f[LX].alt;LC.textContent=f[LX].alt+'  ·  '+(LX+1)+' / '+f.length};
 const lbOpen=(st,x)=>{LS=st;LX=x;lbShow(0);if(!LB.open)LB.showModal()};
-LB.querySelector('.lp').onclick=()=>lbShow(-1);LB.querySelector('.ln').onclick=()=>lbShow(1);LB.querySelector('.lx').onclick=()=>LB.close();
+LB.querySelector('.lp').onclick=()=>lbShow(-1);
+LB.querySelector('.ln').onclick=()=>lbShow(1);
+LB.querySelector('.lx').onclick=()=>LB.close();
 LB.addEventListener('click',e=>{if(e.target===LB)LB.close()});
 LB.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();lbShow(-1)}else if(e.key=='ArrowRight'){e.preventDefault();lbShow(1)}});
 LB.addEventListener('close',()=>{if(LS&&LS.go)LS.go(LX,true);LI.removeAttribute('src')});
-let tx=null;LB.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});LB.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(dx<0?1:-1)},{passive:true});
+let tx=null;
+LB.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+LB.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(dx<0?1:-1)},{passive:true});
+
 function carousel(st){const tr=st.querySelector('.tr');let i=0;const go=(d,abs)=>{const n=tr.children.length;st.classList.toggle('one',n<2);if(!n)return;i=abs?Math.min(Math.max(d,0),n-1):((i+d)%n+n)%n;tr.style.transform=`translateX(-${i*100}%)`};st.go=go;st.addEventListener('click',e=>{if(e.target.closest('.nv.p'))go(-1);else if(e.target.closest('.nv.n'))go(1);else if(e.target.tagName=='IMG')lbOpen(st,[...tr.children].indexOf(e.target.parentNode))});new MutationObserver(()=>{i=Math.min(i,Math.max(tr.children.length-1,0));go(0)}).observe(tr,{childList:true});go(0)}
 const fig=(u,l,n)=>`<figure><img src="${u}" alt="${l} – ${ROOMS[n-1]}" decoding="async"></figure>`;
 const MISS=[];
 Promise.all(Object.entries(FOTO).map(async([n,L])=>{const st=document.querySelector(`.strip[data-n="${n}"]`),r=await Promise.all(L.map(([l,b])=>probe(b)));const ok=L.map(([l,b],k)=>{if(r[k])return[l,r[k]];MISS.push(b+' ('+ROOMS[n-1]+')');return null}).filter(Boolean);st.innerHTML=`<div class="tr">${ok.map(([l,u])=>fig(u,l,+n)).join('')}</div><button type="button" class="nv p" aria-label="Foto precedente">‹</button><button type="button" class="nv n" aria-label="Foto successiva">›</button>`;carousel(st)})).then(()=>{if(!MISS.length)return;console.warn('Foto non trovate:',MISS.join(', '));if(/debug/.test(location.search)){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#6d2b1c;color:#fff;padding:.8rem 1rem;font:14px/1.4 system-ui';d.textContent='Foto non trovate: '+MISS.join(', ');document.body.appendChild(d)}});
+
 /* video: proporzioni reali, fallback su veri file video (mai HTML) e mai due riproduzioni insieme */
-const VEX=['mp4','MP4','mov','MOV','m4v','webm'];const vcand=bs=>[...new Set(bs)].flatMap(b=>['','video/','img/','media/'].flatMap(d=>VEX.map(e=>d+encodeURI(b)+'.'+e)));
+const VEX=['mp4','MP4','mov','MOV','m4v','webm'];
+const vcand=bs=>[...new Set(bs)].flatMap(b=>['','video/','img/','media/'].flatMap(d=>VEX.map(e=>d+encodeURI(b)+'.'+e)));
 async function probeVid(bs){for(const u of vcand(bs)){try{let r=await fetch(u,{method:'HEAD'});if(r.status===405||r.status===501)r=await fetch(u,{headers:{Range:'bytes=0-0'}});const ct=(r.headers.get('content-type')||'').toLowerCase();if(r.ok&&!ct.includes('text/')&&!ct.includes('html')&&(ct.startsWith('video/')||ct.includes('mp4')||ct.includes('quicktime')||ct.includes('webm')||ct==='application/octet-stream'))return u}catch(e){}}return null}
 const VS=[...document.querySelectorAll('.vid video')];
 VS.forEach(v=>{let tried=false;const ar=()=>{if(v.videoWidth&&v.videoHeight)v.closest('.vframe').style.setProperty('--ar',(v.videoWidth/v.videoHeight).toFixed(4))};const fb=()=>{if(tried)return;tried=true;const bs=(v.dataset.bases||'').split(',').filter(Boolean);if(bs.length)probeVid(bs).then(u=>{if(u){v.src=u+'#t=0.001';v.load()}})};v.addEventListener('loadedmetadata',ar);if(v.readyState>=1)ar();v.addEventListener('error',fb);if(v.error||v.networkState===3)fb();v.addEventListener('play',()=>VS.forEach(o=>{if(o!==v&&!o.paused)o.pause()}))});
-const LOGO='logo.jpeg';/* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
+
+const LOGO='logo.jpeg'; /* se il logo non compare, scrivi qui il nome esatto del file, es. 'logo.png' */
 async function getLogo(){if(LOGO)return LOGO;const IM=/\.(png|jpe?g|webp|svg|gif|avif)$/i;try{const h=location.hostname;let r='';if(h.endsWith('.github.io')){const u=h.split('.')[0],p=location.pathname.split('/')[1];r=u+'/'+(p&&!p.includes('.')?p:h)}if(r){const x=await fetch('https://api.github.com/repos/'+r+'/contents/');if(x.ok){const f=(await x.json()).map(a=>a.name).find(n=>IM.test(n)&&/logo/i.test(n));if(f)return f}}}catch(e){}const ex=['png','svg','jpg','jpeg','webp','PNG','SVG','JPG','JPEG','WEBP'],bs=['logo','Logo','LOGO','logo-stella-maris','logo-stellamaris','stella-maris-logo','stellamaris','stella-maris'],L=bs.flatMap(b=>ex.map(e=>b+'.'+e));const ok=await Promise.all(L.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u})));return ok.find(Boolean)||null}
-const MIN=4,nts=(x,y)=>Math.round((new Date(y)-new Date(x))/864e5),addD=(x,n)=>{const d=new Date(x+'T00:00');d.setDate(d.getDate()+n);return fm(d)};
+
+const MIN=4,MESI_N={Maggio:5,Giugno:6,Luglio:7,Agosto:8,Settembre:9,Ottobre:10},nts=(x,y)=>Math.round((new Date(y)-new Date(x))/864e5),addD=(x,n)=>{const d=new Date(x+'T00:00');d.setDate(d.getDate()+n);return fm(d)},eur=n=>Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2});
 const busy=(r,d)=>occ.some(o=>o.camera==r&&d>=o.check_in&&d<o.check_out);
 function free(r,x,y){for(let d=new Date(x+'T00:00');fm(d)<y;d.setDate(d.getDate()+1))if(busy(r,fm(d)))return false;return true}
-function pick(r){room=r;a=b=null;$('ci').value=$('co').value='';$('rs').value=r;$('gu').max=INFO[r].max;if(+$('gu').value>INFO[r].max)$('gu').value=INFO[r].max;[...$('tabs').children].forEach(t=>t.classList.toggle('on',t.dataset.r==r));cal()}
-function cal(){const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,today=fm(new Date());$('mt').textContent=m.toLocaleDateString('it-IT',{month:'long',year:'numeric'});let h=['L','M','M','G','V','S','D'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);for(let i=1;i<=n;i++){const d=fm(new Date(y,mo,i)),bz=busy(room,d),asDep=a&&!b&&d>a&&nts(a,d)>=MIN&&free(room,a,d),c=(d==a||d==b)?'s':(a&&b&&d>a&&d<b?'r':''),dis=d<today||(bz&&!asDep);h+=`<button type="button" class="d ${bz?'x':''} ${c}" data-d="${d}" ${dis?'disabled':''}>${i}</button>`}$('g').innerHTML=h;$('co').min=a?addD(a,MIN):'';$('hint').textContent=b?`${nts(a,b)} notti selezionate.`:a?`Arrivo ${it(a)}: scegli la partenza dal ${it(addD(a,MIN))} in poi.`:`Ti aspettiamo per soggiorni a partire da ${MIN} notti.`}
-$('g').onclick=e=>{const d=e.target.dataset.d;if(!d)return;if(a&&!b&&d>a&&nts(a,d)>=MIN&&free(room,a,d))b=d;else{a=d;b=null;const t=new Date(addD(a,MIN)+'T00:00');if(t.getFullYear()*12+t.getMonth()>m.getFullYear()*12+m.getMonth())m=new Date(t.getFullYear(),t.getMonth(),1)}$('ci').value=a||'';$('co').value=b||'';cal()};
-$('pv').onclick=()=>{m.setMonth(m.getMonth()-1);cal()};$('nx').onclick=()=>{m.setMonth(m.getMonth()+1);cal()};
+
+function priceForDay(r,d){
+  let p=prices.find(x=>x.camera===r&&x.data_inizio<=d&&d<=x.data_fine);
+  if(p)return p;
+  const mo=+d.slice(5,7),day=+d.slice(8,10);
+  return prices.find(x=>{
+    if(x.camera!==r||MESI_N[x.mese]!==mo)return false;
+    const s=x.settimana||'';
+    if(s.startsWith('1'))return day>=1&&day<=7;
+    if(s.startsWith('2'))return day>=8&&day<=14;
+    if(s.startsWith('3'))return day>=15&&day<=21;
+    if(s.startsWith('4'))return day>=22;
+    return false;
+  })||null;
+}
+
+function calcQuote(r,ci,co){
+  if(!ci||!co||co<=ci)return{nights:0,total:0,minNights:MIN,complete:false};
+  const nights=nts(ci,co);let total=0,minNights=0,priced=0;
+  for(let d=ci;d<co;d=addD(d,1)){
+    const p=priceForDay(r,d);
+    if(p){total+=Number(p.prezzo_notte)||0;minNights=Math.max(minNights,Number(p.notti_minime)||3);priced++}
+  }
+  if(!priced)minNights=MIN;
+  return{nights,total:Math.round(total*100)/100,minNights,complete:priced===nights};
+}
+
+function minStart(r,ci){
+  if(!ci)return MIN;
+  const p=priceForDay(r,ci);
+  return p?(Number(p.notti_minime)||3):MIN;
+}
+
+function renderQuote(){
+  const box=$('quote'),r=$('rs').value,ci=$('ci').value,co=$('co').value,g=Math.max(1,+$('gu').value||1);
+  if(!ci||!co||co<=ci){box.hidden=true;box.innerHTML='';return}
+  const q=calcQuote(r,ci,co);
+  box.hidden=false;
+  if(!free(r,ci,co)){
+    box.className='quote warn';
+    box.innerHTML='<div class="quote-top"><span>Disponibilità</span><b>Date occupate</b></div><small>Questo appartamento risulta già prenotato nelle date selezionate.</small>';
+    return;
+  }
+  if(q.nights<q.minNights){
+    box.className='quote warn';
+    box.innerHTML=`<div class="quote-top"><span>Soggiorno minimo ${q.minNights} notti</span><b>${q.nights} ${q.nights==1?'notte':'notti'}</b></div><small>Per il periodo selezionato è richiesto un soggiorno minimo di ${q.minNights} notti (partenza dal ${it(addD(ci,q.minNights))}).</small>`;
+    return;
+  }
+  box.className='quote';
+  if(q.complete){
+    const avg=Math.round((q.total/q.nights)*100)/100;
+    box.innerHTML=`<div class="quote-top"><span>Totale stimato (${q.nights} ${q.nights==1?'notte':'notti'} · ${g} ${g==1?'ospite':'ospiti'})</span><b>${eur(q.total)}</b></div><small>Media ${eur(avg)} / notte · Pass auto incluso · Nessun costo aggiuntivo.</small>`;
+  }else{
+    box.innerHTML=`<div class="quote-top"><span>Soggiorno (${q.nights} ${q.nights==1?'notte':'notti'} · ${g} ${g==1?'ospite':'ospiti'})</span><b>Su richiesta</b></div><small>Tariffa in definizione per questo periodo: ti invieremo il preventivo esatto subito dopo la richiesta.</small>`;
+  }
+}
+
+function pick(r){room=r;a=b=null;$('ci').value=$('co').value='';$('rs').value=r;$('gu').max=INFO[r].max;if(+$('gu').value>INFO[r].max)$('gu').value=INFO[r].max;[...$('tabs').children].forEach(t=>t.classList.toggle('on',t.dataset.r==r));cal();renderQuote()}
+
+function cal(){
+  const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7,today=fm(new Date());
+  $('mt').textContent=m.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  let h=['L','M','M','G','V','S','D'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);
+  const reqStart=a?minStart(room,a):MIN;
+  for(let i=1;i<=n;i++){
+    const d=fm(new Date(y,mo,i)),bz=busy(room,d),reqD=a&&d>a?calcQuote(room,a,d).minNights:reqStart,asDep=a&&!b&&d>a&&nts(a,d)>=reqD&&free(room,a,d),c=(d==a||d==b)?'s':(a&&b&&d>a&&d<b?'r':''),dis=d<today||(bz&&!asDep);
+    h+=`<button type="button" class="d ${bz?'x':''} ${c}" data-d="${d}" ${dis?'disabled':''}>${i}</button>`;
+  }
+  $('g').innerHTML=h;
+  $('co').min=a?addD(a,reqStart):'';
+  $('hint').textContent=b?`${nts(a,b)} notti selezionate.`:a?`Arrivo ${it(a)}: scegli la partenza dal ${it(addD(a,reqStart))} in poi.`:`Seleziona arrivo e partenza per verificare disponibilità e preventivo.`;
+}
+
+$('g').onclick=e=>{
+  const d=e.target.dataset.d;if(!d)return;
+  if(a&&!b&&d>a&&nts(a,d)>=calcQuote(room,a,d).minNights&&free(room,a,d))b=d;
+  else{a=d;b=null;const t=new Date(addD(a,minStart(room,a))+'T00:00');if(t.getFullYear()*12+t.getMonth()>m.getFullYear()*12+m.getMonth())m=new Date(t.getFullYear(),t.getMonth(),1)}
+  $('ci').value=a||'';$('co').value=b||'';cal();renderQuote();
+};
+$('pv').onclick=()=>{m.setMonth(m.getMonth()-1);cal()};
+$('nx').onclick=()=>{m.setMonth(m.getMonth()+1);cal()};
 document.addEventListener('click',e=>{const r=e.target.dataset&&e.target.dataset.r;if(r){pick(r);if(e.target.classList.contains('btn'))$('richiesta').scrollIntoView()}});
 $('ci').min=fm(new Date());
-$('ci').onchange=()=>{const v=$('ci').value;if(!v||v<fm(new Date()))return;a=v;b=null;$('co').value='';const t=new Date(v+'T00:00');m=new Date(t.getFullYear(),t.getMonth(),1);cal();try{$('co').showPicker()}catch(e){$('co').focus()}};
-$('co').onchange=()=>{const v=$('co').value;if(!a||!v)return;let err='';if(nts(a,v)<MIN)err=`Per goderti la vacanza senza fretta partiamo da ${MIN} notti: scegli la partenza dal ${it(addD(a,MIN))} in poi.`;else if(!free(room,a,v))err="In quelle date l'appartamento è già occupato.";if(err){b=null;$('co').value=''}else b=v;cal();if(err)$('hint').textContent=err};
-$('rs').onchange=()=>pick($('rs').value);
+$('ci').onchange=()=>{const v=$('ci').value;if(!v||v<fm(new Date()))return;a=v;b=null;$('co').value='';const t=new Date(v+'T00:00');m=new Date(t.getFullYear(),t.getMonth(),1);cal();renderQuote();try{$('co').showPicker()}catch(e){$('co').focus()}};
+$('co').onchange=()=>{
+  const v=$('co').value;if(!a||!v){b=null;renderQuote();return}
+  const q=calcQuote(room,a,v);let err='';
+  if(v<=a)err='La partenza deve essere dopo l\'arrivo.';
+  else if(q.nights<q.minNights)err=`Per questo periodo è richiesto un soggiorno minimo di ${q.minNights} notti: scegli la partenza dal ${it(addD(a,q.minNights))} in poi.`;
+  else if(!free(room,a,v))err="In quelle date l'appartamento è già occupato.";
+  if(err){b=null;$('co').value=''}else b=v;
+  cal();renderQuote();if(err)$('hint').textContent=err;
+};
+$('gu').oninput=$('gu').onchange=renderQuote;
+$('rs').onchange=()=>{const kCi=$('ci').value,kCo=$('co').value;pick($('rs').value);if(kCi){a=kCi;b=kCo&&kCo>kCi?kCo:null;$('ci').value=a;$('co').value=b||'';cal();renderQuote()}};
 [$('pl'),$('pl2')].forEach(x=>x.onclick=e=>{e.preventDefault();$('dl').showModal()});
-(async()=>{const{data}=await sb.from('date_occupate').select('*');occ=data||[];pick(ROOMS[0])})();pick(ROOMS[0]);
-$('f').onsubmit=async e=>{e.preventDefault();const s=$('msg');s.className='';if($('hp').value)return;const ci=$('ci').value,co=$('co').value,r=$('rs').value;if(co<=ci){s.className='ko';s.textContent='La partenza deve essere dopo l\'arrivo.';return}if(nts(ci,co)<MIN){s.className='ko';s.textContent='Per rilassarti al meglio accogliamo soggiorni a partire da '+MIN+' notti.';return}if(!free(r,ci,co)){s.className='ko';s.textContent='Nelle date scelte l\'appartamento è già occupato. Scegli altre date.';return}$('go').disabled=true;const p={camera:r,nome_cliente:$('na').value.trim(),email_cliente:$('em').value.trim(),telefono:$('ph').value.trim(),ospiti:+$('gu').value,check_in:ci,check_out:co,note:$('nt').value.trim(),stato:'in_attesa',consenso_privacy:$('pc').checked};const{error}=await sb.from('prenotazioni').insert(p);$('go').disabled=false;if(error){s.className='ko';s.textContent='Invio non riuscito. Riprova o scrivici su WhatsApp.';return}$('f').style.display='none';$('ok').style.display='block';$('wl').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Ciao! Ho inviato una richiesta dal sito.\n${nice(r)}\nDal ${it(ci)} al ${it(co)}\nOspiti: ${p.ospiti}\nNome: ${p.nome_cliente}\nTel: ${p.telefono}`)};
+pick(ROOMS[0]);
+(async()=>{
+  const[oRes,pRes]=await Promise.all([sb.from('date_occupate').select('*'),sb.from('prezzi_settimanali').select('*')]);
+  occ=oRes.data||[];prices=pRes.data||[];cal();renderQuote();
+})();
+
+$('f').onsubmit=async e=>{
+  e.preventDefault();const s=$('msg');s.className='';if($('hp').value)return;
+  const ci=$('ci').value,co=$('co').value,r=$('rs').value,q=calcQuote(r,ci,co);
+  if(co<=ci){s.className='ko';s.textContent='La partenza deve essere dopo l\'arrivo.';return}
+  if(q.nights<q.minNights){s.className='ko';s.textContent='Per le date selezionate è richiesto un soggiorno minimo di '+q.minNights+' notti.';return}
+  if(!free(r,ci,co)){s.className='ko';s.textContent='Nelle date scelte l\'appartamento è già occupato. Scegli altre date.';return}
+  $('go').disabled=true;
+  const emVal=$('em').value.trim();
+  const p={camera:r,nome_cliente:$('na').value.trim(),email_cliente:emVal||null,telefono:$('ph').value.trim(),ospiti:+$('gu').value,check_in:ci,check_out:co,prezzo_totale:q.complete?q.total:null,note:$('nt').value.trim(),stato:'in_attesa',consenso_privacy:$('pc').checked};
+  const{error}=await sb.from('prenotazioni').insert(p);
+  $('go').disabled=false;
+  if(error){s.className='ko';s.textContent='Invio non riuscito. Riprova o scrivici su WhatsApp.';return}
+  $('f').style.display='none';$('ok').style.display='block';
+  $('wl').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Ciao! Ho inviato una richiesta dal sito.\n${nice(r)}\nDal ${it(ci)} al ${it(co)} (${q.nights} notti)\nOspiti: ${p.ospiti}${p.prezzo_totale!=null?'\nTotale stimato: '+eur(p.prezzo_totale):''}\nNome: ${p.nome_cliente}\nTel: ${p.telefono}`);
+};
+
 getLogo().then(f=>{if(!f)return;['logo','logo2'].forEach(i=>{const e=$(i);e.onload=()=>{e.hidden=false};e.onerror=()=>{if(!e.dataset.r){e.dataset.r=1;e.src='img/'+encodeURI(f)}};e.src=encodeURI(f)});});
 const loadRes=(t,u)=>new Promise((res,rej)=>{const e=document.createElement(t==='css'?'link':'script');if(t==='css'){e.rel='stylesheet';e.href=u}else{e.src=u}e.onload=res;e.onerror=rej;document.head.appendChild(e)});
 const loadAny=(t,urls)=>urls.reduce((p,u)=>p.catch(()=>loadRes(t,u)),Promise.reject());
@@ -115,120 +221,7 @@ const ROUTE_PORTO=[[15.376896,40.001314],[15.376709,40.001216],[15.376607,40.001
 const ROUTE_SPIAGGE=[[15.376896,40.001314],[15.377021,40.001318],[15.377658,40.001628],[15.378555,40.002127],[15.378851,40.002277],[15.37932,40.00225],[15.379248,40.001976],[15.379338,40.001793],[15.379611,40.001539],[15.380083,40.00113],[15.380381,40.001049],[15.380836,40.001077],[15.38107,40.001007],[15.381228,40.000772],[15.381305,40.000718]];
 const densify=(pts,step=0.00011)=>{const out=[];for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/step));for(let k=0;k<n;k++){const t=k/n;out.push([x0+(x1-x0)*t,y0+(y1-y0)*t])}}out.push(pts[pts.length-1]);return out};
 const hasGL=()=>{try{const c=document.createElement('canvas');return!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
-async function show2DFallback(box){
-try{
-await Promise.all([
-loadAny('css',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.css']),
-loadAny('js',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.js'])
-]);
-box.classList.add('ready');box.innerHTML='<div id="map2d" class="mapview"></div>';
-const lm=L.map('map2d',{scrollWheelZoom:false});
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(lm);
-const ll=a=>a.map(([x,y])=>[y,x]);
-L.polyline(ll(ROUTE_BASE),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);
-L.polyline(ll(ROUTE_PORTO),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);
-L.polyline(ll(ROUTE_SPIAGGE),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);
-L.polyline(ll(ROUTE_BASE),{color:'#0e3a52',weight:5,opacity:1}).addTo(lm);
-L.polyline(ll(ROUTE_PORTO),{color:'#1d6486',weight:5,opacity:1}).addTo(lm);
-L.polyline(ll(ROUTE_SPIAGGE),{color:'#a84a33',weight:5,opacity:1}).addTo(lm);
-L.circleMarker([40.001314,15.376896],{radius:6,color:'#0e3a52',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(lm);
-const mk=(lat,lng,cls,label,html)=>{const i=L.divIcon({className:'',html:'<div class="mpin '+cls+'"><i></i><span>'+label+'</span></div>',iconSize:[16,16],iconAnchor:[8,8]});return L.marker([lat,lng],{icon:i}).addTo(lm).bindPopup(html)};
-mk(40.0041954,15.3760719,'home','Stella Maris','<b>Stella Maris Appartamenti</b>Partenza in posizione panoramica e silenziosa.');
-mk(40.000901,15.376686,'porto','Porto Turistico','<b>Porto Turistico</b>Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');
-mk(40.000718,15.381305,'spiaggia','Spiagge · 2 min','<b>Spiagge (Marina delle Barche / Lentiscelle)</b>Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');
-const mob=window.innerWidth<=640;
-lm.fitBounds([[40.0001,15.3738],[40.0047,15.3820]],{paddingTopLeft:[mob?96:115,40],paddingBottomRight:[mob?92:120,40]});
-setTimeout(()=>lm.invalidateSize(),150);
-}catch(e){
-box.classList.add('ready');box.innerHTML='<iframe title="Mappa Stella Maris Appartamenti" loading="lazy" style="width:100%;height:100%;border:0" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=40.0041954,15.3760719&z=16&hl=it&output=embed"></iframe>';
-}}
-$('mbtn').onclick=async()=>{const btn=$('mbtn'),box=$('mb');btn.disabled=true;btn.textContent='Caricamento mappa 3D…';
-if(!hasGL())return show2DFallback(box);
-try{
-await Promise.all([
-loadAny('css',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css']),
-loadAny('js',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'])
-]);
-box.classList.add('ready');box.innerHTML='<div id="map3d" class="mapview"></div><button type="button" class="mreset" id="mreset">Vista 3D iniziale</button>';
-const BOUNDS=[[15.3738,40.0001],[15.3820,40.0047]];
-const pad=()=>{const mob=window.innerWidth<=640;return{top:mob?46:55,bottom:mob?42:50,left:mob?96:122,right:mob?92:126}};
-const map=new maplibregl.Map({container:'map3d',style:'https://tiles.openfreemap.org/styles/liberty',center:[15.3775,40.0023],zoom:15.5,pitch:54,bearing:-12,maxPitch:75,antialias:true,fadeDuration:0});
-let loaded=false;
-const guard=setTimeout(()=>{if(!loaded){try{map.remove()}catch(e){}show2DFallback(box)}},8500);
-map.on('error',ev=>{if(!loaded&&ev&&ev.error){clearTimeout(guard);try{map.remove()}catch(e){}show2DFallback(box)}});
-map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
-const resetView=()=>map.fitBounds(BOUNDS,{padding:pad(),pitch:54,bearing:-12,duration:700});
-$('mreset').onclick=resetView;
-map.on('load',()=>{
-loaded=true;clearTimeout(guard);map.resize();
-map.fitBounds(BOUNDS,{padding:pad(),pitch:54,bearing:-12,duration:0});
-if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15});
-map.setTerrain({source:'dem',exaggeration:1.35});
-try{if(map.getLayer('building-3d'))map.setPaintProperty('building-3d','fill-extrusion-opacity',0.45)}catch(e){}
-const cv=document.createElement('canvas');cv.className='route-cv';map.getCanvasContainer().appendChild(cv);
-const ctx=cv.getContext('2d');
-const segs=[
-{pts:densify(ROUTE_BASE),c:'#0e3a52'},
-{pts:densify(ROUTE_PORTO),c:'#1d6486'},
-{pts:densify(ROUTE_SPIAGGE),c:'#a84a33'}
-];
-const bivio=[15.376896,40.001314];
-const proj3d=ll=>{
-const tr=map.transform,m=tr&&tr.pixelMatrix3D;
-if(m&&tr.worldSize&&maplibregl.MercatorCoordinate){
-const mc=maplibregl.MercatorCoordinate.fromLngLat(ll);
-const elev=map.terrain?map.terrain.getElevationForLngLatZoom(maplibregl.LngLat.convert(ll),tr.tileZoom):0;
-const wx=mc.x*tr.worldSize,wy=mc.y*tr.worldSize,wz=elev;
-const x=m[0]*wx+m[4]*wy+m[8]*wz+m[12];
-const y=m[1]*wx+m[5]*wy+m[9]*wz+m[13];
-const w=m[3]*wx+m[7]*wy+m[11]*wz+m[15];
-return{x,y,w};
-}
-const p=map.project(ll);return{x:p.x,y:p.y,w:1};
-};
-const clipAndDraw=(pts,color,lw)=>{
-const pr=pts.map(proj3d);
-ctx.beginPath();
-let open=false;
-for(let i=0;i<pr.length-1;i++){
-const a=pr[i],b=pr[i+1];
-if(a.w<=0.001&&b.w<=0.001){open=false;continue}
-let x0,y0,x1,y1;
-if(a.w<=0.001){const t=(0.001-a.w)/(b.w-a.w);x0=(a.x+(b.x-a.x)*t)/0.001;y0=(a.y+(b.y-a.y)*t)/0.001;x1=b.x/b.w;y1=b.y/b.w;open=false}
-else if(b.w<=0.001){const t=(0.001-a.w)/(b.w-a.w);x0=a.x/a.w;y0=a.y/a.w;x1=(a.x+(b.x-a.x)*t)/0.001;y1=(a.y+(b.y-a.y)*t)/0.001}
-else{x0=a.x/a.w;y0=a.y/a.w;x1=b.x/b.w;y1=b.y/b.w}
-if(!open){ctx.moveTo(x0,y0);open=true}
-ctx.lineTo(x1,y1);
-if(b.w<=0.001)open=false;
-}
-ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
-};
-const drawRoutes=()=>{
-const mc=map.getCanvas(),w=mc.clientWidth,h=mc.clientHeight,dpr=window.devicePixelRatio||1;
-if(!w||!h)return;
-if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-ctx.setTransform(dpr,0,0,dpr,0,0);
-ctx.clearRect(0,0,w,h);
-for(const s of segs)clipAndDraw(s.pts,'#ffffff',9);
-for(const s of segs)clipAndDraw(s.pts,s.c,5);
-const bp=proj3d(bivio);
-if(bp.w>0.001){
-ctx.beginPath();ctx.arc(bp.x/bp.w,bp.y/bp.w,5.5,0,Math.PI*2);
-ctx.fillStyle='#ffffff';ctx.fill();
-ctx.lineWidth=3;ctx.strokeStyle='#0e3a52';ctx.stroke();
-}
-};
-map.on('render',drawRoutes);
-map.on('resize',drawRoutes);
-const addPin=(lngLat,cls,label,title,desc)=>{const el=document.createElement('div');el.className='mpin '+cls;el.innerHTML='<i></i><span>'+label+'</span>';return new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(lngLat).setPopup(new maplibregl.Popup({offset:14}).setHTML('<b>'+title+'</b>'+desc)).addTo(map)};
-addPin([15.3760719,40.0041954],'home','Stella Maris','Stella Maris Appartamenti','Partenza in posizione panoramica e silenziosa.');
-addPin([15.376686,40.000901],'porto','Porto Turistico','Porto Turistico','Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');
-addPin([15.381305,40.000718],'spiaggia','Spiagge · 2 min','Spiagge (Marina delle Barche / Lentiscelle)','Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');
-drawRoutes();
-setTimeout(()=>{map.resize();drawRoutes()},150);
-});
-}catch(err){show2DFallback(box)}};
-(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.cal,#f,.mapbox,.facts li');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
+async function show2DFallback(box){try{await Promise.all([loadAny('css',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.css']),loadAny('js',['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.min.js'])]);box.classList.add('ready');box.innerHTML='<div id="map2d" class="mapview"></div>';const lm=L.map('map2d',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(lm);const ll=a=>a.map(([x,y])=>[y,x]);L.polyline(ll(ROUTE_BASE),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);L.polyline(ll(ROUTE_PORTO),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);L.polyline(ll(ROUTE_SPIAGGE),{color:'#fff',weight:8.5,opacity:1}).addTo(lm);L.polyline(ll(ROUTE_BASE),{color:'#0e3a52',weight:5,opacity:1}).addTo(lm);L.polyline(ll(ROUTE_PORTO),{color:'#1d6486',weight:5,opacity:1}).addTo(lm);L.polyline(ll(ROUTE_SPIAGGE),{color:'#a84a33',weight:5,opacity:1}).addTo(lm);L.circleMarker([40.001314,15.376896],{radius:6,color:'#0e3a52',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(lm);const mk=(lat,lng,cls,label,html)=>{const i=L.divIcon({className:'',html:'<div class="mpin '+cls+'"><i></i><span>'+label+'</span></div>',iconSize:[16,16],iconAnchor:[8,8]});return L.marker([lat,lng],{icon:i}).addTo(lm).bindPopup(html)};mk(40.0041954,15.3760719,'home','Stella Maris','<b>Stella Maris Appartamenti</b>Partenza in posizione panoramica e silenziosa.');mk(40.000901,15.376686,'porto','Porto Turistico','<b>Porto Turistico</b>Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');mk(40.000718,15.381305,'spiaggia','Spiagge · 2 min','<b>Spiagge (Marina delle Barche / Lentiscelle)</b>Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');const mob=window.innerWidth<=640;lm.fitBounds([[40.0001,15.3738],[40.0047,15.3820]],{paddingTopLeft:[mob?96:115,40],paddingBottomRight:[mob?92:120,40]});setTimeout(()=>lm.invalidateSize(),150);}catch(e){box.classList.add('ready');box.innerHTML='<iframe title="Mappa Stella Maris Appartamenti" loading="lazy" style="width:100%;height:100%;border:0" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=40.0041954,15.3760719&z=16&hl=it&output=embed"></iframe>';}}
+$('mbtn').onclick=async()=>{const btn=$('mbtn'),box=$('mb');btn.disabled=true;btn.textContent='Caricamento mappa 3D…';if(!hasGL())return show2DFallback(box);try{await Promise.all([loadAny('css',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css']),loadAny('js',['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'])]);box.classList.add('ready');box.innerHTML='<div id="map3d" class="mapview"></div><button type="button" class="mreset" id="mreset">Vista 3D iniziale</button>';const BOUNDS=[[15.3738,40.0001],[15.3820,40.0047]];const pad=()=>{const mob=window.innerWidth<=640;return{top:mob?46:55,bottom:mob?42:50,left:mob?96:122,right:mob?92:126}};const map=new maplibregl.Map({container:'map3d',style:'https://tiles.openfreemap.org/styles/liberty',center:[15.3775,40.0023],zoom:15.5,pitch:54,bearing:-12,maxPitch:75,antialias:true,fadeDuration:0});let loaded=false;const guard=setTimeout(()=>{if(!loaded){try{map.remove()}catch(e){}show2DFallback(box)}},8500);map.on('error',ev=>{if(!loaded&&ev&&ev.error){clearTimeout(guard);try{map.remove()}catch(e){}show2DFallback(box)}});map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');const resetView=()=>map.fitBounds(BOUNDS,{padding:pad(),pitch:54,bearing:-12,duration:700});$('mreset').onclick=resetView;map.on('load',()=>{loaded=true;clearTimeout(guard);map.resize();map.fitBounds(BOUNDS,{padding:pad(),pitch:54,bearing:-12,duration:0});if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:15});map.setTerrain({source:'dem',exaggeration:1.35});try{if(map.getLayer('building-3d'))map.setPaintProperty('building-3d','fill-extrusion-opacity',0.45)}catch(e){}const cv=document.createElement('canvas');cv.className='route-cv';map.getCanvasContainer().appendChild(cv);const ctx=cv.getContext('2d');const segs=[{pts:densify(ROUTE_BASE),c:'#0e3a52'},{pts:densify(ROUTE_PORTO),c:'#1d6486'},{pts:densify(ROUTE_SPIAGGE),c:'#a84a33'}];const bivio=[15.376896,40.001314];const proj3d=ll=>{const tr=map.transform,m=tr&&tr.pixelMatrix3D;if(m&&tr.worldSize&&maplibregl.MercatorCoordinate){const mc=maplibregl.MercatorCoordinate.fromLngLat(ll);const elev=map.terrain?map.terrain.getElevationForLngLatZoom(maplibregl.LngLat.convert(ll),tr.tileZoom):0;const wx=mc.x*tr.worldSize,wy=mc.y*tr.worldSize,wz=elev;const x=m[0]*wx+m[4]*wy+m[8]*wz+m[12];const y=m[1]*wx+m[5]*wy+m[9]*wz+m[13];const w=m[3]*wx+m[7]*wy+m[11]*wz+m[15];return{x,y,w};}const p=map.project(ll);return{x:p.x,y:p.y,w:1};};const clipAndDraw=(pts,color,lw)=>{const pr=pts.map(proj3d);ctx.beginPath();let open=false;for(let i=0;i<pr.length-1;i++){const a=pr[i],b=pr[i+1];if(a.w<=0.001&&b.w<=0.001){open=false;continue}let x0,y0,x1,y1;if(a.w<=0.001){const t=(0.001-a.w)/(b.w-a.w);x0=(a.x+(b.x-a.x)*t)/0.001;y0=(a.y+(b.y-a.y)*t)/0.001;x1=b.x/b.w;y1=b.y/b.w;open=false}else if(b.w<=0.001){const t=(0.001-a.w)/(b.w-a.w);x0=a.x/a.w;y0=a.y/a.w;x1=(a.x+(b.x-a.x)*t)/0.001;y1=(a.y+(b.y-a.y)*t)/0.001}else{x0=a.x/a.w;y0=a.y/a.w;x1=b.x/b.w;y1=b.y/b.w}if(!open){ctx.moveTo(x0,y0);open=true}ctx.lineTo(x1,y1);if(b.w<=0.001)open=false;}ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();};const drawRoutes=()=>{const mc=map.getCanvas(),w=mc.clientWidth,h=mc.clientHeight,dpr=window.devicePixelRatio||1;if(!w||!h)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);for(const s of segs)clipAndDraw(s.pts,'#ffffff',9);for(const s of segs)clipAndDraw(s.pts,s.c,5);const bp=proj3d(bivio);if(bp.w>0.001){ctx.beginPath();ctx.arc(bp.x/bp.w,bp.y/bp.w,5.5,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#0e3a52';ctx.stroke();}};map.on('render',drawRoutes);map.on('resize',drawRoutes);const addPin=(lngLat,cls,label,title,desc)=>{const el=document.createElement('div');el.className='mpin '+cls;el.innerHTML='<i></i><span>'+label+'</span>';return new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(lngLat).setPopup(new maplibregl.Popup({offset:14}).setHTML('<b>'+title+'</b>'+desc)).addTo(map)};addPin([15.3760719,40.0041954],'home','Stella Maris','Stella Maris Appartamenti','Partenza in posizione panoramica e silenziosa.');addPin([15.376686,40.000901],'porto','Porto Turistico','Porto Turistico','Inizio passeggiata del lungomare · Parcheggio con pass auto incluso.');addPin([15.381305,40.000718],'spiaggia','Spiagge · 2 min','Spiagge (Marina delle Barche / Lentiscelle)','Parcheggio con pass auto incluso sulla spiaggia Lentiscelle.');drawRoutes();setTimeout(()=>{map.resize();drawRoutes()},150);});}catch(err){show2DFallback(box)}};
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const els=document.querySelectorAll('section .eyebrow,section h2,.lead,.card,.cal,#f,.mapbox,.facts li');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
 </script></body></html>
